@@ -45,8 +45,7 @@ shared part also holds the visual direction: the orchestrator writes the directi
 `direction`, section 2) and fixes the fonts, the colors and the type scale in a "visual direction" section,
 so that every designer uses the same ones. Each variant then gets only:
 
-- its own "required strength" section and order adjustments, from `references/intensity-levels.md` for its
-  level, and
+- its own "required strength" section and order, from `references/intensity-levels.md` for its level, and
 - for direction variants, its own direction (as in the skill `direction`, section 2), with words for the
   character that differ from the other variants'; fonts and colors are left to that variant's designer.
 
@@ -61,10 +60,10 @@ Each variant is built in its own folder with the same file names, so the pages c
   compares only the amount of motion and expression. Build them from the same direction document, not by
   adding motion to the stiller file; a variant built on top of another inherits its ceiling.
 
-For a level 3 variant, `brief` and `direction` apply in full. For levels 1 and 2, apply them too, with three
-exceptions set by the level's part of `references/intensity-levels.md`: its failure criterion replaces "a page
-that reads as an ordinary scrolling page has failed", the caps it keeps stay, and the order is adjusted as it
-says.
+For a level 3 variant, `brief` and `direction` apply in full. For levels 1 and 2, the level's required
+strength and order in `references/intensity-levels.md` replace those of `brief`'s template, including the
+level's own failure criterion and the caps it keeps; the rest of `brief` and `direction` (facts, copy rules,
+assets, pictures drawn from the product, roles, review) applies as written.
 
 ## 4. Audit and compare
 
