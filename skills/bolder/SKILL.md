@@ -12,9 +12,10 @@ brand rules and working parts) and treating its look and structure as falling sh
 ## 1. Separate what stays from what goes
 
 - **Stays**: the copy and its meaning, the facts, the order of the content, brand rules the client fixed
-  (logo, a brand color), the call to action, forms and other working parts, accessibility.
-- **Goes**: the layout, the fonts and color tokens that were not fixed by the client, the decoration, the
-  motion. Do not keep the old tokens and add motion on top; the result inherits the old page's ceiling.
+  (logo, a brand color), the call to action, forms and other working parts, accessibility, and the client's
+  own photos of the product, place or people.
+- **Goes**: the layout, the fonts and color tokens that were not fixed by the client, the decoration, stock
+  photos and generic illustrations, the motion. Do not keep the old tokens and add motion on top; the result inherits the old page's ceiling.
 
 Look at the current page first (screenshots at a desktop and a phone width) and list why it is flat, in
 terms of the page itself: no named form, restraint rules that cap weight, color or motion, pictures that

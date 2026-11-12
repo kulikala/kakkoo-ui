@@ -41,7 +41,9 @@ wait for agreement before building; a wrong direction costs a whole build.
 
 ## 3. Plan the scenes
 
-Plan the page as a sequence of scenes (full-screen steps), one idea each: what is seen, the one point the eye
+Name the page's form first. The default, and the strongest for impact, is a sequence of scenes (full-screen
+steps), one idea each; another form may be chosen when it suits the product better, as long as it is named
+and the failure criterion (a merely tidy, ordinary scrolling page) still holds. For each scene or part, plan what is seen, the one point the eye
 lands on first, how the scene moves, and how it leads into the next. Keep the order of the page's content; a
 section may take several scenes. The last scene gathers the eye on the call to action. Check the plan with the
 swap test: if a scene would still work with another product's name in it, change it.

@@ -6,7 +6,8 @@ number of the brief's section on X, and `<number: X>` for a count or size taken 
 between `[benchmark]` and `[/benchmark]` is kept only when the client named a benchmark; text between
 `[earlier version]` and `[/earlier version]` only when an earlier version exists; text between
 `[copy-only]` and `[/copy-only]` only when the copy source is not the brief. The fixed values in all three
-templates (60fps, 44px tap targets, WCAG AA) are defaults that the project's technical rules override. Translate
+templates (60fps, 44px tap targets, WCAG AA) are defaults that the project's technical rules override; when
+the project has no technical rules, use widths 320-1440px, body text 16px and notes 14px. Translate
 the templates into the language the brief and the order are written in (see SKILL.md), keeping the meaning of
 these lines: the failure criterion, the instruction not to trace the earlier version, the bar together with
 "do not imitate it" (when the client named a benchmark), the restriction of the copy source to copy only, and
@@ -51,7 +52,8 @@ the direction again.
 ```markdown
 ## <section number>. Assets
 
-The only images are the logo and screen captures in `<images folder>`. Every other picture is drawn in code.
+The only images are the logo and <screen captures / the client's own photos of the product, place or
+people> in `<images folder>`. Every other picture is drawn in code.
 
 <table of the image files: file, what it shows>
 

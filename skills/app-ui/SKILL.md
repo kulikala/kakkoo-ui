@@ -37,8 +37,8 @@ feedback; every screen designed in its empty, loading, error and full states; nu
 
    Pass the widths the app supports in `--widths` (for example `1024,1280,1440`, plus the narrowest
    supported width); overflow below the supported range is not a finding. `PLAYWRIGHT_PATH` may be absolute
-   or relative to the current folder. In app mode the script measures the first screen of each width and
-   skips the page-length warning. Its 44px tap-target and 14px text warnings are findings for touch
+   or relative to the current folder. In app mode the script measures the whole page at each width, takes one
+   screenshot of the first screen, and skips the page-length warning. Run it on each screen in scope. Its 44px tap-target and 14px text warnings are findings for touch
    screens and for body text; in dense desktop tables and toolbars, judge them against the rows' purpose
    (a 32px row button on a mouse-driven admin table is acceptable, a 12px body text is not).
 

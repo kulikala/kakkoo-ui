@@ -22,18 +22,20 @@ PLAYWRIGHT_PATH=<folder>/node_modules/playwright node <plugin root>/scripts/meas
 
 Playwright is not bundled. Use one the project already has, or install it in a scratch folder
 (`npm i playwright && npx playwright install chromium`) and pass that folder; do not install it globally
-without the caller's agreement. A local HTML file is served or opened as a `file://` URL.
+without the caller's agreement. A local HTML file is served or opened as a `file://` URL. For a site, run the script on each page in
+scope, or at least on each distinct page type (home, a product or service page, a form page).
 
 The path given in `PLAYWRIGHT_PATH` may be absolute or relative to the current folder. `--widths 360,1280`
 limits the widths.
 
 The script writes `report.json` and screenshots to the output folder and prints a summary. At widths 320,
 360, 390, 768, 1024, 1280 and 1440 it scrolls the page one screen at a time, saves a screenshot of each step
-(`w<width>-s<step>.png`) and measures what each step shows: horizontal overflow, console errors, tap targets
-under 44px, text under 14px, low text contrast, the page length in screen heights, and in-page links whose
-target lands hidden under a fixed header. A last pass at the narrowest width saves screenshots with reduced
+(`w<width>-s<step>.png`) and measures the whole page, adding what each scroll step reveals: horizontal overflow, console
+errors, tap targets under 44px, text under 14px, low text contrast, the page length in screen heights, and
+in-page links whose target is missing, lands hidden under a fixed header or lands below the screen. A last pass at the narrowest width saves screenshots with reduced
 motion (`reduced-motion-*.png`) and with JavaScript disabled (`no-js-*.png`). Exit code 1 means a failure
-(overflow or a console error); the other items are warnings to judge.
+(overflow or a console error); the other items are warnings to judge. Exit code 2 means wrong usage or
+Playwright not found, and 3 means the page did not load; neither says anything about the page's design.
 
 What the script cannot judge: contrast of text over images, gradients, canvas or SVG (text over images and
 gradients is counted as `contrastSkipped`, text over canvas or SVG is compared against white), overlap of

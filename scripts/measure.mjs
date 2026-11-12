@@ -6,10 +6,22 @@
 // with reduced motion and with JavaScript disabled.
 // Usage: PLAYWRIGHT_PATH=<dir>/node_modules/playwright node measure.mjs <url> <out dir> [--widths 320,390,1440] [--app]
 // --app: app UI mode (no page-length warning, no scroll screenshots beyond the first screen).
-// Exit code 1 when any width has horizontal overflow or a console error.
+// Exit codes: 0 pass; 1 horizontal overflow or a console error at some width; 2 wrong usage or Playwright
+// not found; 3 the page failed to load.
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
+
+// Load the page; wait for network idle only briefly (beacons, video or sockets may never go idle).
+async function load(page, url) {
+  try {
+    await page.goto(url, { waitUntil: 'load', timeout: 45000 });
+  } catch (e) {
+    console.error(`page failed to load: ${url} (${e.message.split('\n')[0]})`);
+    process.exit(3);
+  }
+  await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
+}
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
@@ -121,7 +133,7 @@ for (const width of widths) {
   const errors = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('pageerror', (e) => errors.push(String(e)));
-  await page.goto(url, { waitUntil: 'networkidle' });
+  await load(page, url);
   await page.waitForTimeout(500);
   const r = await page.evaluate(inspect);
 
@@ -185,7 +197,7 @@ report.fallback = {};
 for (const [mode, opts] of [['reduced-motion', { reducedMotion: 'reduce' }], ['no-js', { javaScriptEnabled: false }]]) {
   const ctx = await browser.newContext({ viewport: { width: fw, height: fh }, ...opts });
   const page = await ctx.newPage();
-  await page.goto(url, { waitUntil: 'networkidle' });
+  await load(page, url);
   await page.waitForTimeout(300);
   const heights = await page.evaluate(() => document.documentElement.scrollHeight / window.innerHeight);
   const steps = appMode ? 1 : Math.min(Math.ceil(heights), 60);

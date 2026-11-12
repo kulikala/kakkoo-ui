@@ -100,6 +100,9 @@ SVG, Canvas). Leave out photos and illustrations, including illustrations of peo
   (bars, rows, markers, labels, status colors) and physical objects from the customer's industry. Pictures made
   from the product stop working if the product name is swapped, so they do not read as generic.
 - Screen captures carry the scenes: shown large, with zoom, pan and layering.
+- When the product has no screen (a physical product, a venue, a service delivered by people, an event),
+  real photos the client supplies of the product, the place or the people take the role of the screen
+  captures. Stock photos and generic illustrations stay out either way.
 
 ## 5. Give every motion a meaning about the product
 
