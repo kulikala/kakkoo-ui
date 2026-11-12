@@ -1,0 +1,37 @@
+# impact-site
+
+A Claude Code plugin for landing pages and websites (LP/HP) with impact. It first decides whether the target
+is an LP/HP or an app UI, because the two need opposite treatment: an LP/HP needs boldness, and the restraint
+rules that hold it back are exactly what make an app screen easy to use.
+
+## Skills
+
+| Skill | Use it to |
+|---|---|
+| `impact-site` | Classify the target (LP/HP, app UI, or out of scope) and route to the skill below |
+| `brief` | Write the brief and the order for a design subagent that builds an LP/HP |
+| `direction` | Build an LP/HP yourself: fix a direction and a scene plan first, then build and look |
+| `bolder` | Strengthen an existing LP/HP that is tidy but flat, keeping its content |
+| `audit` | Review a built LP/HP: measurements, AI-look and template signs, copy, risks of boldness |
+| `app-ui` | Build, review or fix app screens with restraint rules |
+
+`scripts/measure.mjs` measures a page with Playwright at several widths: horizontal overflow, console errors,
+tap targets under 44px, text under 14px, low contrast, page length, and in-page links hidden under a fixed
+header. Playwright is not bundled; pass its folder with `PLAYWRIGHT_PATH`.
+
+```bash
+PLAYWRIGHT_PATH=<folder>/node_modules/playwright node scripts/measure.mjs <url> <out dir> [--widths 360,1280] [--app]
+```
+
+## Install
+
+Local only. In Claude Code:
+
+```text
+/plugin marketplace add ~/work/impact-site
+/plugin install impact-site@impact-site
+```
+
+## License
+
+MIT. The text is original; other design skills were used only as a reference for what such a plugin offers.

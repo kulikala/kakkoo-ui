@@ -1,0 +1,161 @@
+#!/usr/bin/env node
+// Measure a page at several widths: horizontal overflow, console errors, small tap targets,
+// small text, low contrast, page length in screen heights, in-page links hidden under a fixed header.
+// Usage: PLAYWRIGHT_PATH=<dir>/node_modules/playwright node measure.mjs <url> <out dir> [--widths 320,390,1440] [--app]
+// --app: app UI mode (no page-length warning; the script is shared by the audit and app-ui skills).
+// Exit code 1 when any width has horizontal overflow or a console error.
+import { createRequire } from 'node:module';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const args = process.argv.slice(2);
+const flag = (name) => args.includes(name);
+const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
+const positional = args.filter((a, i) => !a.startsWith('--') && !(i > 0 && args[i - 1] === '--widths'));
+const [url, outDir] = positional;
+if (!url || !outDir) {
+  console.error('usage: PLAYWRIGHT_PATH=<dir>/node_modules/playwright node measure.mjs <url> <out dir> [--widths 320,390] [--app]');
+  process.exit(2);
+}
+const pwPath = process.env.PLAYWRIGHT_PATH;
+let chromium;
+try {
+  const require = createRequire(import.meta.url);
+  ({ chromium } = require(pwPath || 'playwright'));
+} catch (e) {
+  console.error(`Playwright not found (${pwPath || 'playwright'}). Set PLAYWRIGHT_PATH to <dir>/node_modules/playwright.`);
+  process.exit(2);
+}
+const widths = (opt('--widths') || '320,360,390,768,1024,1280,1440').split(',').map(Number);
+const appMode = flag('--app');
+fs.mkdirSync(outDir, { recursive: true });
+
+// Runs inside the page.
+function inspect() {
+  const parse = (c) => {
+    const m = c.match(/rgba?\(([^)]+)\)/);
+    if (!m) return null;
+    const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number);
+    return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+  };
+  const lum = ({ r, g, b }) => {
+    const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  };
+  const bgOf = (el) => {
+    for (let n = el; n; n = n.parentElement) {
+      const c = parse(getComputedStyle(n).backgroundColor);
+      if (c && c.a >= 0.99) return c;
+      if (getComputedStyle(n).backgroundImage !== 'none') return null; // image or gradient: cannot judge
+    }
+    return { r: 255, g: 255, b: 255, a: 1 };
+  };
+  const visible = (el) => {
+    const r = el.getBoundingClientRect();
+    const s = getComputedStyle(el);
+    return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && Number(s.opacity) > 0;
+  };
+  const label = (el) => {
+    const t = (el.innerText || el.getAttribute('aria-label') || el.getAttribute('alt') || '').trim().replace(/\s+/g, ' ');
+    return `${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''} "${t.slice(0, 40)}"`;
+  };
+  const doc = document.documentElement;
+  const overflowPx = Math.max(doc.scrollWidth, document.body.scrollWidth) - window.innerWidth;
+
+  const smallTargets = [];
+  for (const el of document.querySelectorAll('a[href], button, input, select, textarea, [role=button], [onclick]')) {
+    if (!visible(el)) continue;
+    const r = el.getBoundingClientRect();
+    if (el.tagName === 'A' && getComputedStyle(el).display === 'inline' && el.closest('p, li')) continue; // links inside running text
+    if (r.width < 44 || r.height < 44) smallTargets.push(`${label(el)} ${Math.round(r.width)}x${Math.round(r.height)}`);
+  }
+
+  const smallText = [];
+  const lowContrast = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const seen = new Set();
+  while (walker.nextNode()) {
+    const el = walker.currentNode.parentElement;
+    if (!el || seen.has(el) || !walker.currentNode.textContent.trim() || !visible(el)) continue;
+    seen.add(el);
+    const s = getComputedStyle(el);
+    const size = parseFloat(s.fontSize);
+    if (size < 14) smallText.push(`${label(el)} ${size}px`);
+    const fg = parse(s.color);
+    const bg = bgOf(el);
+    if (fg && bg) {
+      const [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x);
+      const ratio = (a + 0.05) / (b + 0.05);
+      const large = size >= 24 || (size >= 18.66 && Number(s.fontWeight) >= 700);
+      if (ratio < (large ? 3 : 4.5)) lowContrast.push(`${label(el)} ${ratio.toFixed(2)}:1`);
+    }
+  }
+
+  const fixedTop = [...document.querySelectorAll('body *')].filter((el) => {
+    const s = getComputedStyle(el);
+    return (s.position === 'fixed' || s.position === 'sticky') && el.getBoundingClientRect().top <= 0 + 1 && visible(el);
+  }).reduce((h, el) => Math.max(h, el.getBoundingClientRect().bottom), 0);
+
+  const anchors = [...document.querySelectorAll('a[href^="#"]')]
+    .map((a) => a.getAttribute('href')).filter((h) => h.length > 1)
+    .filter((h, i, all) => all.indexOf(h) === i);
+
+  return {
+    overflowPx,
+    pageHeights: +(doc.scrollHeight / window.innerHeight).toFixed(1),
+    smallTargets, smallText, lowContrast, fixedTop, anchors,
+  };
+}
+
+const browser = await chromium.launch();
+const report = { url, widths: {} };
+let failed = false;
+for (const width of widths) {
+  const height = width < 768 ? 844 : 800;
+  const page = await browser.newPage({ viewport: { width, height } });
+  const errors = [];
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto(url, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(500);
+  const r = await page.evaluate(inspect);
+
+  // In-page links: jump to each target and check it is not hidden under a fixed header.
+  const hiddenAnchors = [];
+  for (const href of r.anchors) {
+    const top = await page.evaluate((h) => {
+      let el;
+      try { el = document.querySelector(h); } catch { return null; }
+      if (!el) return 'missing';
+      location.hash = '';
+      location.hash = h;
+      return el.getBoundingClientRect().top;
+    }, href);
+    await page.waitForTimeout(300);
+    const after = await page.evaluate((h) => { try { const el = document.querySelector(h); return el ? el.getBoundingClientRect().top : null; } catch { return null; } }, href);
+    if (top === 'missing') hiddenAnchors.push(`${href} (no target)`);
+    else if (after !== null && (after < r.fixedTop - 1 || after > height)) hiddenAnchors.push(`${href} lands at ${Math.round(after)}px`);
+  }
+  await page.evaluate(() => { location.hash = ''; window.scrollTo(0, 0); });
+  await page.screenshot({ path: path.join(outDir, `w${width}-top.png`) });
+  await page.screenshot({ path: path.join(outDir, `w${width}-full.png`), fullPage: r.pageHeights <= 30 });
+
+  const entry = {
+    overflowPx: r.overflowPx, consoleErrors: errors, pageHeights: r.pageHeights,
+    smallTargets: r.smallTargets, smallText: r.smallText, lowContrast: r.lowContrast, hiddenAnchors,
+  };
+  report.widths[width] = entry;
+  if (r.overflowPx > 0 || errors.length) failed = true;
+  const warn = [];
+  if (!appMode && r.pageHeights > 25) warn.push(`page ${r.pageHeights} screens long`);
+  if (r.smallTargets.length) warn.push(`${r.smallTargets.length} small targets`);
+  if (r.smallText.length) warn.push(`${r.smallText.length} small text`);
+  if (r.lowContrast.length) warn.push(`${r.lowContrast.length} low contrast`);
+  if (hiddenAnchors.length) warn.push(`${hiddenAnchors.length} anchors off`);
+  console.log(`${width}px: overflow ${r.overflowPx}px, errors ${errors.length}${warn.length ? ' | ' + warn.join(', ') : ''}`);
+  await page.close();
+}
+await browser.close();
+fs.writeFileSync(path.join(outDir, 'report.json'), JSON.stringify(report, null, 2));
+console.log(`report: ${path.join(outDir, 'report.json')}`);
+process.exit(failed ? 1 : 0);

@@ -1,0 +1,52 @@
+---
+name: app-ui
+description: Build, fix or review app screens (dashboards, admin panels, settings, data tables, editors, multi-step forms, onboarding inside an app) so they are calm, consistent and quick to use, and do not look machine-made. Applies restraint rules that the plugin's LP/HP skills deliberately drop. Use when the target is an app UI, including when told an app "looks AI-made" or "feels off". Not for landing pages or marketing sites (use impact-site to route those), and not for user research, information architecture of a whole product, or building a design system from scratch.
+---
+
+# App UI: restraint is the policy here
+
+On an app screen people come back to do work. What helps them is predictability: the same spacing, the same
+type roles, color that means something, motion that answers their actions. The limits that cap a landing page
+(few type weights, one accent, motion only as feedback) are what make an app screen easy to scan, so in app
+UI they are kept, not removed. Impact on an app screen comes from precision and from details that fit the
+product's work, not from scale or spectacle.
+
+## What this skill does and does not do
+
+- **Does**: build new screens within the project's stack and existing patterns; review existing screens and
+  list what makes them hard to use or machine-looking; fix them in passes (below).
+- **Does not**: research users, restructure the product's navigation as a whole, or invent a design system.
+  When the project has a design system or component library, it wins over the rules here; findings that
+  would change it go to the caller as proposals.
+
+## Rules
+
+The rules and their reasons are in `references/restraint-rules.md`. Read it before building or reviewing.
+In short: one spacing scale; a neutral palette with one accent used for the primary action and the most
+important state; two or three type weights, hierarchy by size and color; one icon set; motion only as
+feedback; every screen designed in its empty, loading, error and full states; numbers aligned.
+
+## Review
+
+1. Look at the screens at the widths they are used at (desktop first for most apps, plus the narrowest
+   supported width). The measuring script of the plugin runs in app mode:
+
+   ```bash
+   PLAYWRIGHT_PATH=<folder>/node_modules/playwright node <plugin root>/scripts/measure.mjs <url> <out dir> --app
+   ```
+
+   `<plugin root>` is the folder that holds `.claude-plugin/`, two levels above this skill's folder.
+   Playwright is not bundled; use the project's own or one installed in a scratch folder, not a global
+   install without the caller's agreement.
+2. List findings as "rule - place", against the restraint rules, and check the states the screens do not show
+   yet (empty, loading, error, long text, many rows).
+3. Decide the extent: a screen that breaks most rules gets every pass; a screen that is mostly consistent gets
+   only the fixes for its findings, keeping its brand and layout; a screen with nothing worth changing is
+   reported as such, with at most a few small suggestions. Do not change a good screen just to make it look
+   different.
+
+## Fix in passes
+
+Fix one aspect across all affected screens before moving to the next, so each pass can be checked on its own:
+spacing, color, type, icons, copy, layout and states, motion. After the passes, look at the screens again and
+run the measuring script.

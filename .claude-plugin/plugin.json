@@ -1,0 +1,8 @@
+{
+  "name": "impact-site",
+  "description": "Landing pages and websites with impact: tell an LP/HP from an app UI first, then brief a design agent, set a direction, build bolder, and audit the result; app UI gets restraint instead.",
+  "version": "0.1.0",
+  "skills": "./skills/",
+  "author": { "name": "kulikala" },
+  "license": "MIT"
+}

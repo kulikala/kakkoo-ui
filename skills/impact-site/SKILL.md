@@ -1,0 +1,53 @@
+---
+name: impact-site
+description: Entry point of the impact-site plugin. Use when asked to make, redesign, strengthen, brief or review a landing page, product page, campaign page, corporate or service homepage or other marketing website ("make this LP", "the page feels flat", "make it bolder", "AI-looking"), or a screen whose kind is not yet clear. It first decides whether the target is an LP/HP (marketing page or site) or an app UI (screens where people do tasks), then hands the work to the plugin's skill for that case. Not for docs, articles or help pages.
+---
+
+# impact-site: classify the target, then route
+
+Marketing pages and app screens need opposite treatment. A landing page or homepage succeeds when the visitor
+remembers the product and acts, so it needs boldness, and restraint rules hold it back. An app screen succeeds
+when people finish their tasks quickly and without mistakes, again and again, so the same restraint rules are
+right for it. Deciding which kind of target is in front of you comes before any design choice.
+
+## Decide: LP/HP or app UI
+
+Judge by what success means for the person on the page.
+
+- **LP/HP**: the visitor should understand and remember the product and take a step (inquire, sign up, buy,
+  call). Product and service landing pages, campaign pages, corporate and service homepages, pricing and
+  feature pages, event pages.
+- **App UI**: the user does work on the screen, often repeatedly. Dashboards, admin panels, settings, data
+  tables, editors, multi-step forms, onboarding and empty states inside the app.
+- **Out of scope**: pages meant mainly to be read (documentation, articles, help centers). Say so to the
+  caller and do not apply either policy.
+
+Signals, in order of weight:
+
+1. What the caller says the page is for and who looks at it.
+2. The code and content: public routes with marketing copy and a call to action point to LP/HP; routes behind
+   login, data fetching, tables, forms that change records and navigation between work areas point to app UI.
+3. Words in the request: "LP", "landing page", "homepage", "site", "bolder", "impact" lean LP/HP; "dashboard",
+   "admin", "screen", "form", "settings" lean app UI.
+
+Edge cases: a marketing page that shows app screenshots is LP/HP. A sign-up page reached from the marketing
+site is LP/HP up to the form; the app after login is app UI. A product with both gets both, each part with its
+own policy, and the boundary (which routes belong to which) is stated before work starts.
+
+When the signals conflict and the caller is reachable, ask one question that settles it (what the visitor
+should have done when they leave the page). When the caller cannot be asked, choose by signal 2 and state the
+choice and its reason in the result.
+
+## Route
+
+| The work | Skill |
+|---|---|
+| LP/HP: another agent (a design subagent) will build it, and you write its request | `brief` |
+| LP/HP: you build it yourself, new or redesigned from scratch | `direction` |
+| LP/HP: an existing page is tidy but flat; make it stronger, keeping its content | `bolder` |
+| LP/HP: review a built page (file or URL) | `audit` |
+| App UI: build, fix or review screens | `app-ui` |
+
+Several can apply in sequence: `direction` or `brief` to build, then `audit` on the result.
+
+Tell the caller which kind you decided and which skill you are using, in one line, before the work.
