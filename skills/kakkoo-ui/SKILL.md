@@ -45,6 +45,7 @@ choice and its reason in the result.
 | LP/HP: another agent (a design subagent) will build it, and you write its request | `brief` |
 | LP/HP: you build it yourself, new or with new content | `direction` |
 | LP/HP: redesign an existing page, keeping its content (copy, facts, order, working parts) | `bolder` |
+| LP/HP: several versions to choose from (levels of motion, visual directions) | `variants` |
 | LP/HP: review a built page (file or URL) | `audit` |
 | App UI: build, fix or review screens | `app-ui` |
 

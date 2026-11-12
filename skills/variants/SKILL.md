@@ -1,0 +1,80 @@
+---
+name: variants
+description: Produce several variations of a landing page or marketing website (LP/HP) for the client to choose from - at different levels of motion and expression (a still version, a version with motion on a normal scrolling page, a full scene version), in different visual directions, or both - and compare them side by side. Use when asked for options, alternatives, "a few versions", "a calmer version too", or when it is unclear how bold the client wants the page. For one page at full strength, use brief or direction; for app UI, use app-ui.
+---
+
+# Variations of an LP/HP
+
+The boldest page is not always the one the client picks. Some audiences, devices or brands are better
+served by a calmer page, and a client often decides how bold to go only after seeing versions side by side.
+Variations give that choice, and they are only useful if each one differs from the others along a stated
+axis and is complete on its own.
+
+## 1. Choose the axes
+
+There are two axes. Decide which one the choice is about, and vary only that one; everything else is shared.
+
+- **Intensity**: the same visual direction at different levels of motion and expression. Use it when the
+  question is how bold the page should be. The levels are in `references/intensity-levels.md`:
+  1. **Still**: an ordinary scrolling page; motion is one short reveal on load. Restraint rules that cap
+     weight, color and motion are kept: at this level they are the design, not a ceiling.
+  2. **Motion**: an ordinary scrolling page with motion that explains the product (bars that grow, a marker
+     that crosses and stops, rows that re-sort, a section that pins while its content changes) and designed
+     eye guidance. Type and color caps may stay; motion is uncapped.
+  3. **Scenes**: the page as a sequence of full-screen scenes, no caps on expression (the default of the
+     skill `brief`).
+- **Direction**: different visual worlds at the same intensity: type, color, layout, material, each drawn
+  from the product's world in its own way (for example a signage-like heavy sans, an editorial serif, a dark
+  steel surface). Use it when the look itself is undecided.
+
+When the caller has not said what the choice is about, ask; if they cannot be asked, offer the three
+intensity levels in one direction, because how much motion to use is the decision most often left open.
+Varying both axes multiplies the set; keep it to what the client can compare in one sitting (usually three
+or four pages) and say which combinations were left out.
+
+A variant on the copy (a revised wording) is made only when the caller asks for it, and it stays within the
+facts of the copy source like any other copy.
+
+## 2. Share everything that is not the axis
+
+Write the shared part of the brief once: product and readers, page sections, copy rules and copy source,
+brand rules, assets, technical rules (see the skill `brief`, section 6). Each variant then gets only:
+
+- its own "required strength" section, from `references/intensity-levels.md` for its level, and
+- for direction variants, its own direction (as in the skill `direction`, section 2), with words for the
+  character that differ from the other variants'.
+
+Each variant is built in its own folder with the same file names, so the pages can be compared and swapped.
+
+## 3. Build each variant on its own
+
+- **Direction variants** are built independently: separate design subagents (or separate passes) that do
+  not see each other's work or an earlier version's look. A builder that sees another variant converges on
+  it, and the set collapses into one look in several colors.
+- **Intensity variants** share the direction on purpose: the same fonts, colors and copy, so the client
+  compares only the amount of motion and expression. Build them from the same direction document, not by
+  adding motion to the stiller file; a variant built on top of another inherits its ceiling.
+
+For a level 3 variant, `brief` and `direction` apply in full. For levels 1 and 2, apply them too, except
+where the level's section in `references/intensity-levels.md` keeps a cap.
+
+## 4. Audit and compare
+
+Run the skill `audit` on each variant; a level 1 or 2 variant is judged against its own level (a still page
+is not a finding for lacking scenes, but still needs a product-specific direction). Then put the variants
+side by side:
+
+```bash
+node <plugin root>/scripts/compare.mjs <out file>.html <label>=<url or path> [<label>=<url or path> ...]
+```
+
+`<plugin root>` is the folder that holds `.claude-plugin/`, two levels above this skill's folder. The page
+shows each variant in a desktop and a phone frame that scroll independently; open it with a local server
+when the variants are local files.
+
+## 5. Present
+
+Give the client a short table: each variant, its value on the axis, who or what it suits (for example
+"Still: for older readers and low-end phones; nothing moves", "Scenes: the strongest impression, the longest
+page"), and the audit's verdict. Report requirement failures (overflow, contrast, copy) as failures;
+differences of taste are what the client is choosing between, so do not rank them away.

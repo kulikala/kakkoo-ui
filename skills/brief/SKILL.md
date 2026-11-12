@@ -1,6 +1,6 @@
 ---
 name: brief
-description: For a landing page or marketing website (LP/HP) that must have impact, write the brief and the order that an orchestrating agent gives a design agent (a subagent that designs and builds the page), especially when pages from earlier requests came back tidy but flat. Covers what to drop from the request, how to ask for strength, which assets to allow, which rules the orchestrator keeps and which decisions the designer owns, and what to review after a bold page comes back. When you build the page yourself, use direction; for app UI, use app-ui; when it is not yet clear which kind the target is, use kakkoo-ui.
+description: For a landing page or marketing website (LP/HP) that must have impact, write the brief and the order that an orchestrating agent gives a design agent (a subagent that designs and builds the page), especially when pages from earlier requests came back tidy but flat. Covers what to drop from the request, how to ask for strength, which assets to allow, which rules the orchestrator keeps and which decisions the designer owns, and what to review after a bold page comes back. For several versions at different levels of motion or in different directions, use variants. When you build the page yourself, use direction; for app UI, use app-ui; when it is not yet clear which kind the target is, use kakkoo-ui.
 ---
 
 # Briefs that get high-impact LP/HP from a design agent
