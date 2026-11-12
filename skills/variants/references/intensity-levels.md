@@ -1,14 +1,19 @@
 # Intensity levels
 
-For each level: a "required strength" section to put into the variant's brief in place of the one in the
-skill `brief`'s template, and the changes to make in that template's order. Patterns not to use are in the
-shared brief (`<section: patterns not to use>`), and for intensity variants the fonts, colors and type scale
-are in `<section: visual direction>`. Placeholders follow that template: `<angle brackets>` are replaced, `<section: X>` is the
-number of the brief's section on X. At every level, the order's no-machine-made-look item points to
-`<section: patterns not to use>` instead of `<section: required strength>`. The technical rules (reduced motion, a readable page when scripts fail,
-widths, sizes, contrast) are shared by all levels and stay in the shared part of the brief.
+For each level: the "required strength" section of the variant's brief, and the order for its designer.
+Levels 1 and 2 have their own complete orders; level 3 uses the skill `brief`'s template. Placeholders follow
+that template (`brief/references/brief-template.md`): `<angle brackets>` are replaced, `<section: X>` is the
+number of the brief's section on X, `<number: X>` a count or size from the project, and text between
+`[benchmark]` and `[/benchmark]`, `[earlier version]` and `[/earlier version]`, `[copy-only]` and
+`[/copy-only]` is kept only when its condition holds (as that template says).
+
+The shared brief holds the patterns not to use (`<section: patterns not to use>`) and, for intensity
+variants, the fonts, colors and type scale (`<section: visual direction>`). The technical rules (reduced
+motion, a readable page when scripts fail, widths, sizes, contrast) are shared by all levels.
 
 ## Level 1: Still
+
+### Required strength
 
 ```markdown
 ## <section number>. Required strength
@@ -22,6 +27,9 @@ first screen does not show the product, has failed.
   type weights <weights, e.g. 400-600>.
 - **The product itself**: <screen captures / the client's photos> shown large, at least half the hero's width
   or full width under the headline, dense and real enough that a reader recognizes their own work.
+- **Pictures**: apart from the logo and <screen captures / the client's photos>, pictures are drawn in code
+  from <parts of the product's real screens> and <physical objects from the customer's industry>. They do not
+  move.
 - **One showpiece for color**: frame, navigation and buttons stay quiet; color and texture gather in
   <the showpiece, e.g. the main screen capture and the screen tour>.
 - **Motion**: one short reveal on load. No loops, no parallax, no hover that scales.
@@ -32,14 +40,61 @@ Swap test: if a headline or picture would still work with another product's name
 direction again.
 ```
 
-Order changes for level 1: replace the first item of "What is wanted" with "An ordinary scrolling page in
-the order of the page sections; scale and the product's screens carry it"; drop the libraries and the 60fps
-item (motion is one short reveal on load); replace the no-machine-made-look item's second sentence with
-"Type weights and motion are limited as <section: required strength> says"; replace the item "The scene plan, the
-motion, the fonts and the colors (within ...) are yours to decide" with "The layout is yours to decide; fonts and colors
-are given in <section: visual direction>"; in the check and the report, read "scene" as "section".
+### Order
+
+```text
+You are a world-class art director for product pages and a front-end implementer. Design and implement
+<one landing page / the pages in scope in the project at <path>> that sell <product>, <one line on what the
+product does and who reads the page>. This is the still version: impact comes from scale, the product's own
+screens and one showpiece for color, not from motion.
+
+Working folder (change files only inside it; the brief, copy source and images may sit outside it and are
+only read): <path>
+
+The client's words (verbatim): "<client's words, unedited>"
+[earlier version]
+Treat the earlier version (<file or short description>) as falling short. Do not trace how it was built;
+redesign the layout from the brief.
+[/earlier version]
+
+Read first:
+1. <brief file> - the requirements. In particular <section: required strength>, <section: visual direction>
+   (fonts, colors and type scale are given there), <section: patterns not to use>, <section: copy rules>
+   (always follow them), <section: assets>, <section: brand rules>, and <section: technical rules>.
+2. Copy source: <file with the approved copy>. Take the copy from here and keep its meaning[copy-only]; take
+   nothing else from this file (not its layout, fonts or colors)[/copy-only]. Cutting it short is fine; do not
+   invent new claims, testimonials, track records, numerical effects or prices, and do not use the banned
+   words in <section: copy rules>.
+3. The assets are only the <number: image files> files in <images folder>. Look at each one before using it.
+
+What is wanted:
+- An ordinary scrolling page in the order of the <number: page sections> page sections; scale and the
+  product's screens carry it.
+- <Screen captures / The client's photos> large and real; other pictures drawn in CSS or SVG from
+  <parts of the product's screens> and <industry objects>, without motion.
+- In each section, a first point for the eye; at the end, the eye gathers on "<call to action>".
+- Motion: one short reveal on load, built so that the content is visible without it (with reduced motion, or
+  if scripts fail, the whole content is readable). No loops, parallax or hover that scales.
+- No horizontal overflow from <number: min width>px to <number: max width>px wide. Headings do not break inside
+  a word. Body text at least <number: body size>px, notes at least <number: note size>px, tap targets at least
+  44px, contrast WCAG AA. Interactive parts (<menu, screen switcher, modal, FAQ, ...>) as in
+  <section: technical rules>.
+- Do not use the patterns in <section: patterns not to use>. Type weights and motion are limited as
+  <section: required strength> says.
+- The layout is yours to decide; fonts and colors are given in <section: visual direction>.
+
+How to check: with browser automation (e.g. Playwright), screenshot the page one screen at a time at widths
+<number: desktop width> and <number: phone width>. Judge with your own eyes whether it belongs to this product
+and whether the first screen shows the product, and fix it until it does. Also confirm there is no horizontal
+overflow and no console error.
+
+When done, report briefly: the list of sections (what is seen in each), what you checked, and what remains
+unresolved.
+```
 
 ## Level 2: Motion
+
+### Required strength
 
 ```markdown
 ## <section number>. Required strength
@@ -55,6 +110,8 @@ scroll (60fps).
 - **Eye guidance**: in each section, decide the first point, the next point and the point to press, and lead
   the eye there with the order, size and light of the motion.
 - **The product itself**: <screen captures / the client's photos> shown large and real.
+- **Pictures**: apart from the logo and <screen captures / the client's photos>, pictures are drawn in code
+  from <parts of the product's real screens> and <physical objects from the customer's industry>.
 - **Scale and color**: the hero headline is the largest thing on the screen; color gathers in <the showpiece>.
   Type weights stay within <weights, e.g. 400-600> unless the client asked to drop that cap; then remove
   this sentence.
@@ -65,16 +122,65 @@ Swap test: if a headline, picture or motion would still work with another produc
 the direction again.
 ```
 
-Order changes for level 2: replace the first item of "What is wanted" with "A scrolling page in the order of
-the page sections, with motion that explains the product; sections may pin while their content changes";
-keep the libraries and 60fps; replace the no-machine-made-look item's second sentence with "Type weights are
-limited as <section: required strength> says; motion is not limited" (or drop it when the cap was dropped);
-replace the item "The scene plan, the motion, the fonts and the colors (within ...) are yours to decide" with "The layout and the
-motion are yours to decide; fonts and colors are given in <section: visual direction>"; in the check and the
-report, read "scene" as "section".
+### Order
+
+```text
+You are a world-class motion designer for product pages and a front-end implementer. Design and implement
+<one landing page / the pages in scope in the project at <path>> that sell <product>, <one line on what the
+product does and who reads the page>. This is the motion version: a scrolling page whose motion explains the
+product.
+
+Working folder (change files only inside it; the brief, copy source and images may sit outside it and are
+only read): <path>
+
+The client's words (verbatim): "<client's words, unedited>"
+[earlier version]
+Treat the earlier version (<file or short description>) as falling short. Do not trace how it was built;
+redesign the sections and their motion from the brief.
+[/earlier version]
+[benchmark]Do not imitate <benchmark>'s look; aim for motion of your own that goes beyond it.[/benchmark]
+
+Read first:
+1. <brief file> - the requirements. In particular <section: required strength>, <section: visual direction>
+   (fonts, colors and type scale are given there), <section: patterns not to use>, <section: copy rules>
+   (always follow them), <section: assets>, <section: brand rules>, and <section: technical rules>.
+2. Copy source: <file with the approved copy>. Take the copy from here and keep its meaning[copy-only]; take
+   nothing else from this file (not its layout, fonts or colors)[/copy-only]. Cutting it short is fine; do not
+   invent new claims, testimonials, track records, numerical effects or prices, and do not use the banned
+   words in <section: copy rules>.
+3. The assets are only the <number: image files> files in <images folder>. Look at each one before using it.
+
+What is wanted:
+- A scrolling page in the order of the <number: page sections> page sections, with motion that explains the
+  product; sections may pin while their content changes.
+- <Screen captures / The client's photos> large and real, moving with zoom, pan and layering where that
+  explains; other pictures drawn in CSS, SVG or Canvas from <parts of the product's screens> and
+  <industry objects>.
+- Eye guidance designed per section; at the end, gather the eye on "<call to action>".
+- 60fps. Mainly transform, opacity and clip-path; do not shake the layout. <Libraries with pinned versions,
+  e.g. GSAP + ScrollTrigger, Lenis> may be used. With reduced motion, or if the libraries fail to load, the
+  whole content is readable statically.
+- No horizontal overflow from <number: min width>px to <number: max width>px wide. Keep the motion on phones
+  without making it heavy. Headings do not break inside a word. Body text at least <number: body size>px,
+  notes at least <number: note size>px, tap targets at least 44px, contrast WCAG AA. Interactive parts
+  (<menu, screen switcher, modal, FAQ, ...>) as in <section: technical rules>.
+- Do not use the patterns in <section: patterns not to use>. Type weights are limited as
+  <section: required strength> says; motion is not limited.
+- The layout and the motion are yours to decide; fonts and colors are given in <section: visual direction>.
+
+How to check: with browser automation (e.g. Playwright), screenshot each section partway through the scroll
+at widths <number: desktop width> and <number: phone width>. Judge with your own eyes whether the motion
+explains the product and leads the eye, and whether the page belongs to this product, and fix it until it
+does. Also confirm there is no horizontal overflow and no console error.
+
+When done, report briefly: the list of sections (what is seen, how it moves), what you checked, and what
+remains unresolved.
+```
 
 ## Level 3: Scenes
 
-Use the "required strength" section and the order of the skill `brief`'s template
-(`brief/references/brief-template.md`) as they are. For intensity variants, replace "the fonts and the
-colors" in "yours to decide" with a pointer to <section: visual direction>.
+Use the "required strength" section and the order of the skill `brief`'s template as they are. For intensity
+variants, make two changes in the order: add `<section: visual direction>` and `<section: patterns not to
+use>` to "Read first", and replace "the fonts and the colors (within <section: brand rules>) are yours to
+decide" with "the scene plan and the motion are yours to decide; fonts and colors are given in
+<section: visual direction>". Point the no-machine-made-look item to `<section: patterns not to use>`.
