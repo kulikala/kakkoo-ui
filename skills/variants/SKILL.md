@@ -20,7 +20,8 @@ There are two axes. Decide which one the choice is about, and vary only that one
      weight, color and motion are kept: at this level they are the design, not a ceiling.
   2. **Motion**: an ordinary scrolling page with motion that explains the product (bars that grow, a marker
      that crosses and stops, rows that re-sort, a section that pins while its content changes) and designed
-     eye guidance. Type and color caps may stay; motion is uncapped.
+     eye guidance. Caps on type weight and color stay by default (drop them when the client asks for more);
+     motion is uncapped.
   3. **Scenes**: the page as a sequence of full-screen scenes, no caps on expression (the default of the
      skill `brief`).
 - **Direction**: different visual worlds at the same intensity: type, color, layout, material, each drawn
@@ -38,11 +39,16 @@ facts of the copy source like any other copy.
 ## 2. Share everything that is not the axis
 
 Write the shared part of the brief once: product and readers, page sections, copy rules and copy source,
-brand rules, assets, technical rules (see the skill `brief`, section 6). Each variant then gets only:
+brand rules, assets, the patterns not to use (in a section of their own, which each level's "required
+strength" section points to), technical rules (see the skill `brief`, section 6). For intensity variants the
+shared part also holds the visual direction: the orchestrator writes the direction (as in the skill
+`direction`, section 2) and fixes the fonts, the colors and the type scale in a "visual direction" section,
+so that every designer uses the same ones. Each variant then gets only:
 
-- its own "required strength" section, from `references/intensity-levels.md` for its level, and
+- its own "required strength" section and order adjustments, from `references/intensity-levels.md` for its
+  level, and
 - for direction variants, its own direction (as in the skill `direction`, section 2), with words for the
-  character that differ from the other variants'.
+  character that differ from the other variants'; fonts and colors are left to that variant's designer.
 
 Each variant is built in its own folder with the same file names, so the pages can be compared and swapped.
 
@@ -55,13 +61,15 @@ Each variant is built in its own folder with the same file names, so the pages c
   compares only the amount of motion and expression. Build them from the same direction document, not by
   adding motion to the stiller file; a variant built on top of another inherits its ceiling.
 
-For a level 3 variant, `brief` and `direction` apply in full. For levels 1 and 2, apply them too, except
-where the level's section in `references/intensity-levels.md` keeps a cap.
+For a level 3 variant, `brief` and `direction` apply in full. For levels 1 and 2, apply them too, with three
+exceptions set by the level's part of `references/intensity-levels.md`: its failure criterion replaces "a page
+that reads as an ordinary scrolling page has failed", the caps it keeps stay, and the order is adjusted as it
+says.
 
 ## 4. Audit and compare
 
-Run the skill `audit` on each variant; a level 1 or 2 variant is judged against its own level (a still page
-is not a finding for lacking scenes, but still needs a product-specific direction). Then put the variants
+Run the skill `audit` on each variant, telling it the variant's level; `audit` judges a level 1 or 2 variant
+against its own level (section 2 of `audit`). Then put the variants
 side by side:
 
 ```bash
@@ -69,8 +77,9 @@ node <plugin root>/scripts/compare.mjs <out file>.html <label>=<url or path> [<l
 ```
 
 `<plugin root>` is the folder that holds `.claude-plugin/`, two levels above this skill's folder. The page
-shows each variant in a desktop and a phone frame that scroll independently; open it with a local server
-when the variants are local files.
+shows each variant in a desktop and a phone frame that scroll independently. For local files, write the
+page into the folder that holds the variants' folders and serve that folder (for example
+`python3 -m http.server` there); the frames load each variant by a path relative to the page.
 
 ## 5. Present
 

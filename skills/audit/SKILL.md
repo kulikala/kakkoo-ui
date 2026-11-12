@@ -48,6 +48,11 @@ result that the measurements were not taken.
 
 ## 2. Look
 
+When the page is a variant at a stated intensity level (see the skill `variants`), judge it against that
+level: at level 1 (still) and level 2 (motion), an ordinary scrolling page and the caps the level keeps (few
+type weights, one accent, little motion) are the design, not findings; the page still needs a direction that
+belongs to this product, and the failure criterion of its level applies.
+
 Read the scroll screenshots and the page's copy against `references/ai-look-signs.md`. Write each finding as
 "sign - place". Then apply the swap test: replace the product name with a competitor's in your head; any
 headline, scene or picture that still works is a template finding.
