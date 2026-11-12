@@ -4,7 +4,8 @@ For each level: a "required strength" section to put into the variant's brief in
 skill `brief`'s template, and the changes to make in that template's order. Patterns not to use are in the
 shared brief (`<section: patterns not to use>`), and for intensity variants the fonts, colors and type scale
 are in `<section: visual direction>`. Placeholders follow that template: `<angle brackets>` are replaced, `<section: X>` is the
-number of the brief's section on X. The technical rules (reduced motion, a readable page when scripts fail,
+number of the brief's section on X. At every level, the order's no-machine-made-look item points to
+`<section: patterns not to use>` instead of `<section: required strength>`. The technical rules (reduced motion, a readable page when scripts fail,
 widths, sizes, contrast) are shared by all levels and stay in the shared part of the brief.
 
 ## Level 1: Still
@@ -34,8 +35,8 @@ direction again.
 Order changes for level 1: replace the first item of "What is wanted" with "An ordinary scrolling page in
 the order of the page sections; scale and the product's screens carry it"; drop the libraries and the 60fps
 item (motion is one short reveal on load); replace the no-machine-made-look item's second sentence with
-"Type weights and motion are limited as <section: required strength> says"; replace "The scene plan, the
-motion, the fonts and the colors are yours to decide" with "The layout is yours to decide; fonts and colors
+"Type weights and motion are limited as <section: required strength> says"; replace the item "The scene plan, the
+motion, the fonts and the colors (within ...) are yours to decide" with "The layout is yours to decide; fonts and colors
 are given in <section: visual direction>"; in the check and the report, read "scene" as "section".
 
 ## Level 2: Motion
@@ -68,7 +69,7 @@ Order changes for level 2: replace the first item of "What is wanted" with "A sc
 the page sections, with motion that explains the product; sections may pin while their content changes";
 keep the libraries and 60fps; replace the no-machine-made-look item's second sentence with "Type weights are
 limited as <section: required strength> says; motion is not limited" (or drop it when the cap was dropped);
-replace "The scene plan, the motion, the fonts and the colors are yours to decide" with "The layout and the
+replace the item "The scene plan, the motion, the fonts and the colors (within ...) are yours to decide" with "The layout and the
 motion are yours to decide; fonts and colors are given in <section: visual direction>"; in the check and the
 report, read "scene" as "section".
 
