@@ -49,8 +49,10 @@ result that the measurements were not taken.
 ## 2. Look
 
 When the page is a variant at a stated intensity level (see the skill `variants`), judge it against that
-level: at level 1 (still) and level 2 (motion), an ordinary scrolling page and the caps the level keeps (few
-type weights, one accent, little motion) are the design, not findings; the page still needs a direction that
+level: an ordinary scrolling page is the form of level 1 (still) and level 2 (motion), not a finding; at
+level 1, few type weights, one accent and almost no motion are the design; at level 2, few type weights and
+color gathered in one showpiece are the design (unless the client dropped those caps), while motion is
+uncapped and every motion must explain the product; the page still needs a direction that
 belongs to this product, and the failure criterion of its level applies.
 
 Read the scroll screenshots and the page's copy against `references/ai-look-signs.md`. Write each finding as

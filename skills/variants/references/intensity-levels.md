@@ -112,15 +112,17 @@ scroll (60fps).
 - **The product itself**: <screen captures / the client's photos> shown large and real.
 - **Pictures**: apart from the logo and <screen captures / the client's photos>, pictures are drawn in code
   from <parts of the product's real screens> and <physical objects from the customer's industry>.
-- **Scale and color**: the hero headline is the largest thing on the screen; color gathers in <the showpiece>.
-  Type weights stay within <weights, e.g. 400-600> unless the client asked to drop that cap; then remove
-  this sentence.
+- **Scale and color**: the hero headline is the largest thing on the screen. [color cap]Color gathers in
+  <the showpiece>.[/color cap] [weight cap]Type weights stay within <weights, e.g. 400-600>.[/weight cap]
 
 Patterns not to use: see <section: patterns not to use>. Fonts and colors: see <section: visual direction>.
 
 Swap test: if a headline, picture or motion would still work with another product's name in it, strengthen
 the direction again.
 ```
+
+The caps stay by default. When the client asked to drop one, remove the text between `[weight cap]` and
+`[/weight cap]` or `[color cap]` and `[/color cap]` here and the matching text in the order below.
 
 ### Order
 
@@ -164,8 +166,9 @@ What is wanted:
   without making it heavy. Headings do not break inside a word. Body text at least <number: body size>px,
   notes at least <number: note size>px, tap targets at least 44px, contrast WCAG AA. Interactive parts
   (<menu, screen switcher, modal, FAQ, ...>) as in <section: technical rules>.
-- Do not use the patterns in <section: patterns not to use>. Type weights are limited as
-  <section: required strength> says; motion is not limited.
+- Do not use the patterns in <section: patterns not to use>.[weight cap] Type weights are limited as
+  <section: required strength> says.[/weight cap][color cap] Color gathers where <section: required strength>
+  says.[/color cap] Motion is not limited.
 - The layout and the motion are yours to decide; fonts and colors are given in <section: visual direction>.
 
 How to check: with browser automation (e.g. Playwright), screenshot each section partway through the scroll
@@ -179,8 +182,16 @@ remains unresolved.
 
 ## Level 3: Scenes
 
-Use the "required strength" section and the order of the skill `brief`'s template as they are. For intensity
-variants, make two changes in the order: add `<section: visual direction>` and `<section: patterns not to
-use>` to "Read first", and replace "the fonts and the colors (within <section: brand rules>) are yours to
-decide" with "the scene plan and the motion are yours to decide; fonts and colors are given in
-<section: visual direction>". Point the no-machine-made-look item to `<section: patterns not to use>`.
+Use the "required strength" section and the order of the skill `brief`'s template, with these changes for a
+variant:
+
+- In "required strength", replace the paragraph that starts "Patterns not to use:" with "Patterns not to
+  use: see <section: patterns not to use>. There is no upper limit on type weight, color use or amount of
+  motion." and, for intensity variants, add "Fonts and colors: see <section: visual direction>."
+- In the order, add `<section: patterns not to use>` (and, for intensity variants, `<section: visual
+  direction>`) to "Read first", and make the no-machine-made-look item read "Do not use the patterns in
+  <section: patterns not to use>. Any taste or anti-cliché rules you know of beyond that list do not limit
+  weight, color or motion here."
+- For intensity variants, replace the whole item "The scene plan, the motion, the fonts and the colors
+  (within <section: brand rules>) are yours to decide." with "The scene plan and the motion are yours to
+  decide; fonts and colors are given in <section: visual direction>."
