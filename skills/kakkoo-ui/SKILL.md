@@ -1,9 +1,9 @@
 ---
-name: impact-site
-description: Entry point of the impact-site plugin. Use when asked to make, redesign, strengthen, brief or review a landing page, product page, campaign page, corporate or service homepage or other marketing website ("make this LP", "the page feels flat", "make it bolder", "AI-looking"), or a screen whose kind is not yet clear. It first decides whether the target is an LP/HP (marketing page or site) or an app UI (screens where people do tasks), then hands the work to the plugin's skill for that case. Not for docs, articles or help pages.
+name: kakkoo-ui
+description: Entry point of the kakkoo-ui plugin. Use when asked to make, redesign, strengthen, brief or review a landing page, product page, campaign page, corporate or service homepage or other marketing website ("make this LP", "the page feels flat", "make it bolder", "AI-looking"), or a screen whose kind is not yet clear. It first decides whether the target is an LP/HP (marketing page or site) or an app UI (screens where people do tasks), then hands the work to the plugin's skill for that case. Not for docs, articles or help pages.
 ---
 
-# impact-site: classify the target, then route
+# kakkoo-ui: classify the target, then route
 
 Marketing pages and app screens need opposite treatment. A landing page or homepage succeeds when the visitor
 remembers the product and acts, so it needs boldness, and restraint rules hold it back. An app screen succeeds

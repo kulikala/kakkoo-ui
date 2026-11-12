@@ -1,6 +1,6 @@
 ---
 name: direction
-description: Build or redesign a landing page or marketing website (LP/HP) with impact yourself, when no design subagent is used. Fixes a direction that belongs to this product only and a plan of scenes before any code, then builds and checks the page by looking at it. When another agent builds the page, use brief; to strengthen an existing page while keeping its content, use bolder; for app UI, use app-ui; when the kind of target is not yet clear, use impact-site.
+description: Build or redesign a landing page or marketing website (LP/HP) with impact yourself, when no design subagent is used. Fixes a direction that belongs to this product only and a plan of scenes before any code, then builds and checks the page by looking at it. When another agent builds the page, use brief; to strengthen an existing page while keeping its content, use bolder; for app UI, use app-ui; when the kind of target is not yet clear, use kakkoo-ui.
 ---
 
 # Build an LP/HP with impact yourself

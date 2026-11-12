@@ -1,11 +1,11 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "impact-site",
-  "description": "Local marketplace for the impact-site plugin",
+  "name": "kakkoo-ui",
+  "description": "Local marketplace for the kakkoo-ui plugin",
   "owner": { "name": "kulikala" },
   "plugins": [
     {
-      "name": "impact-site",
+      "name": "kakkoo-ui",
       "description": "Landing pages and websites with impact: tell an LP/HP from an app UI first, then brief a design agent, set a direction, build bolder, and audit the result; app UI gets restraint instead.",
       "version": "0.1.0",
       "author": { "name": "kulikala" },
