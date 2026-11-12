@@ -28,9 +28,10 @@ has failed.
   with large type and large pictures. Scrolling switches scenes like cuts in a film (a picture inside a pinned
   scene transforms into the next scene, text rearranges, the view zooms into the screen, and so on). Keep the
   content and order of the page sections in <section: page sections>; a section may be split into one or more scenes.
-- **Graphical**: no photos or illustrations. Pictures are drawn in code (CSS, SVG, Canvas). Animate
+- **Graphical**: no stock photos or illustrations. Apart from <screen captures / the client's photos>, pictures
+  are drawn in code (CSS, SVG, Canvas). Animate
   <parts of the product's real screens: bars, rows, markers, labels>, <physical objects from the customer's
-  industry>, and large numbers and letters themselves. Screen captures carry the scenes, shown large with
+  industry>, and large numbers and letters themselves. <Screen captures / The client's photos> carry the scenes, shown large with
   zoom, pan and layering.
 - **Motion that explains**: choose every motion because it helps the viewer understand what the product does.
   For example: <three or four motions that mirror what this product does>.
@@ -66,7 +67,7 @@ shapes, no illustrations.
 Without an earlier version, name the project's approved copy (or the brief) as the copy source.
 
 ```text
-You are a world-class motion graphics director and front-end implementer. Design and implement <one landing page / the pages in scope in the project at
+You are a world-class <role that fits the form, e.g. motion graphics director> and front-end implementer. Design and implement <one landing page / the pages in scope in the project at
 <path>> that sell <product>, <one line on what the product does and who reads the page>.
 
 Working folder (change files only inside it; the brief, copy source and images may sit outside it and are
@@ -82,7 +83,8 @@ it.[/benchmark]
 
 Read first:
 1. <brief file> - the requirements. In particular <section: required strength>, <section: copy rules> (always
-   follow them), <section: assets> (logo and screen captures only, every other picture drawn in code),
+   follow them), <section: assets> (logo and <screen captures / the client's photos> only, every other picture
+   drawn in code),
    <section: brand rules>, and <section: technical rules> (accessibility, interactive parts, allowed
    libraries).
 2. Copy source: <file with the approved copy>. Take the copy from here and keep its meaning[copy-only]; take
@@ -93,10 +95,10 @@ Read first:
 
 What is wanted:
 - A sequence of full-screen scenes. Scrolling switches scenes like cuts in a film; inside a scene, shapes,
-  type and screen captures transform into the next. Keep the content and order of the <number: page sections> page sections; a section
+  type and <screen captures / photos> transform into the next. Keep the content and order of the <number: page sections> page sections; a section
   may be split into several scenes.
 - Pictures drawn in CSS, SVG, Canvas (<parts of the product's screens>, <industry objects>, huge type and
-  numbers). Screen captures carry the scenes, with zoom, pan and layering.
+  numbers). <Screen captures / The client's photos> carry the scenes, with zoom, pan and layering.
 - Eye guidance designed per scene; at the end, gather the eye on "<call to action>".
 - 60fps. Mainly transform, opacity and clip-path; do not shake the layout. <Libraries with pinned versions,
   e.g. GSAP + ScrollTrigger, Lenis> may be used. With reduced motion, or if the libraries fail to load, the
@@ -112,8 +114,8 @@ What is wanted:
 - When boldness and a rule in the brief conflict, keep the rule and find another bold way.
 
 How to check: with browser automation (e.g. Playwright), screenshot each scene partway through the scroll at
-widths <number: desktop width> and <number: phone width>. Judge with your own eyes whether it looks like motion graphics and
-whether it is bold, and fix it until it does. Also confirm there is no horizontal overflow and no console
+widths <number: desktop width> and <number: phone width>. Judge with your own eyes whether it has impact (bold, striking,
+not merely tidy) and whether it belongs to this product, and fix it until it does. Also confirm there is no horizontal overflow and no console
 error.
 
 When done, report briefly: the list of scenes (for each scene, what is seen, how it moves and how it leads

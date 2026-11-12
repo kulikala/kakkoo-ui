@@ -30,7 +30,8 @@ gives them a reason (see the skill `audit`, its reference on AI-look signs).
 
 ## 3. Redesign from the direction and the scene plan
 
-Write the direction and plan the scenes as in the skill `direction` (sections 2 and 3), using the existing
+Write the direction and name the form and plan the page as in the skill `direction` (sections 2
+and 3), using the existing
 copy. Cutting copy short or splitting it across scenes is fine; changing its meaning or adding claims is not.
 
 ## 4. Build, look, audit

@@ -34,6 +34,14 @@ Local only. In Claude Code:
 /plugin install kakkoo-ui@kakkoo-ui
 ```
 
-## License
+## License and credits
 
 MIT.
+
+- The direction fields in `direction` (product, character words that fit no other product, world, signature)
+  and the review approach in `app-ui` (deciding how much to change, fixing one aspect at a time) follow ideas
+  from unslop by Damir Sokolovsky (https://github.com/heydamir/unslop), CC BY 4.0. The text here is newly
+  written.
+- Hallmark (https://github.com/nutlope/hallmark), Impeccable (https://github.com/pbakaus/impeccable) and
+  Taste Skill (https://github.com/leonxlnx/taste-skill) served as references for which capabilities a design
+  plugin offers; no text or assets were taken from them.

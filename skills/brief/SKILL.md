@@ -19,15 +19,14 @@ Roles and terms used throughout:
   project's approved copy, or the brief itself).
 - **Scene**: one full-screen step of the page; the **scene plan** is which scenes the page has and how
   they connect.
-- **Impact** (also "strength"): the single target of this skill - a viewer remembers the page because it plays
-  like motion graphics, not like a document. "Bold" names the same target. The form asked for below,
-  a sequence of full-screen scenes, is the strongest default; another form may be named instead when
+- **Impact** (also "strength", "bold"): the visitor remembers this product the next day and takes the step
+  the page asks for, because the page itself was striking, not merely tidy. The means asked for below, a
+  sequence of full-screen scenes with motion like motion graphics, is the strongest default; another form may be named instead when
   it suits the product, as long as the request still names a form and a failure criterion (section 3).
 
 How strong the page comes out depends more on the brief and the order than on the model. With the same model,
 a request full of restraint rules returns a page that is tidy and forgettable; a request that names the page's
-form, says what counts as failure and asks for motion that explains the product returns a page that plays like
-motion graphics.
+form, says what counts as failure and asks for motion that explains the product returns a page with impact.
 
 The orchestrator's job here runs from writing the brief and the order (sections 1-6 below) to reviewing the
 delivered page (the end of section 6, and section 7). When drafting, read `references/brief-template.md`: templates for the brief's "required
@@ -90,8 +89,9 @@ is the user's customer and the user relays them, the customer's words as relayed
 
 ## 4. Limit the assets and have the pictures drawn in code
 
-Allow only the logo and screen captures of the product, and have every other picture drawn in code (CSS,
-SVG, Canvas). Leave out photos and illustrations, including illustrations of people.
+Allow only the logo and screen captures of the product (or, for a product without a screen, the client's own
+photos; see the last point below), and have every other picture drawn in code (CSS, SVG, Canvas). Leave out
+stock photos and illustrations, including illustrations of people.
 
 - Without ready-made pictures, the designer builds its pictures from the product itself, for example the reader's
   problem drawn as a diagram of what goes wrong, or each user role shown by zooming into a different part of
@@ -99,7 +99,7 @@ SVG, Canvas). Leave out photos and illustrations, including illustrations of peo
 - List the raw material for those pictures in the brief's "required strength" section: parts that appear on the product's real screens
   (bars, rows, markers, labels, status colors) and physical objects from the customer's industry. Pictures made
   from the product stop working if the product name is swapped, so they do not read as generic.
-- Screen captures carry the scenes: shown large, with zoom, pan and layering.
+- Screen captures (or the client's photos) carry the scenes: shown large, with zoom, pan and layering.
 - When the product has no screen (a physical product, a venue, a service delivered by people, an event),
   real photos the client supplies of the product, the place or the people take the role of the screen
   captures. Stock photos and generic illustrations stay out either way.
@@ -137,7 +137,7 @@ reader do not get in the way of impact; caps do.
   44px tap targets or AA contrast): the designer finds another bold way rather than breaking the rule.
 - **Ask the designer to look at its own result.** With whatever browser automation it has, it screenshots each
   scene partway through the scroll at a desktop and a phone width, judges with its own eyes whether the page
-  plays like motion graphics and is bold, and fixes it until it does. This self-review tends to raise the level
+  has impact and belongs to this product, and fixes it until it does. This self-review tends to raise the level
   of the result.
 - **After delivery, the orchestrator checks** the copy against the copy source and the copy rules (banned
   words, invented claims), horizontal overflow, and the quality of the copy in the page's language, then runs

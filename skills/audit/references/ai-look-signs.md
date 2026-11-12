@@ -43,7 +43,7 @@ that belongs to this product, not a quieter version of the same default.
 ## Copy
 
 - Exclamation marks, greetings and hype words that fit any product ("revolutionary", "seamless", "next-gen",
-  "supercharge", "unlock").
+  "supercharge", "unlock", and their equivalents in the page's language).
 - Numbers without a source or a comparison ("+300%", "10,000 teams").
 - Headlines built as "X, but Y" or "Not just X. Y." with nothing specific in them.
 - Forms or buttons that do nothing (a newsletter field with no backend), placeholder links.

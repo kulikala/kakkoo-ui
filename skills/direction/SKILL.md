@@ -1,6 +1,6 @@
 ---
 name: direction
-description: Build or redesign a landing page or marketing website (LP/HP) with impact yourself, when no design subagent is used. Fixes a direction that belongs to this product only and a plan of scenes before any code, then builds and checks the page by looking at it. When another agent builds the page, use brief; to strengthen an existing page while keeping its content, use bolder; for app UI, use app-ui; when the kind of target is not yet clear, use kakkoo-ui.
+description: Build or redesign a landing page or marketing website (LP/HP) with impact yourself, when no design subagent is used. Fixes a direction that belongs to this product only, the page's form and a plan of its parts before any code, then builds and checks the page by looking at it. When another agent builds the page, use brief; to strengthen an existing page while keeping its content, use bolder; for app UI, use app-ui; when the kind of target is not yet clear, use kakkoo-ui.
 ---
 
 # Build an LP/HP with impact yourself
@@ -19,7 +19,7 @@ rules the client fixed) are yours to keep as well.
 
 Collect what the page may say and show: the product and what it does, who reads the page and what they
 struggle with, the call to action, the approved copy or the facts copy may be written from, the brand rules,
-the assets (logo, screen captures), and the technical constraints of the project. Copy stays within these
+the assets (logo, screen captures, or the client's own photos when the product has no screen), and the technical constraints of the project. Copy stays within these
 facts: no invented numbers, customers, testimonials or prices. When a fact the page needs is missing, ask the
 caller or leave a visible placeholder that names the missing fact.
 
@@ -39,14 +39,14 @@ Write it down in a few lines before designing, so every later choice can be chec
 When the caller is reachable and the page is a redesign or the product is unfamiliar, show the direction and
 wait for agreement before building; a wrong direction costs a whole build.
 
-## 3. Plan the scenes
+## 3. Name the form and plan the page
 
 Name the page's form first. The default, and the strongest for impact, is a sequence of scenes (full-screen
 steps), one idea each; another form may be chosen when it suits the product better, as long as it is named
 and the failure criterion (a merely tidy, ordinary scrolling page) still holds. For each scene or part, plan what is seen, the one point the eye
 lands on first, how the scene moves, and how it leads into the next. Keep the order of the page's content; a
-section may take several scenes. The last scene gathers the eye on the call to action. Check the plan with the
-swap test: if a scene would still work with another product's name in it, change it.
+section may take several scenes. The last scene or part gathers the eye on the call to action. Check the plan with
+the swap test: if a scene or part would still work with another product's name in it, change it.
 
 ## 4. Build
 
@@ -56,6 +56,6 @@ transform, opacity and clip-path so the layout does not shift.
 
 ## 5. Look, then fix
 
-Screenshot each scene partway through the scroll at a desktop and a phone width, and judge with your own eyes
+Screenshot the page one screen at a time down the scroll at a desktop and a phone width, and judge with your own eyes
 whether the page is bold and whether it follows the direction. Fix what one look shows before looking again.
 Then run the skill `audit` on the page before handing it over.
