@@ -7,11 +7,13 @@ between `[benchmark]` and `[/benchmark]` is kept only when the client named a be
 `[earlier version]` and `[/earlier version]` only when an earlier version exists; text between
 `[copy-only]` and `[/copy-only]` only when the copy source is not the brief. The fixed values in all three
 templates (60fps, 44px tap targets, WCAG AA) are defaults that the project's technical rules override; when
-the project has no technical rules, use widths 320-1440px, body text 16px and notes 14px. Translate
+the project has no technical rules, use widths 320-1440px, body text 16px, notes 14px, and screenshots at 1440px and 390px. Translate
 the templates into the language the brief and the order are written in (see SKILL.md), keeping the meaning of
 these lines: the failure criterion, the instruction not to trace the earlier version, the bar together with
 "do not imitate it" (when the client named a benchmark), the restriction of the copy source to copy only, and
-the self-review.
+the self-review. The templates are written for the default form, a sequence of full-screen scenes; when
+another form is named, rewrite the "Slide-like structure" bullet and the first item of "What is wanted" to
+describe that form, and keep the failure criterion.
 
 ## Brief: required strength
 
@@ -28,7 +30,8 @@ has failed.
   with large type and large pictures. Scrolling switches scenes like cuts in a film (a picture inside a pinned
   scene transforms into the next scene, text rearranges, the view zooms into the screen, and so on). Keep the
   content and order of the page sections in <section: page sections>; a section may be split into one or more scenes.
-- **Graphical**: no stock photos or illustrations. Apart from <screen captures / the client's photos>, pictures
+- **Graphical**: no stock photos or illustrations. Apart from the logo and <screen captures / the client's
+  photos>, pictures
   are drawn in code (CSS, SVG, Canvas). Animate
   <parts of the product's real screens: bars, rows, markers, labels>, <physical objects from the customer's
   industry>, and large numbers and letters themselves. <Screen captures / The client's photos> carry the scenes, shown large with

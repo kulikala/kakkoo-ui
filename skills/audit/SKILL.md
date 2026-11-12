@@ -8,7 +8,9 @@ description: Review a built landing page or marketing website (LP/HP), given as 
 The audit finds what keeps a page from impact and what boldness may have broken. Run on someone else's page,
 it reports and fixes only when the caller asked for fixes, because some findings (copy, brand) are the
 caller's to decide. Run by the agent that built the page (from `direction` or `bolder`), that agent fixes the
-failures, risks and AI-look signs itself and reports only the copy and brand findings it cannot settle.
+failures, risks and AI-look signs itself and reports only the copy and brand findings it cannot settle. Run
+by an orchestrator on a page a design subagent built (from `brief`), the orchestrator sends the findings back
+to that designer to fix, as `brief` section 7 says.
 
 ## 1. Measure
 
