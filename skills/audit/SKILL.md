@@ -1,12 +1,14 @@
 ---
 name: audit
-description: Review a built landing page or marketing website (LP/HP), given as a file, a local server or a URL - for signs that it looks machine-made or like a template, for copy that strays from its source, and for the risks a bold page brings (page length, in-page links, narrow screens, drift from the brief). Measures with a bundled Playwright script and returns findings with locations. Use after building or strengthening an LP/HP, or when asked whether a page looks AI-made. For app screens, use app-ui, whose review keeps restraint rules.
+description: Review a built landing page or marketing website (LP/HP), given as a file, a local server or a URL - for signs that it looks machine-made or like a template, for copy that strays from its source, and for the risks a bold page brings (page length, in-page links, narrow screens, drift from the brief). Measures with the plugin's script (Playwright itself is not bundled) and returns findings with locations. Use after building or strengthening an LP/HP, or when asked whether a page looks AI-made. For app screens, use app-ui, whose review keeps restraint rules.
 ---
 
 # Audit an LP/HP
 
-The audit finds what keeps a page from impact and what boldness may have broken. It reports first and
-fixes only when the caller asked for fixes, because some findings (copy, brand) are the caller's to decide.
+The audit finds what keeps a page from impact and what boldness may have broken. Run on someone else's page,
+it reports and fixes only when the caller asked for fixes, because some findings (copy, brand) are the
+caller's to decide. Run by the agent that built the page (from `direction` or `bolder`), that agent fixes the
+failures, risks and AI-look signs itself and reports only the copy and brand findings it cannot settle.
 
 ## 1. Measure
 
@@ -22,18 +24,27 @@ Playwright is not bundled. Use one the project already has, or install it in a s
 (`npm i playwright && npx playwright install chromium`) and pass that folder; do not install it globally
 without the caller's agreement. A local HTML file is served or opened as a `file://` URL.
 
-The script writes `report.json` and screenshots to the output folder and prints a summary. It measures, at
-widths 320, 360, 390, 768, 1024, 1280 and 1440: horizontal overflow, console errors, tap targets under 44px,
-text under 14px, low text contrast (approximate, against the nearest opaque background), the page length in
-screen heights, and in-page links whose target lands hidden under a fixed header. Exit code 1 means a
-failure (overflow or a console error); the other items are warnings to judge.
+The path given in `PLAYWRIGHT_PATH` may be absolute or relative to the current folder. `--widths 360,1280`
+limits the widths.
+
+The script writes `report.json` and screenshots to the output folder and prints a summary. At widths 320,
+360, 390, 768, 1024, 1280 and 1440 it scrolls the page one screen at a time, saves a screenshot of each step
+(`w<width>-s<step>.png`) and measures what each step shows: horizontal overflow, console errors, tap targets
+under 44px, text under 14px, low text contrast, the page length in screen heights, and in-page links whose
+target lands hidden under a fixed header. A last pass at the narrowest width saves screenshots with reduced
+motion (`reduced-motion-*.png`) and with JavaScript disabled (`no-js-*.png`). Exit code 1 means a failure
+(overflow or a console error); the other items are warnings to judge.
+
+What the script cannot judge: contrast of text over images, gradients, canvas or SVG (text over images and
+gradients is counted as `contrastSkipped`, text over canvas or SVG is compared against white), overlap of
+text and pictures, and whether the page follows the brief. Check those by looking (sections 2 and 4).
 
 When the script cannot run, check the same items by looking at screenshots and the code, and say in the
 result that the measurements were not taken.
 
 ## 2. Look
 
-Read the screenshots and the page's copy against `references/ai-look-signs.md`. Write each finding as
+Read the scroll screenshots and the page's copy against `references/ai-look-signs.md`. Write each finding as
 "sign - place". Then apply the swap test: replace the product name with a competitor's in your head; any
 headline, scene or picture that still works is a template finding.
 
@@ -49,9 +60,11 @@ For a page with pinned scenes, scroll-driven motion or large type:
 
 - **Page length and scroll positions**: very long pages (dozens of screen heights) make in-page links land at
   the wrong place and scrolling on phones heavy.
-- **Narrow screens**: text and pictures overlapping or shrinking inside pinned stages at 320-390px.
-- **Reduced motion and failed scripts**: with `prefers-reduced-motion` or the animation library blocked, the
-  whole content is still readable.
+- **Narrow screens**: text and pictures overlapping or shrinking inside pinned stages, in the 320-390px
+  scroll screenshots.
+- **Reduced motion and failed scripts**: in the `reduced-motion-*` and `no-js-*` screenshots, the whole
+  content is still readable.
+- **Contrast the script skipped**: text over pictures, gradients, canvas or SVG, checked by eye.
 - **Drift from the brief**: patterns the brief banned, brand rules, and type sizes against the technical rules.
 
 ## 5. Report

@@ -24,8 +24,8 @@ would fit any product, motion that decorates without explaining.
 
 Find the rules in the project (design docs, the earlier brief, loaded design skills, CSS conventions) that cap
 expression and are not brand rules the client asked for: limits on type weight, on where color may appear, on
-the amount of motion. They stop applying to this page. Patterns that make a page look machine-made remain
-banned (see the skill `audit`, its reference on AI-look signs).
+the amount of motion. They stop applying to this page. Patterns that make a page look machine-made still count against it, unless the product or a brand rule
+gives them a reason (see the skill `audit`, its reference on AI-look signs).
 
 ## 3. Redesign from the direction and the scene plan
 

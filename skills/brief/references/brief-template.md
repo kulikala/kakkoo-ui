@@ -64,8 +64,8 @@ shapes, no illustrations.
 Without an earlier version, name the project's approved copy (or the brief) as the copy source.
 
 ```text
-You are a world-class motion graphics director and front-end implementer. Design and implement one landing
-page that sells <product>, <one line on what the product does and who reads the page>.
+You are a world-class motion graphics director and front-end implementer. Design and implement <one landing page / the pages in scope in the project at
+<path>> that sell <product>, <one line on what the product does and who reads the page>.
 
 Working folder (change files only inside it; the brief, copy source and images may sit outside it and are
 only read): <path>

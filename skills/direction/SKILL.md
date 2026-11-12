@@ -9,8 +9,9 @@ A page built without a direction drifts to the average of every page the model h
 and button, three icon cards, a gradient. The way out is to decide, before writing code, what makes this page
 belong to this product only, and then to build boldly inside that decision.
 
-The principles in the skill `brief` (sections 1-5: no caps on expression, a named form and failure criterion,
-pictures drawn from the product, motion that explains the product) apply in the same way when you are the
+The principles in the skill `brief` (sections 1-5: no caps on expression, no tracing of an earlier version
+when redesigning, a named form and failure criterion, pictures drawn from the product, motion that explains
+the product) apply in the same way when you are the
 designer. Its section 6 rules that protect the reader (copy rules, accessibility, readable fallbacks, brand
 rules the client fixed) are yours to keep as well.
 

@@ -20,8 +20,8 @@ Roles and terms used throughout:
 - **Scene**: one full-screen step of the page; the **scene plan** is which scenes the page has and how
   they connect.
 - **Impact** (also "strength"): the single target of this skill - a viewer remembers the page because it plays
-  like motion graphics, not like a document. "Bold" names the same target. The form this skill asks for,
-  a sequence of full-screen scenes, is the strongest one it knows; another form may be named instead when
+  like motion graphics, not like a document. "Bold" names the same target. The form asked for below,
+  a sequence of full-screen scenes, is the strongest default; another form may be named instead when
   it suits the product, as long as the request still names a form and a failure criterion (section 3).
 
 How strong the page comes out depends more on the brief and the order than on the model. With the same model,
@@ -123,8 +123,9 @@ reader do not get in the way of impact; caps do.
 - **The orchestrator writes into the brief:** the product and its readers; the page sections, their content and
   order (a section may become several scenes); copy rules (the project's banned words, claims not to invent,
   what not to show such as prices or forms, the level of politeness); brand rules the client fixed; assets;
-  the patterns to avoid; technical rules (one file,
-  which external libraries and pinned versions may load, widths with no horizontal overflow, minimum font and
+  the patterns to avoid; technical rules (for a standalone page: one file; inside an existing project or a site with several
+  pages: the project's stack, the routes or pages in scope, and the shared parts not to change; then which
+  external libraries and pinned versions may load, widths with no horizontal overflow, minimum font and
   tap-target sizes, contrast, behavior of interactive parts, and that the whole content is readable statically
   under reduced motion or when the libraries fail to load).
 - **The designer decides:** the scene plan, the motion and which motions to use, the fonts, the colors (within
@@ -154,4 +155,5 @@ client instead:
   rules and the copy source, and check the page against the patterns to avoid and the brand rules in the
   brief.
 
-The skill `audit` runs these checks with a measuring script.
+The skill `audit` runs this review: its script measures page length and in-page links and takes the scroll
+screenshots for the other checks, which are made by looking.

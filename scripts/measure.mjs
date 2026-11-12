@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 // Measure a page at several widths: horizontal overflow, console errors, small tap targets,
 // small text, low contrast, page length in screen heights, in-page links hidden under a fixed header.
+// It scrolls the page one screen at a time, measuring and screenshotting each step, so content that
+// scroll-driven animation reveals is included. A last pass at the narrowest width screenshots the page
+// with reduced motion and with JavaScript disabled.
 // Usage: PLAYWRIGHT_PATH=<dir>/node_modules/playwright node measure.mjs <url> <out dir> [--widths 320,390,1440] [--app]
-// --app: app UI mode (no page-length warning; the script is shared by the audit and app-ui skills).
+// --app: app UI mode (no page-length warning, no scroll screenshots beyond the first screen).
 // Exit code 1 when any width has horizontal overflow or a console error.
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
@@ -21,7 +24,7 @@ const pwPath = process.env.PLAYWRIGHT_PATH;
 let chromium;
 try {
   const require = createRequire(import.meta.url);
-  ({ chromium } = require(pwPath || 'playwright'));
+  ({ chromium } = require(pwPath ? path.resolve(process.cwd(), pwPath) : 'playwright'));
 } catch (e) {
   console.error(`Playwright not found (${pwPath || 'playwright'}). Set PLAYWRIGHT_PATH to <dir>/node_modules/playwright.`);
   process.exit(2);
@@ -72,6 +75,7 @@ function inspect() {
 
   const smallText = [];
   const lowContrast = [];
+  let contrastSkipped = 0;
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   const seen = new Set();
   while (walker.nextNode()) {
@@ -83,6 +87,7 @@ function inspect() {
     if (size < 14) smallText.push(`${label(el)} ${size}px`);
     const fg = parse(s.color);
     const bg = bgOf(el);
+    if (fg && !bg) contrastSkipped++;
     if (fg && bg) {
       const [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x);
       const ratio = (a + 0.05) / (b + 0.05);
@@ -103,7 +108,7 @@ function inspect() {
   return {
     overflowPx,
     pageHeights: +(doc.scrollHeight / window.innerHeight).toFixed(1),
-    smallTargets, smallText, lowContrast, fixedTop, anchors,
+    smallTargets, smallText, lowContrast, contrastSkipped, fixedTop, anchors,
   };
 }
 
@@ -136,13 +141,30 @@ for (const width of widths) {
     if (top === 'missing') hiddenAnchors.push(`${href} (no target)`);
     else if (after !== null && (after < r.fixedTop - 1 || after > height)) hiddenAnchors.push(`${href} lands at ${Math.round(after)}px`);
   }
-  await page.evaluate(() => { location.hash = ''; window.scrollTo(0, 0); });
-  await page.screenshot({ path: path.join(outDir, `w${width}-top.png`) });
-  await page.screenshot({ path: path.join(outDir, `w${width}-full.png`), fullPage: r.pageHeights <= 30 });
+  // Scroll one screen at a time: screenshot each step and add what each step reveals.
+  const union = (a, b) => [...new Set([...a, ...b])];
+  const steps = appMode ? 1 : Math.min(Math.ceil(r.pageHeights), 60);
+  const shots = [];
+  for (let i = 0; i < steps; i++) {
+    await page.evaluate((y) => window.scrollTo(0, y), i * height);
+    await page.waitForTimeout(i === 0 ? 100 : 600);
+    const name = `w${width}-s${String(i).padStart(2, '0')}.png`;
+    await page.screenshot({ path: path.join(outDir, name) });
+    shots.push(name);
+    if (i > 0) {
+      const more = await page.evaluate(inspect);
+      r.smallTargets = union(r.smallTargets, more.smallTargets);
+      r.smallText = union(r.smallText, more.smallText);
+      r.lowContrast = union(r.lowContrast, more.lowContrast);
+      r.contrastSkipped = Math.max(r.contrastSkipped, more.contrastSkipped);
+      r.overflowPx = Math.max(r.overflowPx, more.overflowPx);
+    }
+  }
 
   const entry = {
     overflowPx: r.overflowPx, consoleErrors: errors, pageHeights: r.pageHeights,
-    smallTargets: r.smallTargets, smallText: r.smallText, lowContrast: r.lowContrast, hiddenAnchors,
+    smallTargets: r.smallTargets, smallText: r.smallText, lowContrast: r.lowContrast,
+    contrastSkipped: r.contrastSkipped, hiddenAnchors, screenshots: shots,
   };
   report.widths[width] = entry;
   if (r.overflowPx > 0 || errors.length) failed = true;
@@ -151,9 +173,33 @@ for (const width of widths) {
   if (r.smallTargets.length) warn.push(`${r.smallTargets.length} small targets`);
   if (r.smallText.length) warn.push(`${r.smallText.length} small text`);
   if (r.lowContrast.length) warn.push(`${r.lowContrast.length} low contrast`);
+  if (r.contrastSkipped) warn.push(`${r.contrastSkipped} text over images/gradients not checked`);
   if (hiddenAnchors.length) warn.push(`${hiddenAnchors.length} anchors off`);
   console.log(`${width}px: overflow ${r.overflowPx}px, errors ${errors.length}${warn.length ? ' | ' + warn.join(', ') : ''}`);
   await page.close();
+}
+// Fallback pass at the narrowest width: reduced motion, then JavaScript disabled.
+const fw = Math.min(...widths);
+const fh = fw < 768 ? 844 : 800;
+report.fallback = {};
+for (const [mode, opts] of [['reduced-motion', { reducedMotion: 'reduce' }], ['no-js', { javaScriptEnabled: false }]]) {
+  const ctx = await browser.newContext({ viewport: { width: fw, height: fh }, ...opts });
+  const page = await ctx.newPage();
+  await page.goto(url, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(300);
+  const heights = await page.evaluate(() => document.documentElement.scrollHeight / window.innerHeight);
+  const steps = appMode ? 1 : Math.min(Math.ceil(heights), 60);
+  const shots = [];
+  for (let i = 0; i < steps; i++) {
+    await page.evaluate((y) => window.scrollTo(0, y), i * fh);
+    await page.waitForTimeout(150);
+    const name = `${mode}-w${fw}-s${String(i).padStart(2, '0')}.png`;
+    await page.screenshot({ path: path.join(outDir, name) });
+    shots.push(name);
+  }
+  report.fallback[mode] = { width: fw, pageHeights: +heights.toFixed(1), screenshots: shots };
+  console.log(`${mode} at ${fw}px: ${shots.length} screenshots`);
+  await ctx.close();
 }
 await browser.close();
 fs.writeFileSync(path.join(outDir, 'report.json'), JSON.stringify(report, null, 2));

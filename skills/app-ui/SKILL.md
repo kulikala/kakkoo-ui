@@ -32,8 +32,15 @@ feedback; every screen designed in its empty, loading, error and full states; nu
    supported width). The measuring script of the plugin runs in app mode:
 
    ```bash
-   PLAYWRIGHT_PATH=<folder>/node_modules/playwright node <plugin root>/scripts/measure.mjs <url> <out dir> --app
+   PLAYWRIGHT_PATH=<folder>/node_modules/playwright node <plugin root>/scripts/measure.mjs <url> <out dir> --app --widths <widths>
    ```
+
+   Pass the widths the app supports in `--widths` (for example `1024,1280,1440`, plus the narrowest
+   supported width); overflow below the supported range is not a finding. `PLAYWRIGHT_PATH` may be absolute
+   or relative to the current folder. In app mode the script measures the first screen of each width and
+   skips the page-length warning. Its 44px tap-target and 14px text warnings are findings for touch
+   screens and for body text; in dense desktop tables and toolbars, judge them against the rows' purpose
+   (a 32px row button on a mouse-driven admin table is acceptable, a 12px body text is not).
 
    `<plugin root>` is the folder that holds `.claude-plugin/`, two levels above this skill's folder.
    Playwright is not bundled; use the project's own or one installed in a scratch folder, not a global

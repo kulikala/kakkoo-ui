@@ -15,9 +15,11 @@ rules that hold it back are exactly what make an app screen easy to use.
 | `audit` | Review a built LP/HP: measurements, AI-look and template signs, copy, risks of boldness |
 | `app-ui` | Build, review or fix app screens with restraint rules |
 
-`scripts/measure.mjs` measures a page with Playwright at several widths: horizontal overflow, console errors,
-tap targets under 44px, text under 14px, low contrast, page length, and in-page links hidden under a fixed
-header. Playwright is not bundled; pass its folder with `PLAYWRIGHT_PATH`.
+`scripts/measure.mjs` measures a page with Playwright at several widths, scrolling one screen at a time:
+horizontal overflow, console errors, tap targets under 44px, text under 14px, low contrast, page length, and
+in-page links hidden under a fixed header. It saves a screenshot of each scroll step, plus reduced-motion and
+no-JavaScript screenshots at the narrowest width. Playwright is not bundled; pass its folder (absolute or
+relative) with `PLAYWRIGHT_PATH`.
 
 ```bash
 PLAYWRIGHT_PATH=<folder>/node_modules/playwright node scripts/measure.mjs <url> <out dir> [--widths 360,1280] [--app]
@@ -34,4 +36,4 @@ Local only. In Claude Code:
 
 ## License
 
-MIT. The text is original; other design skills were used only as a reference for what such a plugin offers.
+MIT.
