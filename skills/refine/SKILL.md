@@ -1,6 +1,7 @@
 ---
 name: refine
-description: Finish a built landing page or marketing website (LP/HP) after the client has seen or touched it - turn the client's impressions ("too dark", "twitchy", "unstable on my phone", "make it bigger", "doesn't sound like us") into measurable criteria, fix them, and tell the client what each fix trades off. Covers colors, copy, the size of motion, scroll pacing and stability on real phones. Use for a feedback round on an existing page; to make it bolder in structure, use bolder; for a review without client feedback, use audit; for app UI, use app-ui.
+description: Finish a built landing page or marketing website (LP/HP) after the client has seen or touched it - turn the client's impressions ("too dark", "twitchy", "unstable on my phone", "make it bigger", "doesn't sound like us") into measurable criteria, fix them, and tell the client what each fix trades off. Covers colors, copy, the size of motion, scroll pacing and stability on real phones. Use for a feedback round on an existing page whose structure and look stay; when the feedback asks for a new
+structure or look ("it's boring", "make it bolder"), use bolder; for a review without client feedback, use audit; for app UI, use app-ui.
 ---
 
 # Refine an LP/HP from the client's feedback
@@ -22,7 +23,7 @@ ways as there are builders. Tell the client how their words were read, so they c
 | It is unstable on my phone | Inertial swipes show no reversal of direction and no catch |
 | It stops too long | Shorter holds, the distance given to moving stretches |
 | It is dark | Dark surfaces in a mid tone of the brand color; more brand-colored area |
-| Make it bigger / bolder | Moves, zooms, rotations large enough to follow by eye, each showing the content |
+| Make the motion bigger | Moves, zooms, rotations large enough to follow by eye, each showing the content |
 | It doesn't sound like us | Copy back to the client's own wording, changed only where a rule requires |
 
 The ways to reach a criterion (keep or drop snapping, which easing) may be left to the builder.
@@ -40,6 +41,9 @@ and the palette was chosen for material or mood:
 - Make light surfaces a white and a pale tint that carry a little of the brand color, alternating, instead of
   neutral grays.
 - Recalculate text contrast after the change; secondary text is the first to fall short on lighter surfaces.
+- On a page built at an intensity level that gathers color in one showpiece (see the skill `variants`), the
+  client's "dark" counts as asking to drop that cap: record the new palette in the visual direction and apply
+  it to every variant the client compares.
 
 ## 3. Copy in the client's own words
 

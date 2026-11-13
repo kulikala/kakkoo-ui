@@ -9,6 +9,10 @@ A page built without a direction drifts to the average of every page the model h
 and button, three icon cards, a gradient. The way out is to decide, before writing code, what makes this page
 belong to this product only, and then to build boldly inside that decision.
 
+To build a single page at a lower intensity (a still page, or a scrolling page with motion), use that level's
+required strength, failure criterion and caps from the skill `variants`, `references/intensity-levels.md`, and
+state the level when running `audit`. Otherwise the page is built at full strength as below.
+
 The principles in the skill `brief` (sections 1-5: no caps on expression, no tracing of an earlier version
 when redesigning, a named form and failure criterion, pictures drawn from the product, motion that explains
 the product) apply in the same way when you are the

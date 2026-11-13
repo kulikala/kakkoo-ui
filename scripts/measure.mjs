@@ -7,6 +7,9 @@
 // Usage: PLAYWRIGHT_PATH=<dir>/node_modules/playwright node measure.mjs <url> <out dir> [--widths 320,390,1440] [--app] [--gestures]
 // --gestures: at a phone width with touch, run inertial swipes (fast flick, flick then reverse, slow scroll,
 // down and up) and report reversals of direction and catches (stops that start moving again). Chromium only.
+// Only window scrolling is seen; a page that scrolls inside a container comes back clean.
+// --sensitivity <css selector>: at 390px, scroll the whole page in 40px steps and report how far the element
+// moves per step (largest moves first, with the scroll position).
 // --app: app UI mode (no page-length warning, no scroll screenshots beyond the first screen).
 // Exit codes: 0 pass; 1 horizontal overflow or a console error at some width; 2 wrong usage or Playwright
 // not found; 3 the page failed to load.
@@ -28,7 +31,7 @@ async function load(page, url) {
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
 const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
-const positional = args.filter((a, i) => !a.startsWith('--') && !(i > 0 && args[i - 1] === '--widths'));
+const positional = args.filter((a, i) => !a.startsWith('--') && !(i > 0 && ['--widths', '--sensitivity'].includes(args[i - 1])));
 const [url, outDir] = positional;
 if (!url || !outDir) {
   console.error('usage: PLAYWRIGHT_PATH=<dir>/node_modules/playwright node measure.mjs <url> <out dir> [--widths 320,390] [--app]');
@@ -46,6 +49,7 @@ try {
 const widths = (opt('--widths') || '320,360,390,768,1024,1280,1440').split(',').map(Number);
 const appMode = flag('--app');
 const gestures = flag('--gestures');
+const sensitivitySel = opt('--sensitivity');
 fs.mkdirSync(outDir, { recursive: true });
 
 // Runs inside the page.
@@ -181,7 +185,7 @@ for (const width of widths) {
   }
   // Scroll one screen at a time: screenshot each step and add what each step reveals.
   const union = (a, b) => [...new Set([...a, ...b])];
-  const steps = appMode ? 1 : Math.min(Math.ceil(r.pageHeights), 60);
+  const steps = appMode ? 1 : Math.min(Math.ceil(r.pageHeights), 120);
   const shots = [];
   const blankSteps = [];
   for (let i = 0; i < steps; i++) {
@@ -206,6 +210,7 @@ for (const width of widths) {
     overflowPx: r.overflowPx, consoleErrors: errors, pageHeights: r.pageHeights,
     smallTargets: r.smallTargets, smallText: r.smallText, lowContrast: r.lowContrast,
     contrastSkipped: r.contrastSkipped, hiddenAnchors, cutAtEdge: r.cutAtEdge, blankSteps, screenshots: shots,
+    scrollStepsCovered: `${steps} of ${Math.ceil(r.pageHeights)}`,
   };
   report.widths[width] = entry;
   if (r.overflowPx > 0 || errors.length) failed = true;
@@ -265,13 +270,45 @@ if (gestures) {
         if (still >= 6 && lastMove) catches++;
         still = 0; lastMove = i;
       }
-      results.push({ pattern: name, rep, reversals, catches, travel: Math.round((ys.at(-1) ?? 0) - (ys[0] ?? 0)) });
+      results.push({ pattern: name, rep, startY: Math.round(ys[0] ?? 0), endY: Math.round(ys.at(-1) ?? 0), reversals, catches });
     }
   }
   const bad = results.filter((x) => x.reversals || x.catches);
   report.gestures = { width: 390, results };
   console.log(`gestures at 390px: ${results.length} swipes, ${bad.length} with a reversal or catch`);
   await ctx.close();
+}
+
+// Sensitivity: how far the main element moves per small scroll.
+if (sensitivitySel) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await load(page, url);
+  await page.waitForTimeout(500);
+  const total = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
+  const pos = (sel) => {
+    const els = [...document.querySelectorAll(sel)];
+    if (!els.length) return null;
+    const r = els[0].getBoundingClientRect();
+    return [r.left + r.width / 2, r.top + r.height / 2, r.width];
+  };
+  const moves = [];
+  let prev = await page.evaluate(pos, sensitivitySel);
+  if (!prev) { console.error(`--sensitivity: no element matches ${sensitivitySel}`); }
+  for (let y = 40; prev && y <= total; y += 40) {
+    await page.evaluate((v) => window.scrollTo(0, v), y);
+    await page.waitForTimeout(80);
+    const cur = await page.evaluate(pos, sensitivitySel);
+    if (!cur) break;
+    // Movement on screen, discounting plain scrolling: an element that scrolls with the page moves 40px up.
+    const dx = cur[0] - prev[0], dy = cur[1] - prev[1] + 40, dw = cur[2] - prev[2];
+    moves.push({ scrollY: y, move: Math.round(Math.hypot(dx, dy) + Math.abs(dw) / 2) });
+    prev = cur;
+  }
+  moves.sort((a, b) => b.move - a.move);
+  const tooSharp = moves.filter((m) => m.move > 844 / 2);
+  report.sensitivity = { selector: sensitivitySel, width: 390, stepPx: 40, largest: moves.slice(0, 10), overHalfScreen: tooSharp.length };
+  console.log(`sensitivity of ${sensitivitySel}: largest move ${moves[0]?.move ?? 0}px per 40px scroll, ${tooSharp.length} steps over half the screen`);
+  await page.close();
 }
 
 // Fallback pass at the narrowest width: reduced motion, then JavaScript disabled.

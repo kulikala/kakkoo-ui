@@ -43,7 +43,7 @@ choice and its reason in the result.
 | The work | Skill |
 |---|---|
 | LP/HP: another agent (a design subagent) will build it, and you write its request | `brief` |
-| LP/HP: you build it yourself, new or with new content | `direction` |
+| LP/HP: you build it yourself, new or with new content (at full strength, or at a stated lower level) | `direction` |
 | LP/HP: redesign an existing page, keeping its content (copy, facts, order, working parts) | `bolder` |
 | LP/HP: several versions to choose from (levels of motion, visual directions) | `variants` |
 | LP/HP: the client has seen the page and gave feedback ("dark", "twitchy", "unstable on my phone") | `refine` |

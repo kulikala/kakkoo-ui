@@ -33,17 +33,19 @@ a fact of the product; when it was inferred, say so and have the client confirm 
 
 ## Pacing: holds and moving stretches
 
-On a page of pinned scenes, a **hold** is a stretch of scrolling where the finished picture stays still, and a
-**moving stretch** is where it changes. Without holds, a thumb swiping on a phone overshoots the key moments;
+A **moving stretch** is the range of scrolling over which a scroll-linked animation runs; a **scene change** is
+the moving stretch that turns one pinned scene into the next. On a page of pinned scenes, a **hold** is a
+stretch of scrolling where the finished picture stays still. An unpinned scrolling page has moving stretches
+but no holds; the sensitivity rule below applies to it as well, the hold lengths do not. Without holds, a thumb swiping on a phone overshoots the key moments;
 with holds that are too long, the moving stretches get short and the page reacts too sharply.
 
 - Keep holds short and moving stretches long. Starting points on phones: a hold of about 0.3-0.5 screen
   heights, a moving stretch of about 0.8, a scene change of about 1; desktop can be shorter.
 - Let the picture follow the scroll with a slight lag (for example a scrub with a time value) and ease the
   start and end of each motion, so small finger jitter does not make it jump.
-- Measure sensitivity: in the middle of a moving stretch, scroll a fixed small amount (for example 40px) and
-  see how far the main element moves. More than half the screen is too sensitive. Compare before and after a
-  change.
+- Measure sensitivity: scroll a fixed small amount (for example 40px) and see how far the main element (the
+  one the eye follows) moves; the skill `audit` measures it over the whole page with `--sensitivity`. More
+  than half the screen per step is too sensitive. Compare before and after a change.
 - Shorter holds mean fewer swipes stop inside a key moment; smooth reaction matters more to the impression,
   so lengthen holds only step by step and watch the page length.
 
