@@ -33,11 +33,17 @@ The path given in `PLAYWRIGHT_PATH` may be absolute or relative to the current f
 limits the widths. `--gestures` adds a stability check for pages whose motion follows the scroll: on a touch
 phone (390px), it runs inertial swipes (a fast flick, a flick followed by a swipe back, a slow scroll, down and
 up) and reports swipes where the scroll reversed direction on its own or stopped and then started again,
-with the scroll position where each swipe started and ended. `--sensitivity "<selector>|<selector>"`
+with the scroll position where each swipe started and ended; the swipes start at the top and at 25%, 50% and
+75% of the page. `--sensitivity "<selector>|<selector>"`
 measures, on a touch phone at 390px, how far an element moves on screen per 40px of scroll, after waiting for
 it to settle, with the scroll positions of the largest moves. Give one selector per section's main element
 (the one the eye follows in that section's moving stretch), each matching only that element; an element that
-simply scrolls with the page reads 40px, a pinned still one 0. Run it before and after a fix and compare.
+simply scrolls with the page reads 40px, a pinned still one 0. Steps where the element is hidden (`display: none`) are skipped. It takes about one step per 40px of page
+height for each selector, so on a long page run it on its own, in the background or with a long time limit.
+Run it before and after a fix and compare.
+
+`report.json` is written after each phase, so a run that is cut off keeps what it measured. Use a new output
+folder for each run; the script warns when the folder already holds screenshots.
 
 The script writes `report.json` and screenshots to the output folder and prints a summary. At widths 320,
 360, 390, 768, 1024, 1280 and 1440 it scrolls the page one screen at a time, saves a screenshot of each step

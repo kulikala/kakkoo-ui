@@ -44,9 +44,11 @@ with holds that are too long, the moving stretches get short and the page reacts
 - Let the picture follow the scroll with a slight lag (for example a scrub with a time value) and ease the
   start and end of each motion, so small finger jitter does not make it jump.
 - Measure sensitivity: scroll a fixed small amount (for example 40px) and see how far the main element (the
-  one the eye follows) moves on screen; the skill `audit` measures it down the whole page with
-`--sensitivity`, one selector per section's main element. More
-  than half the screen per step is too sensitive. Compare before and after a change.
+  one the eye follows) moves on screen once it settles; the skill `audit` measures it down the whole page with
+  `--sensitivity`, one selector per section's main element. More than half the screen per step is too
+  sensitive. The number falls when a moving stretch gets longer or the motion shorter. A lag and easing
+  remove jitter instead, which the number does not show (easing even raises its peak, so compare numbers
+  taken with the same easing); judge them by touching the page.
 - Shorter holds mean fewer swipes stop inside a key moment; smooth reaction matters more to the impression,
   so lengthen holds only step by step and watch the page length.
 

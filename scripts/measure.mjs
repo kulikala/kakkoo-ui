@@ -7,10 +7,12 @@
 // Usage: PLAYWRIGHT_PATH=<dir>/node_modules/playwright node measure.mjs <url> <out dir> [--widths 320,390,1440] [--app] [--gestures]
 // --gestures: at a phone width with touch, run inertial swipes (fast flick, flick then reverse, slow scroll,
 // down and up) and report reversals of direction and catches (stops that start moving again). Chromium only.
-// Only window scrolling is seen; a page that scrolls inside a container comes back clean.
+// Swipes start at the top and at 25%, 50% and 75% of the page. Only window scrolling is seen.
 // --sensitivity "<selector>|<selector>": on a touch phone at 390px, scroll the whole page in 40px steps, wait
 // until the element settles, and report how far it moves on screen per step (largest moves first, with the
-// scroll position), separately for each selector (the first element each selector matches).
+// scroll position), separately for each selector (the first element each selector matches). Steps where the
+// element has no box (display: none) are skipped. This takes about (page height / 40) steps per selector.
+// report.json is written after each phase, so an interrupted run keeps what it measured.
 // The whole script measures window scrolling; it warns when the page seems to scroll inside a container.
 // --app: app UI mode (no page-length warning, no scroll screenshots beyond the first screen).
 // Exit codes: 0 pass; 1 horizontal overflow or a console error at some width; 2 wrong usage or Playwright
@@ -25,6 +27,7 @@ async function load(page, url) {
     await page.goto(url, { waitUntil: 'load', timeout: 45000 });
   } catch (e) {
     console.error(`page failed to load: ${url} (${e.message.split('\n')[0]})`);
+    if (typeof saveReport === 'function') saveReport();
     process.exit(3);
   }
   await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
@@ -53,6 +56,10 @@ const appMode = flag('--app');
 const gestures = flag('--gestures');
 const sensitivitySel = opt('--sensitivity');
 fs.mkdirSync(outDir, { recursive: true });
+if (fs.readdirSync(outDir).some((f) => /^(w\d+-s\d+|reduced-motion-|no-js-).*\.png$/.test(f))) {
+  console.error(`warning: ${outDir} already holds screenshots from an earlier run; use a new folder per run so old screenshots are not mistaken for new ones`);
+}
+let saveReport;
 
 // Runs inside the page.
 function inspect() {
@@ -165,6 +172,7 @@ function inspect() {
 
 const browser = await chromium.launch();
 const report = { url, widths: {} };
+saveReport = () => fs.writeFileSync(path.join(outDir, 'report.json'), JSON.stringify(report, null, 2));
 let failed = false;
 for (const width of widths) {
   const height = width < 768 ? 844 : 800;
@@ -235,6 +243,7 @@ for (const width of widths) {
   if (blankSteps.length) warn.push(`${blankSteps.length} blank screens`);
   console.log(`${width}px: overflow ${r.overflowPx}px, errors ${errors.length}${warn.length ? ' | ' + warn.join(', ') : ''}`);
   await page.close();
+  saveReport();
 }
 // Inertial swipes on a touch phone: look for reversals of direction and catches.
 if (gestures) {
@@ -259,8 +268,11 @@ if (gestures) {
     ['slow scroll up', [[300, 300]]],
   ];
   const results = [];
+  const total = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
   for (const [name, moves] of patterns) {
-    for (let rep = 0; rep < 3; rep++) {
+    for (const at of [0, 0.25, 0.5, 0.75]) {
+      await page.evaluate((y) => window.scrollTo(0, y), Math.round(total * at));
+      await page.waitForTimeout(400);
       await page.evaluate(() => { window.__ys.length = 0; });
       let from = 0;
       for (let m = 0; m < moves.length; m++) {
@@ -280,13 +292,14 @@ if (gestures) {
         if (still >= 6 && lastMove) catches++;
         still = 0; lastMove = i;
       }
-      results.push({ pattern: name, rep, startY: Math.round(ys[0] ?? 0), endY: Math.round(ys.at(-1) ?? 0), reversals, catches });
+      results.push({ pattern: name, at: `${at * 100}%`, startY: Math.round(ys[0] ?? 0), endY: Math.round(ys.at(-1) ?? 0), reversals, catches });
     }
   }
   const bad = results.filter((x) => x.reversals || x.catches);
   report.gestures = { width: 390, results };
   console.log(`gestures at 390px: ${results.length} swipes, ${bad.length} with a reversal or catch`);
   await ctx.close();
+  saveReport();
 }
 
 // Sensitivity: how far the main element moves per small scroll.
@@ -302,22 +315,26 @@ if (sensitivitySel) {
     const els = [...document.querySelectorAll(sel)];
     if (!els.length) return null;
     const r = els[0].getBoundingClientRect();
+    if (r.width === 0 && r.height === 0) return 'hidden';
     return [r.left + r.width / 2, r.top + r.height / 2, r.width];
   };
   const moves = [];
   let prev = await page.evaluate(pos, sel);
-  if (!prev) { console.error(`--sensitivity: no element matches ${sel}`); }
-  for (let y = 40; prev && y <= total; y += 40) {
+  const found = prev !== null;
+  if (!found) { console.error(`--sensitivity: no element matches ${sel}`); }
+  if (prev === 'hidden') prev = undefined;
+  for (let y = 40; found && y <= total; y += 40) {
     await page.evaluate((v) => window.scrollTo(0, v), y);
     // Wait until the element settles (a lagging scrub keeps moving after the scroll), up to 2s.
     let cur = await page.evaluate(pos, sel);
     for (let t = 0; t < 40; t++) {
       await page.waitForTimeout(50);
       const next = await page.evaluate(pos, sel);
-      if (!next || !cur || (Math.abs(next[0] - cur[0]) < 0.5 && Math.abs(next[1] - cur[1]) < 0.5 && Math.abs(next[2] - cur[2]) < 0.5)) { cur = next; break; }
+      if (!Array.isArray(next) || !Array.isArray(cur) || (Math.abs(next[0] - cur[0]) < 0.5 && Math.abs(next[1] - cur[1]) < 0.5 && Math.abs(next[2] - cur[2]) < 0.5)) { cur = next; break; }
       cur = next;
     }
-    if (!cur) break;
+    if (cur === null) break;
+    if (!Array.isArray(cur) || !Array.isArray(prev)) { prev = Array.isArray(cur) ? cur : undefined; continue; } // hidden: skip
     // Movement on screen: an element that simply scrolls with the page moves 40px; a pinned, still one 0.
     const dx = cur[0] - prev[0], dy = cur[1] - prev[1], dw = cur[2] - prev[2];
     moves.push({ scrollY: y, move: Math.round(Math.hypot(dx, dy) + Math.abs(dw) / 2) });
@@ -325,9 +342,10 @@ if (sensitivitySel) {
   }
   moves.sort((a, b) => b.move - a.move);
   const tooSharp = moves.filter((m) => m.move > 844 / 2);
-  report.sensitivity.selectors[sel] = { found: !!moves.length, largest: moves.slice(0, 10), overHalfScreen: tooSharp.length };
+  report.sensitivity.selectors[sel] = { found, largest: moves.slice(0, 10), overHalfScreen: tooSharp.length };
   console.log(`sensitivity of ${sel}: largest move ${moves[0]?.move ?? 0}px on screen per 40px scroll, ${tooSharp.length} steps over half the screen`);
   await ctx.close();
+  saveReport();
   }
 }
 
@@ -355,6 +373,6 @@ for (const [mode, opts] of [['reduced-motion', { reducedMotion: 'reduce' }], ['n
   await ctx.close();
 }
 await browser.close();
-fs.writeFileSync(path.join(outDir, 'report.json'), JSON.stringify(report, null, 2));
+saveReport();
 console.log(`report: ${path.join(outDir, 'report.json')}`);
 process.exit(failed ? 1 : 0);

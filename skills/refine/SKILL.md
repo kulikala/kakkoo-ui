@@ -18,7 +18,7 @@ ways as there are builders. Tell the client how their words were read, so they c
 
 | The client says | Criterion to work to |
 |---|---|
-| It reacts too sharply ("twitchy") | A fixed small scroll moves the main element less than before |
+| It reacts too sharply ("twitchy") | A fixed small scroll moves the main element less than before (longer moving stretches or shorter motion), and no jitter when touched |
 | It is unstable on my phone | Inertial swipes show no reversal of direction and no catch |
 | It stops too long | Shorter holds, the distance given to moving stretches |
 | It is dark | Dark surfaces in a mid tone of the brand color; more brand-colored area |
@@ -29,7 +29,8 @@ The ways to reach a criterion (keep or drop snapping, which easing) may be left 
 
 Before changing anything, find out the page's intensity level (from its brief, or ask the caller; a page with
 no stated level is judged at full strength) and take the baseline: run the skill `audit` with `--gestures`
-and `--sensitivity` on the page as it is, so every "less than before" has a before.
+and `--sensitivity` on the page as it is, so every "less than before" has a before. Use a new output folder
+for each run (for example `baseline/` and `after/`), so old screenshots are not taken for new ones.
 
 ## 2. Colors from the client's brand
 
