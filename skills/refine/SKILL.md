@@ -1,7 +1,6 @@
 ---
 name: refine
-description: Finish a built landing page or marketing website (LP/HP) after the client has seen or touched it - turn the client's impressions ("too dark", "twitchy", "unstable on my phone", "make it bigger", "doesn't sound like us") into measurable criteria, fix them, and tell the client what each fix trades off. Covers colors, copy, the size of motion, scroll pacing and stability on real phones. Use for a feedback round on an existing page whose structure and look stay; when the feedback asks for a new
-structure or look ("it's boring", "make it bolder"), use bolder; for a review without client feedback, use audit; for app UI, use app-ui.
+description: Finish a built landing page or marketing website (LP/HP) after the client has seen or touched it - turn the client's impressions ("too dark", "twitchy", "unstable on my phone", "make it bigger", "doesn't sound like us") into measurable criteria, fix them, and tell the client what each fix trades off. Covers colors, copy, the size of motion, scroll pacing and stability on real phones. Use for a feedback round on an existing page whose structure and look stay; when the feedback asks for a new structure or look ("it's boring", "make it bolder"), use bolder; for a review without client feedback, use audit; for app UI, use app-ui.
 ---
 
 # Refine an LP/HP from the client's feedback
