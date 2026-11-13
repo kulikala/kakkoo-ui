@@ -8,8 +8,10 @@
 // --gestures: at a phone width with touch, run inertial swipes (fast flick, flick then reverse, slow scroll,
 // down and up) and report reversals of direction and catches (stops that start moving again). Chromium only.
 // Only window scrolling is seen; a page that scrolls inside a container comes back clean.
-// --sensitivity <css selector>: at 390px, scroll the whole page in 40px steps and report how far the element
-// moves per step (largest moves first, with the scroll position).
+// --sensitivity "<selector>|<selector>": on a touch phone at 390px, scroll the whole page in 40px steps, wait
+// until the element settles, and report how far it moves on screen per step (largest moves first, with the
+// scroll position), separately for each selector (the first element each selector matches).
+// The whole script measures window scrolling; it warns when the page seems to scroll inside a container.
 // --app: app UI mode (no page-length warning, no scroll screenshots beyond the first screen).
 // Exit codes: 0 pass; 1 horizontal overflow or a console error at some width; 2 wrong usage or Playwright
 // not found; 3 the page failed to load.
@@ -34,7 +36,7 @@ const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1
 const positional = args.filter((a, i) => !a.startsWith('--') && !(i > 0 && ['--widths', '--sensitivity'].includes(args[i - 1])));
 const [url, outDir] = positional;
 if (!url || !outDir) {
-  console.error('usage: PLAYWRIGHT_PATH=<dir>/node_modules/playwright node measure.mjs <url> <out dir> [--widths 320,390] [--app]');
+  console.error('usage: PLAYWRIGHT_PATH=<dir>/node_modules/playwright node measure.mjs <url> <out dir> [--widths 320,390] [--app] [--gestures] [--sensitivity "<selector>|<selector>"]');
   process.exit(2);
 }
 const pwPath = process.env.PLAYWRIGHT_PATH;
@@ -127,6 +129,7 @@ function inspect() {
   // Elements visibly cut at the left or right edge of the screen (inside clipped, pinned stages the page
   // width does not change, so overflowPx misses them).
   const cutAtEdge = [];
+  const cutEls = [];
   const vw = window.innerWidth, vh = window.innerHeight;
   const opaque = (el) => { let o = 1; for (let n = el; n; n = n.parentElement) o *= Number(getComputedStyle(n).opacity); return o > 0.05; };
   for (const el of document.querySelectorAll('body *')) {
@@ -136,19 +139,25 @@ function inspect() {
     if (!partly || r.width > vw * 3) continue;
     if (!visible(el) || !opaque(el)) continue;
     if (el.closest('[aria-hidden=true]')) continue;
+    if (cutEls.some((c) => c.contains(el))) continue; // one entry per cut element, not per child
+    cutEls.push(el);
     cutAtEdge.push(`${label(el)} ${Math.round(r.left)}..${Math.round(r.right)}`);
     if (cutAtEdge.length >= 20) break;
   }
   // Is anything visible on this screen? (text, image, svg, canvas, video in the viewport, not transparent)
   let shown = 0;
+  const inFixed = (el) => { for (let n = el; n; n = n.parentElement) if (getComputedStyle(n).position === 'fixed') return true; return false; };
   for (const el of document.querySelectorAll('img, svg, canvas, video, h1, h2, h3, h4, p, li, a, button, span, td, dt, dd')) {
     const r = el.getBoundingClientRect();
     if (r.width < 4 || r.height < 4 || r.bottom <= 0 || r.top >= vh || r.right <= 0 || r.left >= vw) continue;
-    if (!visible(el) || !opaque(el)) continue;
+    if (!visible(el) || !opaque(el) || inFixed(el)) continue; // a fixed header does not count as content
     if (['IMG', 'SVG', 'svg', 'CANVAS', 'VIDEO'].includes(el.tagName) || (el.innerText || '').trim()) { shown++; if (shown > 2) break; }
   }
+  // A page that scrolls inside a container: the window barely scrolls, but some element does.
+  const innerScroller = doc.scrollHeight <= window.innerHeight * 1.1 &&
+    [...document.querySelectorAll('body *')].some((el) => el.scrollHeight > el.clientHeight * 1.5 && /(auto|scroll)/.test(getComputedStyle(el).overflowY));
   return {
-    overflowPx, cutAtEdge, blank: shown === 0,
+    overflowPx, cutAtEdge, blank: shown === 0, innerScroller,
     pageHeights: +(doc.scrollHeight / window.innerHeight).toFixed(1),
     smallTargets, smallText, lowContrast, contrastSkipped, fixedTop, anchors,
   };
@@ -210,11 +219,12 @@ for (const width of widths) {
     overflowPx: r.overflowPx, consoleErrors: errors, pageHeights: r.pageHeights,
     smallTargets: r.smallTargets, smallText: r.smallText, lowContrast: r.lowContrast,
     contrastSkipped: r.contrastSkipped, hiddenAnchors, cutAtEdge: r.cutAtEdge, blankSteps, screenshots: shots,
-    scrollStepsCovered: `${steps} of ${Math.ceil(r.pageHeights)}`,
+    scrollStepsCovered: `${steps} of ${Math.ceil(r.pageHeights)}`, innerScroller: r.innerScroller,
   };
   report.widths[width] = entry;
   if (r.overflowPx > 0 || errors.length) failed = true;
   const warn = [];
+  if (r.innerScroller) warn.push('the page scrolls inside a container: scroll steps, gestures and sensitivity do not apply');
   if (!appMode && r.pageHeights > 25) warn.push(`page ${r.pageHeights} screens long`);
   if (r.smallTargets.length) warn.push(`${r.smallTargets.length} small targets`);
   if (r.smallText.length) warn.push(`${r.smallText.length} small text`);
@@ -281,7 +291,10 @@ if (gestures) {
 
 // Sensitivity: how far the main element moves per small scroll.
 if (sensitivitySel) {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  report.sensitivity = { width: 390, stepPx: 40, selectors: {} };
+  for (const sel of sensitivitySel.split('|').map((x) => x.trim()).filter(Boolean)) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const page = await ctx.newPage();
   await load(page, url);
   await page.waitForTimeout(500);
   const total = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
@@ -292,23 +305,30 @@ if (sensitivitySel) {
     return [r.left + r.width / 2, r.top + r.height / 2, r.width];
   };
   const moves = [];
-  let prev = await page.evaluate(pos, sensitivitySel);
-  if (!prev) { console.error(`--sensitivity: no element matches ${sensitivitySel}`); }
+  let prev = await page.evaluate(pos, sel);
+  if (!prev) { console.error(`--sensitivity: no element matches ${sel}`); }
   for (let y = 40; prev && y <= total; y += 40) {
     await page.evaluate((v) => window.scrollTo(0, v), y);
-    await page.waitForTimeout(80);
-    const cur = await page.evaluate(pos, sensitivitySel);
+    // Wait until the element settles (a lagging scrub keeps moving after the scroll), up to 2s.
+    let cur = await page.evaluate(pos, sel);
+    for (let t = 0; t < 40; t++) {
+      await page.waitForTimeout(50);
+      const next = await page.evaluate(pos, sel);
+      if (!next || !cur || (Math.abs(next[0] - cur[0]) < 0.5 && Math.abs(next[1] - cur[1]) < 0.5 && Math.abs(next[2] - cur[2]) < 0.5)) { cur = next; break; }
+      cur = next;
+    }
     if (!cur) break;
-    // Movement on screen, discounting plain scrolling: an element that scrolls with the page moves 40px up.
-    const dx = cur[0] - prev[0], dy = cur[1] - prev[1] + 40, dw = cur[2] - prev[2];
+    // Movement on screen: an element that simply scrolls with the page moves 40px; a pinned, still one 0.
+    const dx = cur[0] - prev[0], dy = cur[1] - prev[1], dw = cur[2] - prev[2];
     moves.push({ scrollY: y, move: Math.round(Math.hypot(dx, dy) + Math.abs(dw) / 2) });
     prev = cur;
   }
   moves.sort((a, b) => b.move - a.move);
   const tooSharp = moves.filter((m) => m.move > 844 / 2);
-  report.sensitivity = { selector: sensitivitySel, width: 390, stepPx: 40, largest: moves.slice(0, 10), overHalfScreen: tooSharp.length };
-  console.log(`sensitivity of ${sensitivitySel}: largest move ${moves[0]?.move ?? 0}px per 40px scroll, ${tooSharp.length} steps over half the screen`);
-  await page.close();
+  report.sensitivity.selectors[sel] = { found: !!moves.length, largest: moves.slice(0, 10), overHalfScreen: tooSharp.length };
+  console.log(`sensitivity of ${sel}: largest move ${moves[0]?.move ?? 0}px on screen per 40px scroll, ${tooSharp.length} steps over half the screen`);
+  await ctx.close();
+  }
 }
 
 // Fallback pass at the narrowest width: reduced motion, then JavaScript disabled.
@@ -321,7 +341,7 @@ for (const [mode, opts] of [['reduced-motion', { reducedMotion: 'reduce' }], ['n
   await load(page, url);
   await page.waitForTimeout(300);
   const heights = await page.evaluate(() => document.documentElement.scrollHeight / window.innerHeight);
-  const steps = appMode ? 1 : Math.min(Math.ceil(heights), 60);
+  const steps = appMode ? 1 : Math.min(Math.ceil(heights), 120);
   const shots = [];
   for (let i = 0; i < steps; i++) {
     await page.evaluate((y) => window.scrollTo(0, y), i * fh);
@@ -330,7 +350,7 @@ for (const [mode, opts] of [['reduced-motion', { reducedMotion: 'reduce' }], ['n
     await page.screenshot({ path: path.join(outDir, name) });
     shots.push(name);
   }
-  report.fallback[mode] = { width: fw, pageHeights: +heights.toFixed(1), screenshots: shots };
+  report.fallback[mode] = { width: fw, pageHeights: +heights.toFixed(1), stepsCovered: `${steps} of ${Math.ceil(heights)}`, screenshots: shots };
   console.log(`${mode} at ${fw}px: ${shots.length} screenshots`);
   await ctx.close();
 }
