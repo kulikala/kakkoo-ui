@@ -28,16 +28,24 @@ without the caller's agreement. A local HTML file is served or opened as a `file
 scope, or at least on each distinct page type (home, a product or service page, a form page).
 
 The path given in `PLAYWRIGHT_PATH` may be absolute or relative to the current folder. `--widths 360,1280`
-limits the widths.
+limits the widths. `--gestures` adds a stability check for pages whose motion follows the scroll: on a touch
+phone (390px), it runs inertial swipes (a fast flick, a flick followed by a swipe back, a slow scroll, down and
+up) and reports swipes where the scroll reversed direction on its own or stopped and then started again.
 
 The script writes `report.json` and screenshots to the output folder and prints a summary. At widths 320,
 360, 390, 768, 1024, 1280 and 1440 it scrolls the page one screen at a time, saves a screenshot of each step
 (`w<width>-s<step>.png`) and measures the whole page, adding what each scroll step reveals: horizontal overflow, console
 errors, tap targets under 44px, text under 14px, low text contrast, the page length in screen heights, and
-in-page links whose target is missing, lands hidden under a fixed header or lands below the screen. A last pass at the narrowest width saves screenshots with reduced
+in-page links whose target is missing, lands hidden under a fixed header or lands below the screen,
+elements visibly cut at the left or right edge of the screen (`cutAtEdge`; inside pinned stages clipped with
+`overflow: hidden` the page width does not change, so overflow alone misses them), and scroll steps where
+nothing is visible (`blankSteps`). A last pass at the narrowest width saves screenshots with reduced
 motion (`reduced-motion-*.png`) and with JavaScript disabled (`no-js-*.png`). Exit code 1 means a failure
 (overflow or a console error); the other items are warnings to judge. Exit code 2 means wrong usage or
 Playwright not found, and 3 means the page did not load; neither says anything about the page's design.
+
+A simulated swipe does not reproduce a real phone's inertia exactly: a clean result is not proof of stability,
+and the result should be reported that way.
 
 What the script cannot judge: contrast of text over images, gradients, canvas or SVG (text over images and
 gradients is counted as `contrastSkipped`, text over canvas or SVG is compared against white), overlap of
@@ -71,6 +79,12 @@ For a page with pinned scenes, scroll-driven motion or large type:
 
 - **Page length and scroll positions**: very long pages (dozens of screen heights) make in-page links land at
   the wrong place and scrolling on phones heavy.
+- **Scroll stability and pacing**: run with `--gestures`; check that nothing pulls the page back after the
+  finger lifts on touch devices, and that a small scroll in a moving stretch does not make the main element
+  jump (the skill `direction`, `references/scroll-motion.md`).
+- **Blank screens and cut elements**: every entry in `blankSteps` and `cutAtEdge`, confirmed in the
+  screenshots. A screen with nothing on it after a heading often means an animation lost its end state on
+  resize.
 - **Narrow screens**: text and pictures overlapping or shrinking inside pinned stages, in the 320-390px
   scroll screenshots.
 - **Reduced motion and failed scripts**: in the `reduced-motion-*` and `no-js-*` screenshots, the whole

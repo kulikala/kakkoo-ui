@@ -103,8 +103,10 @@ Impact comes first. A scrolling page is the form here; a page that is merely qui
 only decorates, has failed. Strength comes from dynamic motion and eye guidance, smooth and following the
 scroll (60fps).
 
-- **Structure**: a scrolling page in the order of <section: page sections>. Sections may pin while their
-  content changes, or scroll sideways, where that shows the product better.
+- **Structure**: a scrolling page in the order of <section: page sections>. Motion is large enough to follow
+  by eye (moves, zooms, rotations, mask reveals), not small fades; it does not need pinning. Sections may pin
+  while their content changes, or scroll sideways, where that shows the product better, at the cost of page
+  length.
 - **Motion that explains**: every motion shows what the product does. For example: <three or four motions
   that mirror what this product does>.
 - **Eye guidance**: in each section, decide the first point, the next point and the point to press, and lead

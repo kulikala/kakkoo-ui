@@ -132,7 +132,13 @@ reader do not get in the way of impact; caps do.
   tap-target sizes, contrast, behavior of interactive parts, and that the whole content is readable statically
   under reduced motion or when the libraries fail to load).
 - **The designer decides:** the scene plan, the motion and which motions to use, the fonts, the colors (within
-  the brand rules). Say in the order that these are the designer's to decide.
+  the brand rules). Say in the order that these are the designer's to decide. When the client has brand
+  colors, put them in the brand rules as the base of the palette: dark, material-like palettes chosen for mood
+  tend to read as "dark" to a client used to their own color.
+- **Motion that follows the scroll** has rules of its own that hold up on real phones (pacing, no position
+  correction on touch devices, in-page links, overflow inside pinned stages, animation code that survives a
+  resize): see the skill `direction`, `references/scroll-motion.md`, and add the ones that apply to the
+  technical rules.
 - **When boldness and a kept rule conflict, the kept rule wins** (for example a pinned scene that cannot fit
   44px tap targets or AA contrast): the designer finds another bold way rather than breaking the rule.
 - **Ask the designer to look at its own result.** With whatever browser automation it has, it screenshots each

@@ -13,17 +13,19 @@ rules that hold it back are exactly what make an app screen easy to use.
 | `direction` | Build an LP/HP yourself: fix a direction and a scene plan first, then build and look |
 | `bolder` | Strengthen an existing LP/HP that is tidy but flat, keeping its content |
 | `variants` | Make several versions of an LP/HP (still, motion, scenes; or different visual directions) and compare them side by side |
+| `refine` | Finish an LP/HP from the client's feedback: impressions turned into measurable criteria, brand colors, the client's own words, scroll pacing and stability |
 | `audit` | Review a built LP/HP: measurements, AI-look and template signs, copy, risks of boldness |
 | `app-ui` | Build, review or fix app screens with restraint rules |
 
 `scripts/measure.mjs` measures a page with Playwright at several widths, scrolling one screen at a time:
 horizontal overflow, console errors, tap targets under 44px, text under 14px, low contrast, page length, and
-in-page links hidden under a fixed header. It saves a screenshot of each scroll step, plus reduced-motion and
+in-page links hidden under a fixed header, elements cut at the screen edge inside pinned stages, and blank screens; with `--gestures`, scroll
+stability under inertial swipes on a touch phone. It saves a screenshot of each scroll step, plus reduced-motion and
 no-JavaScript screenshots at the narrowest width. Playwright is not bundled; pass its folder (absolute or
 relative) with `PLAYWRIGHT_PATH`.
 
 ```bash
-PLAYWRIGHT_PATH=<folder>/node_modules/playwright node scripts/measure.mjs <url> <out dir> [--widths 360,1280] [--app]
+PLAYWRIGHT_PATH=<folder>/node_modules/playwright node scripts/measure.mjs <url> <out dir> [--widths 360,1280] [--app] [--gestures]
 ```
 
 `scripts/compare.mjs` writes a page that shows variants side by side, each in a desktop and a phone frame.

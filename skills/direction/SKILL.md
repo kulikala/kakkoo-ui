@@ -18,7 +18,8 @@ rules the client fixed) are yours to keep as well.
 ## 1. Gather the facts
 
 Collect what the page may say and show: the product and what it does, who reads the page and what they
-struggle with, the call to action, the approved copy or the facts copy may be written from, the brand rules,
+struggle with, the call to action, the approved copy or the facts copy may be written from, the brand rules
+(and the brand colors the client already uses: a page with little of them does not feel like the client's),
 the assets (logo, screen captures, or the client's own photos when the product has no screen), and the technical constraints of the project. Copy stays within these
 facts: no invented numbers, customers, testimonials or prices. When a fact the page needs is missing, ask the
 caller or leave a visible placeholder that names the missing fact.
@@ -52,7 +53,9 @@ the swap test: if a scene or part would still work with another product's name i
 
 Build within the project's stack and the technical rules (widths without horizontal overflow, minimum font and
 tap-target sizes, contrast, reduced motion and a static fallback when scripts fail to load). Animate with
-transform, opacity and clip-path so the layout does not shift.
+transform, opacity and clip-path so the layout does not shift. For motion that follows the scroll, read
+`references/scroll-motion.md`: the size and meaning of motion, pacing, touch devices, in-page links and the
+mobile address bar, overflow inside pinned stages, and animation code that survives a resize.
 
 ## 5. Look, then fix
 

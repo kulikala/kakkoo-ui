@@ -4,7 +4,9 @@
 // It scrolls the page one screen at a time, measuring and screenshotting each step, so content that
 // scroll-driven animation reveals is included. A last pass at the narrowest width screenshots the page
 // with reduced motion and with JavaScript disabled.
-// Usage: PLAYWRIGHT_PATH=<dir>/node_modules/playwright node measure.mjs <url> <out dir> [--widths 320,390,1440] [--app]
+// Usage: PLAYWRIGHT_PATH=<dir>/node_modules/playwright node measure.mjs <url> <out dir> [--widths 320,390,1440] [--app] [--gestures]
+// --gestures: at a phone width with touch, run inertial swipes (fast flick, flick then reverse, slow scroll,
+// down and up) and report reversals of direction and catches (stops that start moving again). Chromium only.
 // --app: app UI mode (no page-length warning, no scroll screenshots beyond the first screen).
 // Exit codes: 0 pass; 1 horizontal overflow or a console error at some width; 2 wrong usage or Playwright
 // not found; 3 the page failed to load.
@@ -43,6 +45,7 @@ try {
 }
 const widths = (opt('--widths') || '320,360,390,768,1024,1280,1440').split(',').map(Number);
 const appMode = flag('--app');
+const gestures = flag('--gestures');
 fs.mkdirSync(outDir, { recursive: true });
 
 // Runs inside the page.
@@ -117,8 +120,31 @@ function inspect() {
     .map((a) => a.getAttribute('href')).filter((h) => h.length > 1)
     .filter((h, i, all) => all.indexOf(h) === i);
 
+  // Elements visibly cut at the left or right edge of the screen (inside clipped, pinned stages the page
+  // width does not change, so overflowPx misses them).
+  const cutAtEdge = [];
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const opaque = (el) => { let o = 1; for (let n = el; n; n = n.parentElement) o *= Number(getComputedStyle(n).opacity); return o > 0.05; };
+  for (const el of document.querySelectorAll('body *')) {
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0 || r.bottom <= 0 || r.top >= vh) continue;
+    const partly = (r.left < -1 && r.right > 0) || (r.right > vw + 1 && r.left < vw);
+    if (!partly || r.width > vw * 3) continue;
+    if (!visible(el) || !opaque(el)) continue;
+    if (el.closest('[aria-hidden=true]')) continue;
+    cutAtEdge.push(`${label(el)} ${Math.round(r.left)}..${Math.round(r.right)}`);
+    if (cutAtEdge.length >= 20) break;
+  }
+  // Is anything visible on this screen? (text, image, svg, canvas, video in the viewport, not transparent)
+  let shown = 0;
+  for (const el of document.querySelectorAll('img, svg, canvas, video, h1, h2, h3, h4, p, li, a, button, span, td, dt, dd')) {
+    const r = el.getBoundingClientRect();
+    if (r.width < 4 || r.height < 4 || r.bottom <= 0 || r.top >= vh || r.right <= 0 || r.left >= vw) continue;
+    if (!visible(el) || !opaque(el)) continue;
+    if (['IMG', 'SVG', 'svg', 'CANVAS', 'VIDEO'].includes(el.tagName) || (el.innerText || '').trim()) { shown++; if (shown > 2) break; }
+  }
   return {
-    overflowPx,
+    overflowPx, cutAtEdge, blank: shown === 0,
     pageHeights: +(doc.scrollHeight / window.innerHeight).toFixed(1),
     smallTargets, smallText, lowContrast, contrastSkipped, fixedTop, anchors,
   };
@@ -157,14 +183,17 @@ for (const width of widths) {
   const union = (a, b) => [...new Set([...a, ...b])];
   const steps = appMode ? 1 : Math.min(Math.ceil(r.pageHeights), 60);
   const shots = [];
+  const blankSteps = [];
   for (let i = 0; i < steps; i++) {
     await page.evaluate((y) => window.scrollTo(0, y), i * height);
     await page.waitForTimeout(i === 0 ? 100 : 600);
     const name = `w${width}-s${String(i).padStart(2, '0')}.png`;
     await page.screenshot({ path: path.join(outDir, name) });
     shots.push(name);
+    const more = i === 0 ? r : await page.evaluate(inspect);
+    if (more.blank) blankSteps.push(name);
     if (i > 0) {
-      const more = await page.evaluate(inspect);
+      r.cutAtEdge = union(r.cutAtEdge, more.cutAtEdge).slice(0, 40);
       r.smallTargets = union(r.smallTargets, more.smallTargets);
       r.smallText = union(r.smallText, more.smallText);
       r.lowContrast = union(r.lowContrast, more.lowContrast);
@@ -176,7 +205,7 @@ for (const width of widths) {
   const entry = {
     overflowPx: r.overflowPx, consoleErrors: errors, pageHeights: r.pageHeights,
     smallTargets: r.smallTargets, smallText: r.smallText, lowContrast: r.lowContrast,
-    contrastSkipped: r.contrastSkipped, hiddenAnchors, screenshots: shots,
+    contrastSkipped: r.contrastSkipped, hiddenAnchors, cutAtEdge: r.cutAtEdge, blankSteps, screenshots: shots,
   };
   report.widths[width] = entry;
   if (r.overflowPx > 0 || errors.length) failed = true;
@@ -187,9 +216,64 @@ for (const width of widths) {
   if (r.lowContrast.length) warn.push(`${r.lowContrast.length} low contrast`);
   if (r.contrastSkipped) warn.push(`${r.contrastSkipped} text over images/gradients not checked`);
   if (hiddenAnchors.length) warn.push(`${hiddenAnchors.length} anchors off`);
+  if (r.cutAtEdge.length) warn.push(`${r.cutAtEdge.length} elements cut at the edge`);
+  if (blankSteps.length) warn.push(`${blankSteps.length} blank screens`);
   console.log(`${width}px: overflow ${r.overflowPx}px, errors ${errors.length}${warn.length ? ' | ' + warn.join(', ') : ''}`);
   await page.close();
 }
+// Inertial swipes on a touch phone: look for reversals of direction and catches.
+if (gestures) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const page = await ctx.newPage();
+  await load(page, url);
+  await page.waitForTimeout(500);
+  const cdp = await ctx.newCDPSession(page);
+  await page.evaluate(() => {
+    window.__ys = [];
+    const rec = () => { window.__ys.push(window.scrollY); requestAnimationFrame(rec); };
+    requestAnimationFrame(rec);
+  });
+  const swipe = (dy, speed) => cdp.send('Input.synthesizeScrollGesture', {
+    x: 195, y: 500, yDistance: dy, speed, gestureSourceType: 'touch', preventFling: false,
+  });
+  const patterns = [
+    ['fast flick down', [[-700, 3000]]],
+    ['flick down then reverse', [[-700, 3000], [400, 3000]]],
+    ['slow scroll down', [[-300, 300]]],
+    ['fast flick up', [[700, 3000]]],
+    ['slow scroll up', [[300, 300]]],
+  ];
+  const results = [];
+  for (const [name, moves] of patterns) {
+    for (let rep = 0; rep < 3; rep++) {
+      await page.evaluate(() => { window.__ys.length = 0; });
+      let from = 0;
+      for (let m = 0; m < moves.length; m++) {
+        if (m === moves.length - 1) from = await page.evaluate(() => window.__ys.length);
+        await swipe(moves[m][0], moves[m][1]);
+      }
+      await page.waitForTimeout(1500);
+      // Judge only from the start of the last move: earlier moves and the pause after them are intended.
+      const ys = await page.evaluate((f) => window.__ys.slice(Math.max(0, f - 1)), from);
+      // The intended direction is that of the last move (scroll position grows when yDistance < 0).
+      const dir = moves[moves.length - 1][0] < 0 ? 1 : -1;
+      let reversals = 0, catches = 0, still = 0, lastMove = 0;
+      for (let i = 1; i < ys.length; i++) {
+        const d = ys[i] - ys[i - 1];
+        if (Math.abs(d) < 0.5) { still++; continue; }
+        if (Math.sign(d) === -dir && Math.abs(d) > 2) reversals++;
+        if (still >= 6 && lastMove) catches++;
+        still = 0; lastMove = i;
+      }
+      results.push({ pattern: name, rep, reversals, catches, travel: Math.round((ys.at(-1) ?? 0) - (ys[0] ?? 0)) });
+    }
+  }
+  const bad = results.filter((x) => x.reversals || x.catches);
+  report.gestures = { width: 390, results };
+  console.log(`gestures at 390px: ${results.length} swipes, ${bad.length} with a reversal or catch`);
+  await ctx.close();
+}
+
 // Fallback pass at the narrowest width: reduced motion, then JavaScript disabled.
 const fw = Math.min(...widths);
 const fh = fw < 768 ? 844 : 800;
