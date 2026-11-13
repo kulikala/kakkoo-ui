@@ -10,7 +10,9 @@ it reports and fixes only when the caller asked for fixes, because some findings
 caller's to decide. Run by the agent that built the page (from `direction` or `bolder`), that agent fixes the
 failures, risks and AI-look signs itself and reports only the copy and brand findings it cannot settle. Run
 by an orchestrator on a page a design subagent built (from `brief`), the orchestrator sends the findings back
-to that designer to fix, as `brief` section 7 says.
+to that designer to fix, as `brief` section 7 says. Run during a feedback round (from `refine`), the agent
+doing the round fixes the findings, whoever built the page, except copy and brand findings the client
+has to decide.
 
 ## 1. Measure
 
@@ -31,20 +33,22 @@ The path given in `PLAYWRIGHT_PATH` may be absolute or relative to the current f
 limits the widths. `--gestures` adds a stability check for pages whose motion follows the scroll: on a touch
 phone (390px), it runs inertial swipes (a fast flick, a flick followed by a swipe back, a slow scroll, down and
 up) and reports swipes where the scroll reversed direction on its own or stopped and then started again,
-with the scroll position where each swipe started and ended. It sees only window scrolling; a page that
-scrolls inside a container comes back clean and needs checking by hand. `--sensitivity <css selector>`
-measures how far the main element (the one the eye follows in a moving stretch) moves per 40px of scroll at
-390px, with the scroll positions of the largest moves; run it before and after a fix and compare.
+with the scroll position where each swipe started and ended. `--sensitivity "<selector>|<selector>"`
+measures, on a touch phone at 390px, how far an element moves on screen per 40px of scroll, after waiting for
+it to settle, with the scroll positions of the largest moves. Give one selector per section's main element
+(the one the eye follows in that section's moving stretch), each matching only that element; an element that
+simply scrolls with the page reads 40px, a pinned still one 0. Run it before and after a fix and compare.
 
 The script writes `report.json` and screenshots to the output folder and prints a summary. At widths 320,
 360, 390, 768, 1024, 1280 and 1440 it scrolls the page one screen at a time, saves a screenshot of each step
 (`w<width>-s<step>.png`) and measures the whole page, adding what each scroll step reveals: horizontal overflow, console
 errors, tap targets under 44px, text under 14px, low text contrast, the page length in screen heights, and
 in-page links whose target is missing, lands hidden under a fixed header or lands below the screen,
-elements visibly cut at the left or right edge of the screen (`cutAtEdge`; inside pinned stages clipped with
-`overflow: hidden` the page width does not change, so overflow alone misses them; a screen capture cropped on
-purpose while it zooms or pans is not a finding), and scroll steps where nothing is visible (`blankSteps`).
-Scroll steps cover up to 120 screens (`scrollStepsCovered` says how many). A last pass at the narrowest width saves screenshots with reduced
+elements whose box crosses the left or right edge of the screen (`cutAtEdge`, one entry per element, at most
+20 per scroll step and 40 in all; inside pinned stages clipped with `overflow: hidden` the page width does not
+change, so overflow alone misses them; a screen capture cropped on purpose while it zooms or pans is not a
+finding), and scroll steps where nothing but a fixed header is visible (`blankSteps`). Scroll steps and the
+reduced-motion and no-JavaScript passes cover up to 120 screens (`scrollStepsCovered`, `stepsCovered`). A last pass at the narrowest width saves screenshots with reduced
 motion (`reduced-motion-*.png`) and with JavaScript disabled (`no-js-*.png`). Exit code 1 means a failure
 (overflow or a console error); the other items are warnings to judge. Exit code 2 means wrong usage or
 Playwright not found, and 3 means the page did not load; neither says anything about the page's design.
@@ -52,7 +56,8 @@ Playwright not found, and 3 means the page did not load; neither says anything a
 A simulated swipe does not reproduce a real phone's inertia exactly: a clean result is not proof of stability,
 and the result should be reported that way.
 
-Limits of the script: in-page links are tested by setting the URL hash, which skips click handlers; on a page
+Limits of the script: it measures window scrolling; when the page scrolls inside a container it warns, and
+the scroll steps, `--gestures` and `--sensitivity` do not apply, so check those by hand. In-page links are tested by setting the URL hash, which skips click handlers; on a page
 that computes landings in JavaScript, click the links in a browser instead. `blankSteps` counts text hidden
 by `clip-path`, `scale(0)` or transparent child spans as visible, so an empty list does not prove there is no
 blank screen; look through the scroll screenshots.
@@ -93,8 +98,8 @@ For a page with pinned scenes, scroll-driven motion or large type:
   devices.
 - **Pacing**: run with `--sensitivity <main element>`; a small scroll in a moving stretch does not make the
   main element jump (the skill `direction`, `references/scroll-motion.md`).
-- **Blank screens and cut elements**: every entry in `blankSteps` and `cutAtEdge`, confirmed in the
-  screenshots. A screen with nothing on it after a heading often means an animation lost its end state on
+- **Blank screens and cut elements**: the entries in `blankSteps` and `cutAtEdge`, confirmed in the
+  screenshots (when `cutAtEdge` reaches its cap, look through the screenshots for more). A screen with nothing on it after a heading often means an animation lost its end state on
   resize.
 - **Narrow screens**: text and pictures overlapping or shrinking inside pinned stages, in the 320-390px
   scroll screenshots.

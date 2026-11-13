@@ -27,6 +27,10 @@ ways as there are builders. Tell the client how their words were read, so they c
 
 The ways to reach a criterion (keep or drop snapping, which easing) may be left to the builder.
 
+Before changing anything, find out the page's intensity level (from its brief, or ask the caller; a page with
+no stated level is judged at full strength) and take the baseline: run the skill `audit` with `--gestures`
+and `--sensitivity` on the page as it is, so every "less than before" has a before.
+
 ## 2. Colors from the client's brand
 
 Dark, material-like palettes (steel, concrete) can be tidy and still read as "dark" to a client who is used to
@@ -41,8 +45,9 @@ and the palette was chosen for material or mood:
   neutral grays.
 - Recalculate text contrast after the change; secondary text is the first to fall short on lighter surfaces.
 - On a page built at an intensity level that gathers color in one showpiece (see the skill `variants`), the
-  client's "dark" counts as asking to drop that cap: record the new palette in the visual direction and apply
-  it to every variant the client compares.
+  client's "dark" counts as asking to drop that cap: record the new palette where the page's palette is
+  written (the visual direction section of a variant's brief, otherwise the brand rules or the project's
+  design notes) and apply it to every variant the client compares.
 
 ## 3. Copy in the client's own words
 
@@ -66,7 +71,7 @@ skill `direction`, `references/scroll-motion.md`.
 
 ## 5. Check, then tell the client the trade-offs
 
-Run the skill `audit` (with its scroll stability check) after the fixes, and look at screenshots taken after
+Run the skill `audit` again with the same options after the fixes and compare with the baseline, and look at screenshots taken after
 the fix, not before. A simulated swipe is not proof of stability on a real phone; say so when reporting.
 
 One fix tends to raise another complaint: longer holds make the page react more sharply; shorter holds make

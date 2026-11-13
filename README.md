@@ -20,12 +20,13 @@ rules that hold it back are exactly what make an app screen easy to use.
 `scripts/measure.mjs` measures a page with Playwright at several widths, scrolling one screen at a time:
 horizontal overflow, console errors, tap targets under 44px, text under 14px, low contrast, page length, and
 in-page links hidden under a fixed header, elements cut at the screen edge inside pinned stages, and blank screens; with `--gestures`, scroll
-stability under inertial swipes on a touch phone. It saves a screenshot of each scroll step, plus reduced-motion and
+stability under inertial swipes on a touch phone; with `--sensitivity`, how far each given element moves
+on screen per small scroll. It saves a screenshot of each scroll step, plus reduced-motion and
 no-JavaScript screenshots at the narrowest width. Playwright is not bundled; pass its folder (absolute or
 relative) with `PLAYWRIGHT_PATH`.
 
 ```bash
-PLAYWRIGHT_PATH=<folder>/node_modules/playwright node scripts/measure.mjs <url> <out dir> [--widths 360,1280] [--app] [--gestures]
+PLAYWRIGHT_PATH=<folder>/node_modules/playwright node scripts/measure.mjs <url> <out dir> [--widths 360,1280] [--app] [--gestures] [--sensitivity "<selector>|<selector>"]
 ```
 
 `scripts/compare.mjs` writes a page that shows variants side by side, each in a desktop and a phone frame.
