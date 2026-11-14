@@ -8,7 +8,10 @@ number of the brief's section on X, `<number: X>` a count or size from the proje
 `[/copy-only]` is kept only when its condition holds (as that template says).
 
 The shared brief holds the patterns not to use (`<section: patterns not to use>`) and, for intensity
-variants, the fonts, colors and type scale (`<section: visual direction>`). The technical rules (reduced
+variants, the fonts, colors and type scale (`<section: visual direction>`). For a direction variant, or a
+single page at level 1 or 2 built without a visual direction section, replace "fonts and colors are given in
+<section: visual direction>" in the order with "the fonts and the colors (within <section: brand rules>) are
+yours to decide", and drop the "Fonts and colors: see" line from the required strength section. The technical rules (reduced
 motion, a readable page when scripts fail, widths, sizes, contrast) are shared by all levels.
 
 ## Level 1: Still

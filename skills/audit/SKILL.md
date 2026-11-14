@@ -69,7 +69,8 @@ by `clip-path`, `scale(0)` or transparent child spans as visible, so an empty li
 blank screen; look through the scroll screenshots.
 
 What the script cannot judge: contrast of text over images, gradients, canvas or SVG (text over images and
-gradients is counted as `contrastSkipped`, text over canvas or SVG is compared against white), overlap of
+gradients is counted as `contrastSkipped`; text over canvas or SVG is compared with the nearest solid
+background among its parent elements, which may not be what is drawn behind it), overlap of
 text and pictures, and whether the page follows the brief. Check those by looking (sections 2 and 4).
 
 When the script cannot run, check the same items by looking at screenshots and the code, and say in the

@@ -25,11 +25,13 @@ ways as there are builders. Tell the client how their words were read, so they c
 | Make the motion bigger | Moves, zooms, rotations large enough to follow by eye, each showing the content |
 | It doesn't sound like us | Copy back to the client's own wording, changed only where a rule requires |
 
-The ways to reach a criterion (keep or drop snapping, which easing) may be left to the builder.
+The ways to reach a criterion (keep or drop snapping, which easing) may be left to the builder. Changing the
+easing changes the sensitivity number on its own, so when the easing changes, take the baseline again with
+the new easing before judging the other fixes.
 
 Before changing anything, find out the page's intensity level (from its brief, or ask the caller; a page with
-no stated level is judged at full strength) and take the baseline: run the skill `audit` with `--gestures`
-and `--sensitivity` on the page as it is, so every "less than before" has a before. Use a new output folder
+no stated level is judged at full strength) and take the baseline: run the measuring script of the skill `audit`
+with `--gestures` and `--sensitivity` on the page as it is, without fixing anything yet, so every "less than before" has a before. Use a new output folder
 for each run (for example `baseline/` and `after/`), so old screenshots are not taken for new ones.
 
 ## 2. Colors from the client's brand
@@ -45,8 +47,9 @@ and the palette was chosen for material or mood:
 - Make light surfaces a white and a pale tint that carry a little of the brand color, alternating, instead of
   neutral grays.
 - Recalculate text contrast after the change; secondary text is the first to fall short on lighter surfaces.
-- On a page built at an intensity level that gathers color in one showpiece (see the skill `variants`), the
-  client's "dark" counts as asking to drop that cap: record the new palette where the page's palette is
+- On a level 2 page that gathers color in one showpiece (see the skill `variants`), the client's "dark"
+  counts as asking to drop that cap. On a level 1 (still) page the restraint is the design: ask the client
+  whether the still version should change its palette before changing it. When the palette changes, record the new palette where the page's palette is
   written (the visual direction section of a variant's brief, otherwise the brand rules or the project's
   design notes) and apply it to every variant the client compares.
 
@@ -77,4 +80,5 @@ the fix, not before. A simulated swipe is not proof of stability on a real phone
 
 One fix tends to raise another complaint: longer holds make the page react more sharply; shorter holds make
 key moments harder to stop on. Tell the client what each fix trades off and let them decide the balance by
-touching the page on their own device.
+touching the page on their own device; jitter under the finger is theirs to judge, not something the
+script measures.

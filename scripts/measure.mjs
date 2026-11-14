@@ -284,11 +284,14 @@ if (gestures) {
       const ys = await page.evaluate((f) => window.__ys.slice(Math.max(0, f - 1)), from);
       // The intended direction is that of the last move (scroll position grows when yDistance < 0).
       const dir = moves[moves.length - 1][0] < 0 ? 1 : -1;
-      let reversals = 0, catches = 0, still = 0, lastMove = 0;
+      let reversals = 0, catches = 0, still = 0, lastMove = 0, started = false;
       for (let i = 1; i < ys.length; i++) {
         const d = ys[i] - ys[i - 1];
         if (Math.abs(d) < 0.5) { still++; continue; }
-        if (Math.sign(d) === -dir && Math.abs(d) > 2) reversals++;
+        // Momentum left from an earlier move may still run the other way when this move starts; count
+        // reversals only once the scroll has moved in the intended direction.
+        if (Math.sign(d) === dir) started = true;
+        if (started && Math.sign(d) === -dir && Math.abs(d) > 2) reversals++;
         if (still >= 6 && lastMove) catches++;
         still = 0; lastMove = i;
       }

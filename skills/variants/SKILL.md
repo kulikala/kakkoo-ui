@@ -44,7 +44,8 @@ strength" section points to), technical rules (see the skill `brief`, section 6)
 shared part also holds the visual direction: the orchestrator writes the direction (as in the skill
 `direction`, section 2) and fixes the fonts, the colors and the type scale in a "visual direction" section,
 so that every designer uses the same ones. The patterns list lives only in its own section, and every order
-points to that section instead of repeating the list (as the skill `brief`, section 1, does for a single page).
+points to that section instead of repeating the list word for word, as the skill `brief`, section 1, has it
+for a single page.
 
 Each variant gets its own brief file: the shared part, copied unchanged, plus that variant's own sections, so
 that each designer reads one file and section numbers stay the same across variants. Each variant gets only:
