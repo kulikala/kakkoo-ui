@@ -42,7 +42,7 @@ their own words from a facts list (`references/direction-variants.md`, section 2
 
 ## 2. Share everything that is not the axis
 
-Write the shared part of the brief once: product and readers, page sections, copy rules and copy source,
+Write the shared part of the brief once: product and readers, page sections, copy rules and copy source (for direction variants, a facts section instead),
 brand rules, assets, the patterns not to use (in a section of their own, which each level's "required
 strength" section points to), technical rules (see the skill `brief`, section 6). For intensity variants the
 shared part also holds the visual direction: the orchestrator writes the direction (as in the skill
@@ -50,9 +50,8 @@ shared part also holds the visual direction: the orchestrator writes the directi
 so that every designer uses the same ones. The patterns list lives only in its own section, and every order
 points to that section instead of repeating the list word for word.
 
-For direction variants, the shared part follows `references/direction-variants.md`, section 2: the concept
-and the plan are shared in full, while headlines, the order of the home page's sections, a visual theme,
-images chosen for a layout, and colors and fonts beyond the fixed brand rules are left out.
+For direction variants, what is shared and what is withheld follows `references/direction-variants.md`,
+section 2: the concept and the plan in full, the expression not at all.
 
 Each variant gets its own brief file: the shared part, copied unchanged, plus that variant's own sections, so
 that each designer reads one file and section numbers stay the same across variants. Each variant gets only:

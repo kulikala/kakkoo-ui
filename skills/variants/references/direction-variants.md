@@ -3,8 +3,9 @@
 Direction variants come from several designers with different roles, each working on the page from a
 different responsibility. A designer answerable for "seen at a glance" and one answerable for "read and
 compared" solve the same page differently; one designer asked for several versions, or several designers with
-the same role, give one idea in several colors. How many designers to use follows from how many directions
-the client wants to compare.
+the same role, give one idea in several colors. How many designers to use follows from how many
+clearly different responsibilities are worth comparing for these readers, within what the client can compare
+in one sitting.
 
 Two things decide whether the variants differ and still serve the project: the roles (section 1) and how much
 the designers share (section 2).
@@ -14,8 +15,9 @@ variants use the same level.
 
 ## 1. Give each designer a different role and responsibility
 
-Give each designer a role from the reader's world and the responsibility that comes with it: the effect the
-page must achieve for the reader that this designer answers for. Responsibilities differ between designers;
+List the effects the page must achieve for its readers (from the concept and the plan in section 2), and give
+each designer one of them as their responsibility, with a role from the reader's world that would naturally
+answer for it. Responsibilities differ between designers;
 that difference is what makes the variants differ. Style labels (minimal, editorial, brutalist) are not roles:
 each designer falls back on the web's usual patterns under the label.
 
@@ -134,9 +136,16 @@ Use the order for the variants' level (`intensity-levels.md`), changed as follow
 - In "Read first", replace the copy-source item with: "Facts list: <section: facts>. Write all copy yourself
   from these facts only; do not invent claims, testimonials, track records, numerical effects or prices, and
   do not use the banned words in <section: copy rules>."
-- Where the order and its required strength section say to keep the content and order of the page sections,
-  keep only the content: the order of the home page's sections is the designer's.
+- Wherever the order or its required strength section fixes the order of the page sections, keep only the
+  content: the order of the home page's sections is the designer's.
+- Replace the motion examples, the showpiece and the placeholders for picture material with the product facts
+  they would come from (what the product does, the parts of its screens, the readers' industry); each designer
+  chooses their own motions, showpiece and pictures in the plan.
+- In the `[earlier version]` block, keep "treat the earlier version as falling short" but name no file.
+- Drop `<section: visual direction>` from "Read first" and from the required strength section; fonts and
+  colors are the designer's.
 - Add: "Build from the neutral base already in your working folder."
-- Add: "First write only the plan (the items in section 4) to <plan file> in your folder, report it and stop."
+- Add: "First write only the plan (the items in section 4) to <plan file>, report it and stop." Keep plan
+  files and role files outside the variants' folders, so the reviewer (section 6) does not read them.
   Run each designer as a subagent that can be continued; after reviewing the plan, continue the same
   subagent with the answers and the go-ahead to build, so it keeps its role and its plan.
