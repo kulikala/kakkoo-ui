@@ -83,9 +83,11 @@ assets, pictures drawn from the product, roles, review) applies as written.
 ## 4. Audit and compare
 
 Run the skill `audit` on each variant, telling it the variant's level; `audit` judges a level 1 or 2 variant
-against its own level (section 2 of `audit`). For direction variants, then hand the reports and screenshots
-to the reviewer in `references/direction-variants.md`, section 6. Send requirement failures back to each
-variant's designer (continuing the same subagent) and audit the fixed variant again before comparing. Then put the variants side by side:
+against its own level (section 2 of `audit`); for direction variants, tell it the copy source is the facts
+list and also run the copy check in `references/direction-variants.md`, section 5. Send requirement failures
+back to each variant's designer (continuing the same subagent) and audit the fixed variant again. For
+direction variants, then hand the final reports and screenshots to the reviewer in
+`references/direction-variants.md`, section 6. Then put the variants side by side:
 
 ```bash
 node <plugin root>/scripts/compare.mjs <out file>.html <label>=<url or path> [<label>=<url or path> ...]

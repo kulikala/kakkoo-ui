@@ -57,8 +57,8 @@ For direction variants, the shared brief (the skill `variants`, section 2) holds
 Leave out headlines, the order and layout of the home page's sections, sizes, colors and fonts beyond the
 fixed brand rules, the earlier version's screens and the client's taste. Check each line of the brief: if it
 could be copied straight into a headline, a layout, a color or an order, it is "how"; remove it. Quote the
-client's words about the goal and the strength as the skill `brief` says, but leave out their words about the
-look (colors, references, "like X").
+client's words about the goal and the strength as the skill `brief` says, but leave out whole sentences about
+the look (colors, references, "like X").
 
 When the page has layers (for example a company's idea, its products, the item being sold), write them as separate layers and say where each is told, or every variant will lead with the
 narrowest one.
@@ -67,7 +67,7 @@ narrowest one.
 
 The skill `brief`, section 2, says why an earlier version is not handed over. For direction variants, give
 every designer the same blank base instead: the page's HTML shell, its build and serve setup, the images,
-and a neutral stylesheet (black, white and grey only), with the home page's content
+and neutral styles (black, white and grey only; inline when the page is one file), with the home page's content
 area empty, plus the build setup and placeholder sub-pages when the project has them. Each designer gets a copy of the base in their own folder.
 
 ## 4. Plan before building, and answer only facts
@@ -80,13 +80,15 @@ refusals are kept; questions about facts and image requests.
 
 The orchestrator reads all plans before building starts and sends back any plan that speaks from the maker's
 side, loses the key message, breaks the stance or the copy rules, or looks like one of the others (compare
-structure, words and the treatment of images, not only colors and fonts). Headlines are not checked for
+structure, words and the treatment of images, not only colors and fonts); say what to move away from without
+describing the other plan. Headlines are not checked for
 wording.
 
 The orchestrator answers only questions of fact and background, never questions of look ("which color is
 better?"), and suggests no colors beyond the fixed brand rules, not even as examples: designers drift toward
 any color they are shown. Collect the image requests of all designers and supply one shared set from the assets the brief allows (the skill
-`brief`, section 4); do not make different pictures for each variant.
+`brief`, section 4), and answer requests for other pictures with "draw them in code"; do not make different
+pictures for each variant.
 
 ## 5. Check the words against the facts
 
