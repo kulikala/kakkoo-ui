@@ -81,7 +81,7 @@ The client's words (verbatim): "<client's words, unedited>"
 Treat the earlier version (<file or short description>) as not bold enough. Do not trace how it was built;
 redesign from the scene plan up.
 [/earlier version]
-[benchmark]Do not imitate <benchmark>'s look; aim for a cinematic expression of your own that goes beyond
+[benchmark]Do not imitate <benchmark>'s look; aim for an expression of your own that goes beyond
 it.[/benchmark]
 
 Read first:
@@ -106,7 +106,7 @@ What is wanted:
 - 60fps. Mainly transform, opacity and clip-path; do not shake the layout. <Libraries with pinned versions,
   e.g. GSAP + ScrollTrigger, Lenis> may be used. With reduced motion, or if the libraries fail to load, the
   whole content is readable statically.
-- No horizontal overflow from <number: min width>px to <number: max width>px wide. Keep the cinematic feel on phones without making it
+- No horizontal overflow from <number: min width>px to <number: max width>px wide. Keep the scenes' impact on phones without making it
   heavy. Headings do not break inside a word. Body text at least <number: body size>px, notes at least <number: note
   size>px, tap targets at
   least 44px, contrast WCAG AA. Interactive parts (<menu, screen switcher, modal, FAQ, ...>) as in

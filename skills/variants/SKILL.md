@@ -26,7 +26,9 @@ There are two axes. Decide which one the choice is about, and vary only that one
      skill `brief`).
 - **Direction**: different visual worlds at the same intensity: type, color, layout, material, each drawn
   from the product's world in its own way (for example a signage-like heavy sans, an editorial serif, a dark
-  steel surface). Use it when the look itself is undecided.
+  steel surface). Use it when the look itself is undecided. How to make such variants actually differ (a
+  designer per craft, a brief that leaves the look open, a neutral base, a reviewer who planned nothing) is in
+  `references/direction-variants.md`.
 
 When the caller has not said what the choice is about, ask; if they cannot be asked, offer the three
 intensity levels in one direction, because how much motion to use is the decision most often left open.
@@ -58,9 +60,10 @@ Each variant is built in its own folder with the same file names, so the pages c
 
 ## 3. Build each variant on its own
 
-- **Direction variants** are built independently: separate design subagents (or separate passes) that do
-  not see each other's work or an earlier version's look. A builder that sees another variant converges on
-  it, and the set collapses into one look in several colors.
+- **Direction variants** are built independently: separate design subagents that do not see each other's
+  work or an earlier version's look, each with its own role, planning first and building from a neutral base,
+  as `references/direction-variants.md` describes. A builder that sees another variant converges on it, and
+  the set collapses into one look in several colors.
 - **Intensity variants** share the direction on purpose: the same fonts, colors and copy, so the client
   compares only the amount of motion and expression. Build them from the same direction document, not by
   adding motion to the stiller file; a variant built on top of another inherits its ceiling.
@@ -90,4 +93,6 @@ page into the folder that holds the variants' folders and serve that folder (for
 Give the client a short table: each variant, its value on the axis, who or what it suits (for example
 "Still: for older readers and low-end phones; nothing moves", "Scenes: the strongest impression, the longest
 page"), and the audit's verdict. Report requirement failures (overflow, contrast, copy) as failures;
-differences of taste are what the client is choosing between, so do not rank them away.
+differences of taste are what the client is choosing between, so do not rank them away. A ranking from a
+reviewer who built none of the variants (as in `references/direction-variants.md`, section 6) may go in the
+table as advice, with its reasons; no variant is dropped for taste.

@@ -14,6 +14,8 @@
 // element has no box (display: none) are skipped. This takes about (page height / 40) steps per selector.
 // report.json is written after each phase, so an interrupted run keeps what it measured.
 // The whole script measures window scrolling; it warns when the page seems to scroll inside a container.
+// --cta "<selector>": at every width, check that the first visible element matching the selector (the main
+// call to action) lies within the first screen at the top of the page; a warning, not a failure.
 // --app: app UI mode (no page-length warning, no scroll screenshots beyond the first screen).
 // Exit codes: 0 pass; 1 horizontal overflow or a console error at some width; 2 wrong usage or Playwright
 // not found; 3 the page failed to load.
@@ -36,10 +38,10 @@ async function load(page, url) {
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
 const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
-const positional = args.filter((a, i) => !a.startsWith('--') && !(i > 0 && ['--widths', '--sensitivity'].includes(args[i - 1])));
+const positional = args.filter((a, i) => !a.startsWith('--') && !(i > 0 && ['--widths', '--sensitivity', '--cta'].includes(args[i - 1])));
 const [url, outDir] = positional;
 if (!url || !outDir) {
-  console.error('usage: PLAYWRIGHT_PATH=<dir>/node_modules/playwright node measure.mjs <url> <out dir> [--widths 320,390] [--app] [--gestures] [--sensitivity "<selector>|<selector>"]');
+  console.error('usage: PLAYWRIGHT_PATH=<dir>/node_modules/playwright node measure.mjs <url> <out dir> [--widths 320,390] [--app] [--gestures] [--sensitivity "<selector>|<selector>"] [--cta "<selector>"]');
   process.exit(2);
 }
 const pwPath = process.env.PLAYWRIGHT_PATH;
@@ -55,6 +57,7 @@ const widths = (opt('--widths') || '320,360,390,768,1024,1280,1440').split(',').
 const appMode = flag('--app');
 const gestures = flag('--gestures');
 const sensitivitySel = opt('--sensitivity');
+const ctaSel = opt('--cta');
 fs.mkdirSync(outDir, { recursive: true });
 if (fs.readdirSync(outDir).some((f) => /^(w\d+-s\d+|reduced-motion-|no-js-).*\.png$/.test(f))) {
   console.error(`warning: ${outDir} already holds screenshots from an earlier run; use a new folder per run so old screenshots are not mistaken for new ones`);
@@ -183,6 +186,17 @@ for (const width of widths) {
   await load(page, url);
   await page.waitForTimeout(500);
   const r = await page.evaluate(inspect);
+  // Main call to action: is it on the first screen at the top of the page?
+  let ctaInFirstScreen = null;
+  if (ctaSel) {
+    ctaInFirstScreen = await page.evaluate(([sel, vh]) => {
+      let els;
+      try { els = [...document.querySelectorAll(sel)]; } catch { return 'invalid selector'; }
+      const el = els.find((e) => { const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0; });
+      if (!el) return 'not found';
+      return el.getBoundingClientRect().bottom + window.scrollY <= vh;
+    }, [ctaSel, height]);
+  }
 
   // In-page links: jump to each target and check it is not hidden under a fixed header.
   const hiddenAnchors = [];
@@ -228,6 +242,7 @@ for (const width of widths) {
     smallTargets: r.smallTargets, smallText: r.smallText, lowContrast: r.lowContrast,
     contrastSkipped: r.contrastSkipped, hiddenAnchors, cutAtEdge: r.cutAtEdge, blankSteps, screenshots: shots,
     scrollStepsCovered: `${steps} of ${Math.ceil(r.pageHeights)}`, innerScroller: r.innerScroller,
+    ...(ctaSel ? { ctaInFirstScreen } : {}),
   };
   report.widths[width] = entry;
   if (r.overflowPx > 0 || errors.length) failed = true;
@@ -241,6 +256,7 @@ for (const width of widths) {
   if (hiddenAnchors.length) warn.push(`${hiddenAnchors.length} anchors off`);
   if (r.cutAtEdge.length) warn.push(`${r.cutAtEdge.length} elements cut at the edge`);
   if (blankSteps.length) warn.push(`${blankSteps.length} blank screens`);
+  if (ctaSel && ctaInFirstScreen !== true) warn.push(`call to action ${ctaInFirstScreen === false ? 'below the first screen' : ctaInFirstScreen}`);
   console.log(`${width}px: overflow ${r.overflowPx}px, errors ${errors.length}${warn.length ? ' | ' + warn.join(', ') : ''}`);
   await page.close();
   saveReport();

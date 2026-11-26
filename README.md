@@ -21,12 +21,12 @@ rules that hold it back are exactly what make an app screen easy to use.
 horizontal overflow, console errors, tap targets under 44px, text under 14px, low contrast, page length, and
 in-page links hidden under a fixed header, elements cut at the screen edge inside pinned stages, and blank screens; with `--gestures`, scroll
 stability under inertial swipes on a touch phone; with `--sensitivity`, how far each given element moves
-on screen per small scroll. It saves a screenshot of each scroll step, plus reduced-motion and
+on screen per small scroll; with `--cta`, whether the main call to action is on the first screen. It saves a screenshot of each scroll step, plus reduced-motion and
 no-JavaScript screenshots at the narrowest width. Playwright is not bundled; pass its folder (absolute or
 relative) with `PLAYWRIGHT_PATH`.
 
 ```bash
-PLAYWRIGHT_PATH=<folder>/node_modules/playwright node scripts/measure.mjs <url> <out dir> [--widths 360,1280] [--app] [--gestures] [--sensitivity "<selector>|<selector>"]
+PLAYWRIGHT_PATH=<folder>/node_modules/playwright node scripts/measure.mjs <url> <out dir> [--widths 360,1280] [--app] [--gestures] [--sensitivity "<selector>|<selector>"] [--cta "<selector>"]
 ```
 
 `scripts/compare.mjs` writes a page that shows variants side by side, each in a desktop and a phone frame.
@@ -52,6 +52,9 @@ MIT.
   and the review approach in `app-ui` (deciding how much to change, fixing one aspect at a time) follow ideas
   from unslop by Damir Sokolovsky (https://github.com/heydamir/unslop), CC BY 4.0. The text here is newly
   written.
+- The idea in `variants/references/direction-variants.md` of splitting designers by craft, with what they
+  go after and what they refuse, follows a Japanese note.com article (September 2026) on getting divergent
+  design options from AI agents. The text here is newly written.
 - Hallmark (https://github.com/nutlope/hallmark), Impeccable (https://github.com/pbakaus/impeccable) and
   Taste Skill (https://github.com/leonxlnx/taste-skill) served as references for which capabilities a design
   plugin offers; no text or assets were taken from them.

@@ -40,7 +40,8 @@ it to settle, with the scroll positions of the largest moves. Give one selector 
 (the one the eye follows in that section's moving stretch), each matching only that element; an element that
 simply scrolls with the page reads 40px, a pinned still one 0. Steps where the element is hidden (`display: none`) are skipped. It takes about one step per 40px of page
 height for each selector, so on a long page run it on its own, in the background or with a long time limit.
-Run it before and after a fix and compare.
+Run it before and after a fix and compare. `--cta "<selector>"` checks, at every width, that the main call to
+action (the first visible element matching the selector) is on the first screen at the top of the page.
 
 `report.json` is written after each phase, so a run that is cut off keeps what it measured. Use a new output
 folder for each run; the script warns when the folder already holds screenshots.
