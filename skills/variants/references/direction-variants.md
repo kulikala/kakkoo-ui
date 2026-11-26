@@ -171,5 +171,8 @@ Use the order for the variants' level (`intensity-levels.md`), changed as follow
 Write `audit` output and the comparison page outside the variants' folders, and build the comparison page
 only after the fixes, so no designer sees another variant while still working.
 
-Run each designer as a subagent that can be continued; after reviewing the plan, continue the same
-subagent with the answers and the go-ahead to build, so it keeps its role and its plan.
+Who builds a variant after the go-ahead, and who fixes it after `audit` and the copy check, is decided by the
+orchestrator when it gets there: the agent that wrote the plan, continued, or another agent. Do not fix the
+choice in advance or make it the same for every variant; the differences it brings are welcome. Whoever builds
+or fixes a variant gets that variant's order, brief file, role file, plan, the answers to its questions and
+folder, and nothing from the other variants.

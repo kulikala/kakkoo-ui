@@ -15,5 +15,9 @@ constraint is agreed.
   for the page (both defined in `skills/variants/references/direction-variants.md`, section 2); no designer gets a visual theme or motif, a section order, images chosen for a layout, or
   ready-made wording. Why: without the concept designers misread the project; with the expression handed over
   they build nearly the same page.
+- **Who builds and who fixes is not fixed in advance.** After the plan, the orchestrator decides at that point
+  whether the agent that wrote the plan or another agent builds the variant, and likewise who fixes it after
+  the audit. Why: leaving the choice to the moment lets the variants waver, which adds to their differences.
+  The isolation between variants still holds.
 
 Agreed: 2026-11-26.
