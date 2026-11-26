@@ -5,31 +5,33 @@ brief gives the same: they read the same headlines, layout hints and earlier ver
 Versions differ when the designers differ (in craft, in what they grew up looking at, in what they refuse to
 do) and when the shared part of the brief leaves the look to them.
 
+Direction variants are built at level 3 (see `intensity-levels.md`) unless the caller names a level; all
+variants use the same level.
+
 ## 1. Give each designer a craft, not a style
 
-Choose three crafts of communication that exist in the reader's world, each going after a different effect.
-Style labels (minimal, editorial, brutalist) do not split the set: each designer falls back on the web's
-usual patterns under the label.
+Choose one craft of communication per variant, each from the reader's world and each going after a different
+effect. Style labels (minimal, editorial, brutalist) do not split the set: each designer falls back on the
+web's usual patterns under the label.
 
-For each designer, write a short role definition (one file per designer, read before anything else):
+For each designer, write a role file (read before anything else). It takes the place of the per-variant
+direction of the skill `variants`, section 2:
 
-- **What they have made for twenty years**: a craft, not a job title. For example: the step pages of machine
-  manuals and station transfer signs; the spec tables and captioned figures of an industrial catalog; the
-  large boards and safety slogans on a factory wall.
+- **What they have made for twenty years**: a craft, not a job title. For example, for a page selling a
+  scheduling app: airport departure boards and wayfinding signs; the infographics pages of a daily newspaper;
+  concert posters set in large type.
 - **What they grew up looking at**: three concrete things, so the designer has something to draw from.
-- **What they go after**, in one word or phrase, different for each designer: not getting lost; reading and
-  comparing; seen at a glance from across the room.
-- **What they refuse**: three or four patterns that are not their way, usually the moves the other two rely
-  on. Refusals remove the easy exits, so each designer has to solve the page in their own craft.
+- **What they go after**, in one word or phrase, different for each designer (seen at a glance; read and
+  compared; remembered by its shape), with a sentence on what their page could look like in their craft's
+  terms. Crafts alone may still converge on one layout, such as a photo beside a headline.
+- **What they refuse**: three or four patterns that are not their way, usually the moves the other designers
+  rely on. Refusals remove the easy exits, so each designer has to solve the page in their own craft.
 - **How they work**: one version only; push the look to their own side within the shared brief instead of
-  aiming at the middle; describe choices by what is done ("headings set in a condensed heavy sans at 96px"),
-  not by adjectives ("modern", "clean"); never open another variant's folder.
+  aiming at the middle; describe choices by what is done ("headings in a condensed heavy sans at 96px"), not by
+  adjectives ("modern", "clean"); never open another variant's folder.
 
-Crafts alone may still converge on one layout (for example, a photo beside a headline). Add to "what they go
-after" a sentence on what their page could look like, in their craft's terms.
-
-When the caller names the roles (from an article, an earlier project or their own idea), use them as given;
-change them only when the caller asks. Examples of three crafts for other kinds of page:
+When the caller names the roles, use them as given; change them only when the caller asks. Examples of crafts
+for other kinds of page:
 
 - a restaurant: the menu photographer / the shopfront and signboard maker / the chalkboard writer;
 - a public service's procedures: the counter clerk / the editor of the town newsletter / the public signage
@@ -39,31 +41,32 @@ change them only when the caller asks. Examples of three crafts for other kinds 
 
 ## 2. Share the what, who and why; leave the how
 
-The shared brief (the skill `variants`, section 2) holds what every variant must agree on. For direction
-variants, keep it to:
+For direction variants, the shared brief (the skill `variants`, section 2) holds only:
 
 - the product, the readers and their problem, in facts;
 - the key message: the idea the reader should keep, in one or two sentences, marked as meaning to convey, not
   wording to use (two designers given a sentence will both make it the headline);
-- what the reader may be told (the facts list), the copy rules and the stance: whose voice speaks and who is
-  the subject (an LP speaks from the reader's side, not the maker's);
+- the facts the reader may be told, in place of approved copy, plus the copy rules and the stance: whose voice
+  speaks and who is the subject (an LP speaks from the reader's side, not the maker's);
+- what the page must cover, without the order or layout of the home page's sections;
 - the call to action and what happens after it;
+- the brand rules the client fixed (logo use, a required brand color), the assets, the patterns not to use;
 - the list of pages and how they link, the technical rules and the quality floor.
 
-Leave out headlines, the order and layout of sections on the home page, sizes, colors, fonts, the earlier
-version's screens and the client's taste. Check each line of the brief: if it could be copied straight into
-a headline, a layout, a color or an order, it is "how"; remove it.
+Leave out headlines, the order and layout of the home page's sections, sizes, colors and fonts beyond the
+fixed brand rules, the earlier version's screens and the client's taste. Check each line of the brief: if it
+could be copied straight into a headline, a layout, a color or an order, it is "how"; remove it.
 
-When the page has layers (a theme for the whole page, a product that realizes it, the first release of that
-product), write them as separate layers and say where each is told, or every variant will lead with the
+When the page has layers (for example a brand concept, the product line that realizes it, the one product on
+sale now), write them as separate layers and say where each is told, or every variant will lead with the
 narrowest one.
 
 ## 3. Start from a neutral base
 
-Give every designer the same blank base: the page's HTML shell, its build and serve setup, the images, plain
-placeholder sub-pages and a neutral stylesheet (black, white and grey only), with the home page's content
-area empty. Do not copy the current site into the variants: its colors, components, layout and words remain,
-and all three variants lean toward them. Each designer gets a copy of the base in their own folder.
+The skill `brief`, section 2, says why an earlier version is not handed over. For direction variants, give
+every designer the same blank base instead: the page's HTML shell, its build and serve setup, the images,
+plain placeholder sub-pages and a neutral stylesheet (black, white and grey only), with the home page's content
+area empty. Each designer gets a copy of the base in their own folder.
 
 ## 4. Plan before building, and answer only facts
 
@@ -73,45 +76,39 @@ headlines and button labels in the designer's own words (facts from the facts li
 section; the first screen at phone and desktop size; who the version speaks to and who it does not; how the
 refusals are kept; questions about facts (up to five) and image requests.
 
-The orchestrator reads the three plans before building starts and sends back any plan that speaks from the
-maker's side, loses the key message, breaks the stance or the copy rules, or looks like one of the others
-(compare structure, words and the treatment of images, not only colors and fonts). Headlines are not checked
-for wording.
+The orchestrator reads all plans before building starts and sends back any plan that speaks from the maker's
+side, loses the key message, breaks the stance or the copy rules, or looks like one of the others (compare
+structure, words and the treatment of images, not only colors and fonts). Headlines are not checked for
+wording.
 
 The orchestrator answers only questions of fact and background, never questions of look ("which color is
-better?"), and gives no example colors from the earlier version or the brand (say only that the logo is not
-recolored). Collect the image requests of all three designers and supply one shared set; do not make
+better?"), and suggests no colors beyond the fixed brand rules, not even as examples: designers drift toward
+any color they are shown. Collect the image requests of all designers and supply one shared set; do not make
 different pictures for each variant.
 
 ## 5. Check the words against the facts
 
-Designers who write their own copy add facts that are not in the facts list: years in business, process
-steps, "coming soon". When the builds are done, read every visible sentence of each variant against the facts
-list and send back anything not in it. Also look for words whose referent is outside their block ("this
-approach" pointing at the previous section), words from the maker's workflow ("to be confirmed"), and
-sentences that cannot be translated because their subject is missing. Show the list of proposed changes to
-the caller before sending it to the designers.
+The orchestrator's copy check (the skill `brief`, section 6) matters more here, because each designer writes
+their own words: designer-written copy tends to add facts that are not in the facts list, such as years in
+business, process steps or "coming soon". Read every visible sentence of each variant against the facts list.
+Also look for words whose referent is outside their block ("this approach" pointing at the previous section),
+words from the maker's workflow ("to be confirmed"), and sentences whose subject is missing. Show the list of
+proposed changes to the caller before sending it to the designers when the caller can be reached; otherwise
+send only the sentences that go beyond the facts list and report the rest.
 
 ## 6. A reviewer who planned nothing
 
-Have one reviewer who took no part in planning read the variants without changing anything (a read-only agent
-type) and without reading the designers' plans, so the authors' explanations do not come first. In this
-order:
+Have one reviewer who took no part in planning read the variants, their screenshots and the `audit` reports
+(the skill `variants`, section 4), without changing anything (a read-only agent type) and without reading the
+designers' plans, so the authors' explanations do not come first. The reviewer looks first at what `audit`
+does not:
 
 1. Are the variants actually different, or one idea in several colors?
 2. Does any sentence go beyond the facts list?
-3. Requirements (key message, sections, the call to action on the first screen, the quality floor); a variant
-   that fails them fails, however good it looks.
-4. Readability (body size, line spacing, contrast, on phones especially).
-5. Consistency (number of colors and fonts, units of rules, corners and spacing).
-6. What only this variant can say, and whether it works on the reader.
-7. Cost of building it out against its effect, and whether it survives final screens and copy.
+3. What only this variant can say, and whether it works on the reader.
+4. Cost of building it out against its effect, and whether it survives final screens and copy.
 
-The reviewer also measures, not only looks: run the skill `audit`'s script on each variant (screenshots show
-only the widths that were shot). The reviewer reports, per variant, take / take with conditions / drop (drop
-only for failed requirements), two strengths and two weaknesses with section and width, a ranking with
-reasons, which parts of which variant to combine if combining, and problems common to all three (which point
-back to the brief or the copy).
-
-The ranking is advice that the client sees next to the variants. Only requirement failures are fixed and
-reported as failures; differences of taste stay, because they are what the client is choosing between.
+The reviewer reports, per variant: take / take with conditions / drop (drop only for failed requirements, as
+`audit` found them), two strengths and two weaknesses with section and width, a ranking with reasons, which
+parts of which variant to combine if combining, and problems common to all variants (which point back to the
+brief or the copy).

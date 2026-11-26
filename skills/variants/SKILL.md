@@ -46,15 +46,20 @@ strength" section points to), technical rules (see the skill `brief`, section 6)
 shared part also holds the visual direction: the orchestrator writes the direction (as in the skill
 `direction`, section 2) and fixes the fonts, the colors and the type scale in a "visual direction" section,
 so that every designer uses the same ones. The patterns list lives only in its own section, and every order
-points to that section instead of repeating the list word for word, as the skill `brief`, section 1, has it
-for a single page.
+points to that section instead of repeating the list word for word (a single page under the skill `brief`
+repeats it in its order instead).
+
+For direction variants, the shared part is narrower: the list in `references/direction-variants.md`,
+section 2, which leaves out headlines, the order of the home page's sections, and colors and fonts beyond the
+fixed brand rules.
 
 Each variant gets its own brief file: the shared part, copied unchanged, plus that variant's own sections, so
 that each designer reads one file and section numbers stay the same across variants. Each variant gets only:
 
 - its own "required strength" section and order, from `references/intensity-levels.md` for its level, and
-- for direction variants, its own direction (as in the skill `direction`, section 2), with words for the
-  character that differ from the other variants'; fonts and colors are left to that variant's designer.
+- for direction variants, its designer's role file (`references/direction-variants.md`, section 1); the
+  designer's plan (section 4 there) serves as that variant's direction, and fonts and colors are the
+  designer's to decide.
 
 Each variant is built in its own folder with the same file names, so the pages can be compared and swapped.
 
@@ -76,8 +81,8 @@ assets, pictures drawn from the product, roles, review) applies as written.
 ## 4. Audit and compare
 
 Run the skill `audit` on each variant, telling it the variant's level; `audit` judges a level 1 or 2 variant
-against its own level (section 2 of `audit`). Then put the variants
-side by side:
+against its own level (section 2 of `audit`). For direction variants, then hand the reports and screenshots
+to the reviewer in `references/direction-variants.md`, section 6. Then put the variants side by side:
 
 ```bash
 node <plugin root>/scripts/compare.mjs <out file>.html <label>=<url or path> [<label>=<url or path> ...]
@@ -93,6 +98,6 @@ page into the folder that holds the variants' folders and serve that folder (for
 Give the client a short table: each variant, its value on the axis, who or what it suits (for example
 "Still: for older readers and low-end phones; nothing moves", "Scenes: the strongest impression, the longest
 page"), and the audit's verdict. Report requirement failures (overflow, contrast, copy) as failures;
-differences of taste are what the client is choosing between, so do not rank them away. A ranking from a
-reviewer who built none of the variants (as in `references/direction-variants.md`, section 6) may go in the
-table as advice, with its reasons; no variant is dropped for taste.
+differences of taste are what the client is choosing between, so do not drop or hide a variant for taste. A
+ranking from a reviewer who built none of the variants (`references/direction-variants.md`, section 6) may
+be shown as advice, with its reasons.
