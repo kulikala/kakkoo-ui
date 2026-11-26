@@ -57,7 +57,8 @@ Each variant gets its own brief file: the shared part, copied unchanged, plus th
 that each designer reads one file and section numbers stay the same across variants. Each variant gets only:
 
 - its own "required strength" section and order, from `references/intensity-levels.md` for its level, and
-- for direction variants, its designer's role file (`references/direction-variants.md`, section 1); the
+- for direction variants, its designer's role file (`references/direction-variants.md`, section 1), a
+  separate file in the variant's folder, not a section of the brief; the
   designer's plan (section 4 there) serves as that variant's direction, and fonts and colors are the
   designer's to decide.
 
@@ -73,7 +74,8 @@ Each variant is built in its own folder with the same file names, so the pages c
   compares only the amount of motion and expression. Build them from the same direction document, not by
   adding motion to the stiller file; a variant built on top of another inherits its ceiling.
 
-For a level 3 variant, `brief` and `direction` apply in full. For levels 1 and 2, the level's required
+For a level 3 variant, `brief` and `direction` apply in full, except where `references/direction-variants.md`
+says otherwise for direction variants. For levels 1 and 2, the level's required
 strength and order in `references/intensity-levels.md` replace those of `brief`'s template, including the
 level's own failure criterion and the caps it keeps; the rest of `brief` and `direction` (facts, copy rules,
 assets, pictures drawn from the product, roles, review) applies as written.
@@ -82,7 +84,8 @@ assets, pictures drawn from the product, roles, review) applies as written.
 
 Run the skill `audit` on each variant, telling it the variant's level; `audit` judges a level 1 or 2 variant
 against its own level (section 2 of `audit`). For direction variants, then hand the reports and screenshots
-to the reviewer in `references/direction-variants.md`, section 6. Then put the variants side by side:
+to the reviewer in `references/direction-variants.md`, section 6. Send requirement failures back to each
+variant's designer (continuing the same subagent) and audit the fixed variant again before comparing. Then put the variants side by side:
 
 ```bash
 node <plugin root>/scripts/compare.mjs <out file>.html <label>=<url or path> [<label>=<url or path> ...]

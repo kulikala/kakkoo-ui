@@ -75,7 +75,7 @@ area empty, plus the build setup and placeholder sub-pages when the project has 
 Have each designer first write a plan, without code: one line of concept; colors with hex values, roles and
 the contrast of body text; fonts with weights and the type scale; the home page's sections with their
 headlines and button labels in the designer's own words (facts from the facts list only); a wireframe per
-section; the first screen at phone and desktop size; who the version speaks to and who it does not; how the
+section (at level 3, the scene plan with a sketch per scene); the first screen at phone and desktop size; who the version speaks to and who it does not; how the
 refusals are kept; questions about facts and image requests.
 
 The orchestrator reads all plans before building starts and sends back any plan that speaks from the maker's
@@ -120,8 +120,12 @@ Use the order for the variants' level (`intensity-levels.md`), changed as follow
 
 - Replace the opening "You are a world-class ..." sentence with the designer's craft from the role file, and
   put the role file first under "Read first".
-- In "Read first", the copy-source item points to the facts list: the designer writes the copy from those
-  facts, inventing none.
+- In "Read first", replace the copy-source item with: "Facts list: <section: facts>. Write all copy yourself
+  from these facts only; do not invent claims, testimonials, track records, numerical effects or prices, and
+  do not use the banned words in <section: copy rules>."
+- Where the order and its required strength section say to keep the content and order of the page sections,
+  keep only the content: the order of the home page's sections is the designer's.
+- Add: "Build from the neutral base already in your working folder."
 - Add: "First write only the plan (the items in section 4) to <plan file> in your folder, report it and stop."
   Run each designer as a subagent that can be continued; after reviewing the plan, continue the same
   subagent with the answers and the go-ahead to build, so it keeps its role and its plan.

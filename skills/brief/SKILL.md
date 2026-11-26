@@ -44,7 +44,8 @@ A designer who obeys caps produces a page that is correct and flat: the caps bec
 carries both specific caps and an abstract call for impact, the specific caps tend to win.
 
 - When impact is the goal, replace caps with a short list of patterns not to use, kept in the brief's
-  "required strength" section and repeated word for word in the order: the visual clichés that
+  "required strength" section and repeated word for word in the order (for several variants, the skill
+  `variants` keeps it in one section that the orders point to): the visual clichés that
   make a page look machine-made (for example a blue-to-cyan gradient, glowing bands, a grid background, tiny
   letter-spaced labels above headings, rows of identical cards). Drop upper limits on type weight, color use
   and amount of motion.
