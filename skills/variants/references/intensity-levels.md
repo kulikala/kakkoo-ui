@@ -13,6 +13,8 @@ single page at level 1 or 2 built without a visual direction section, replace "f
 <section: visual direction>" in the order with "the fonts and the colors (within <section: brand rules>) are
 yours to decide", and drop the "Fonts and colors: see" line from the required strength section. The technical rules (reduced
 motion, a readable page when scripts fail, widths, sizes, contrast) are shared by all levels.
+For direction variants, also apply the changes to the order in `direction-variants.md`, section 7 (the
+designer's role, the facts list as copy source, plan first).
 
 ## Level 1: Still
 

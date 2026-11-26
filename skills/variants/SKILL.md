@@ -25,8 +25,8 @@ There are two axes. Decide which one the choice is about, and vary only that one
   3. **Scenes**: the page as a sequence of full-screen scenes, no caps on expression (the default of the
      skill `brief`).
 - **Direction**: different visual worlds at the same intensity: type, color, layout, material, each drawn
-  from the product's world in its own way (for example a signage-like heavy sans, an editorial serif, a dark
-  steel surface). Use it when the look itself is undecided. How to make such variants actually differ (a
+  from the product's world in its own way (for example a heavy condensed sans on flat color, a serif with wide margins, photographs on a dark
+  ground). Use it when the look itself is undecided. How to make such variants actually differ (a
   designer per craft, a brief that leaves the look open, a neutral base, a reviewer who planned nothing) is in
   `references/direction-variants.md`.
 
@@ -36,7 +36,8 @@ Varying both axes multiplies the set; keep it to what the client can compare in 
 or four pages) and say which combinations were left out.
 
 A variant on the copy (a revised wording) is made only when the caller asks for it, and it stays within the
-facts of the copy source like any other copy.
+facts of the copy source like any other copy. Direction variants are the exception: each designer writes
+their own words from a facts list (`references/direction-variants.md`, section 2).
 
 ## 2. Share everything that is not the axis
 
@@ -46,8 +47,7 @@ strength" section points to), technical rules (see the skill `brief`, section 6)
 shared part also holds the visual direction: the orchestrator writes the direction (as in the skill
 `direction`, section 2) and fixes the fonts, the colors and the type scale in a "visual direction" section,
 so that every designer uses the same ones. The patterns list lives only in its own section, and every order
-points to that section instead of repeating the list word for word (a single page under the skill `brief`
-repeats it in its order instead).
+points to that section instead of repeating the list word for word.
 
 For direction variants, the shared part is narrower: the list in `references/direction-variants.md`,
 section 2, which leaves out headlines, the order of the home page's sections, and colors and fonts beyond the

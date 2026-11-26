@@ -14,8 +14,8 @@ Choose one craft of communication per variant, each from the reader's world and 
 effect. Style labels (minimal, editorial, brutalist) do not split the set: each designer falls back on the
 web's usual patterns under the label.
 
-For each designer, write a role file (read before anything else). It takes the place of the per-variant
-direction of the skill `variants`, section 2:
+For each designer, write a role file. It replaces the persona at the start of the order (section 7); the
+designer's plan (section 4) becomes that variant's direction:
 
 - **What they have made for twenty years**: a craft, not a job title. For example, for a page selling a
   scheduling app: airport departure boards and wayfinding signs; the infographics pages of a daily newspaper;
@@ -46,7 +46,8 @@ For direction variants, the shared brief (the skill `variants`, section 2) holds
 - the product, the readers and their problem, in facts;
 - the key message: the idea the reader should keep, in one or two sentences, marked as meaning to convey, not
   wording to use (two designers given a sentence will both make it the headline);
-- the facts the reader may be told, in place of approved copy, plus the copy rules and the stance: whose voice
+- the facts the reader may be told, in place of approved copy (each designer writes their own words from
+  them), plus the copy rules and the stance: whose voice
   speaks and who is the subject (an LP speaks from the reader's side, not the maker's);
 - what the page must cover, without the order or layout of the home page's sections;
 - the call to action and what happens after it;
@@ -55,18 +56,19 @@ For direction variants, the shared brief (the skill `variants`, section 2) holds
 
 Leave out headlines, the order and layout of the home page's sections, sizes, colors and fonts beyond the
 fixed brand rules, the earlier version's screens and the client's taste. Check each line of the brief: if it
-could be copied straight into a headline, a layout, a color or an order, it is "how"; remove it.
+could be copied straight into a headline, a layout, a color or an order, it is "how"; remove it. Quote the
+client's words about the goal and the strength as the skill `brief` says, but leave out their words about the
+look (colors, references, "like X").
 
-When the page has layers (for example a brand concept, the product line that realizes it, the one product on
-sale now), write them as separate layers and say where each is told, or every variant will lead with the
+When the page has layers (for example a company's idea, its products, the item being sold), write them as separate layers and say where each is told, or every variant will lead with the
 narrowest one.
 
 ## 3. Start from a neutral base
 
 The skill `brief`, section 2, says why an earlier version is not handed over. For direction variants, give
 every designer the same blank base instead: the page's HTML shell, its build and serve setup, the images,
-plain placeholder sub-pages and a neutral stylesheet (black, white and grey only), with the home page's content
-area empty. Each designer gets a copy of the base in their own folder.
+and a neutral stylesheet (black, white and grey only), with the home page's content
+area empty, plus the build setup and placeholder sub-pages when the project has them. Each designer gets a copy of the base in their own folder.
 
 ## 4. Plan before building, and answer only facts
 
@@ -74,7 +76,7 @@ Have each designer first write a plan, without code: one line of concept; colors
 the contrast of body text; fonts with weights and the type scale; the home page's sections with their
 headlines and button labels in the designer's own words (facts from the facts list only); a wireframe per
 section; the first screen at phone and desktop size; who the version speaks to and who it does not; how the
-refusals are kept; questions about facts (up to five) and image requests.
+refusals are kept; questions about facts and image requests.
 
 The orchestrator reads all plans before building starts and sends back any plan that speaks from the maker's
 side, loses the key message, breaks the stance or the copy rules, or looks like one of the others (compare
@@ -83,14 +85,13 @@ wording.
 
 The orchestrator answers only questions of fact and background, never questions of look ("which color is
 better?"), and suggests no colors beyond the fixed brand rules, not even as examples: designers drift toward
-any color they are shown. Collect the image requests of all designers and supply one shared set; do not make
-different pictures for each variant.
+any color they are shown. Collect the image requests of all designers and supply one shared set from the assets the brief allows (the skill
+`brief`, section 4); do not make different pictures for each variant.
 
 ## 5. Check the words against the facts
 
 The orchestrator's copy check (the skill `brief`, section 6) matters more here, because each designer writes
-their own words: designer-written copy tends to add facts that are not in the facts list, such as years in
-business, process steps or "coming soon". Read every visible sentence of each variant against the facts list.
+their own words, and designer-written copy tends to add facts that are not in the facts list. Read every visible sentence of each variant against the facts list.
 Also look for words whose referent is outside their block ("this approach" pointing at the previous section),
 words from the maker's workflow ("to be confirmed"), and sentences whose subject is missing. Show the list of
 proposed changes to the caller before sending it to the designers when the caller can be reached; otherwise
@@ -112,3 +113,15 @@ The reviewer reports, per variant: take / take with conditions / drop (drop only
 `audit` found them), two strengths and two weaknesses with section and width, a ranking with reasons, which
 parts of which variant to combine if combining, and problems common to all variants (which point back to the
 brief or the copy).
+
+## 7. The order for each designer
+
+Use the order for the variants' level (`intensity-levels.md`), changed as follows:
+
+- Replace the opening "You are a world-class ..." sentence with the designer's craft from the role file, and
+  put the role file first under "Read first".
+- In "Read first", the copy-source item points to the facts list: the designer writes the copy from those
+  facts, inventing none.
+- Add: "First write only the plan (the items in section 4) to <plan file> in your folder, report it and stop."
+  Run each designer as a subagent that can be continued; after reviewing the plan, continue the same
+  subagent with the answers and the go-ahead to build, so it keeps its role and its plan.
