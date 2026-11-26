@@ -42,7 +42,8 @@ their own words from a facts list (`references/direction-variants.md`, section 2
 
 ## 2. Share everything that is not the axis
 
-Write the shared part of the brief once: product and readers, page sections, copy rules and copy source (for direction variants, a facts section instead),
+Write the shared part of the brief once: product and readers, page sections (for direction variants, their content only, without an order), copy
+rules, copy source (for direction variants, a facts section instead),
 brand rules, assets, the patterns not to use (in a section of their own, which each level's "required
 strength" section points to), technical rules (see the skill `brief`, section 6). For intensity variants the
 shared part also holds the visual direction: the orchestrator writes the direction (as in the skill
@@ -51,14 +52,15 @@ so that every designer uses the same ones. The patterns list lives only in its o
 points to that section instead of repeating the list word for word.
 
 For direction variants, what is shared and what is withheld follows `references/direction-variants.md`,
-section 2: the concept and the plan in full, the expression not at all.
+section 2: the concept and the plan for the page (what it must achieve and cover, the call to action, its
+layers) in full, the expression not at all.
 
 Each variant gets its own brief file: the shared part, copied unchanged, plus that variant's own sections, so
 that each designer reads one file and section numbers stay the same across variants. Each variant gets only:
 
 - its own "required strength" section and order, from `references/intensity-levels.md` for its level, and
 - for direction variants, its designer's role file (`references/direction-variants.md`, section 1), a
-  separate file in the variant's folder, not a section of the brief; the
+  separate file kept outside the variant's folder (section 7 there), not a section of the brief; the
   designer's plan (section 4 there) serves as that variant's direction, and fonts and colors are the
   designer's to decide.
 
@@ -86,7 +88,7 @@ Run the skill `audit` on each variant, telling it the variant's level; `audit` j
 against its own level (section 2 of `audit`); for direction variants, tell it the copy source is the facts
 list and also run the copy check in `references/direction-variants.md`, section 5. Send requirement failures
 back to each variant's designer (continuing the same subagent) and audit the fixed variant again. For
-direction variants, then hand the final reports and screenshots to the reviewer in
+direction variants, then hand the final `audit` reports and screenshots to the reviewer in
 `references/direction-variants.md`, section 6. Then put the variants side by side:
 
 ```bash

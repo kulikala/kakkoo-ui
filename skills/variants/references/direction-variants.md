@@ -51,12 +51,14 @@ per project; some examples:
 What the designers share decides both whether they understand the project and whether their variants differ.
 
 - **Share what everyone must get right.** A designer who has to guess the concept or the plan misreads the
-  project, and the variant fails however good it looks. Every designer gets: the product, the readers and
-  their problem; the concept (what the page argues, for whom, and why now); the key message (the idea the
-  reader should keep, in one or two sentences); the stance (whose voice speaks and who is the subject; an LP
-  speaks from the reader's side, not the maker's); what the page must achieve and cover; the call to action
-  and what happens after it; and, when the page has layers (for example a company's idea, its products, the
-  item being sold), each layer and where it is told, or every variant will lead with the narrowest one.
+  project, and the variant fails however good it looks. Every designer gets:
+  - the product, the readers and their problem;
+  - the concept: what the page argues, for whom, and why now;
+  - the plan for the page: the key message (the idea the reader should keep, in one or two sentences); the
+    stance (whose voice speaks and who is the subject; an LP speaks from the reader's side, not the maker's);
+    what the page must achieve and what it must cover (as content, not in an order); the call to action and
+    what happens after it; and, when the page has layers (for example a company's idea, its products, the item
+    being sold), each layer and where it is told, or every variant will lead with the narrowest one.
 - **Withhold what makes the variants converge.** Designers given the same visual theme, section order,
   images or wording build nearly the same page from them. Do not give headlines or sentences to use (mark the
   key message as meaning to convey, not wording: two designers given a sentence will both make it the
@@ -77,7 +79,7 @@ as the skill `brief` says, but leave out whole sentences about the look (colors,
 ## 3. Start from a neutral base
 
 The skill `brief`, section 2, says why an earlier version is not handed over. For direction variants, give
-every designer the same blank base instead: the page's HTML shell, its build and serve setup, the images,
+every designer the same blank base instead: the page's HTML shell, its build and serve setup, the assets the brief allows,
 and neutral styles (black, white and grey only; inline when the page is one file), with the home page's content
 area empty, plus the build setup and placeholder sub-pages when the project has them. Each designer gets a copy of the base in their own folder.
 
@@ -97,7 +99,7 @@ wording.
 
 The orchestrator answers only questions of fact and background, never questions of look ("which color is
 better?"), and suggests no colors beyond the fixed brand rules, not even as examples: designers drift toward
-any color they are shown. Collect the image requests of all designers and supply one shared set from the assets the brief allows (the skill
+any color they are shown. Collect the image requests of all designers and, before building starts, supply one shared set from the assets the brief allows (the skill
 `brief`, section 4), and answer requests for other pictures with "draw them in code"; do not make different
 pictures for each variant.
 
@@ -138,10 +140,13 @@ Use the order for the variants' level (`intensity-levels.md`), changed as follow
   do not use the banned words in <section: copy rules>."
 - Wherever the order or its required strength section fixes the order of the page sections, keep only the
   content: the order of the home page's sections is the designer's.
-- Replace the motion examples, the showpiece and the placeholders for picture material with the product facts
+- In the order and its required strength section, replace the motion examples, the showpiece and the
+  placeholders for picture material with the product facts
   they would come from (what the product does, the parts of its screens, the readers' industry); each designer
   chooses their own motions, showpiece and pictures in the plan.
-- In the `[earlier version]` block, keep "treat the earlier version as falling short" but name no file.
+- In the `[earlier version]` block, keep the sentence that treats the earlier version as falling short ("as
+  not bold enough" at level 3) but name no file and do not describe its look.
+- In "The client's words", quote the client's words except sentences about the look (section 2).
 - Drop `<section: visual direction>` from "Read first" and from the required strength section; fonts and
   colors are the designer's.
 - Add: "Build from the neutral base already in your working folder."
