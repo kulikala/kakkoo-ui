@@ -83,7 +83,8 @@ as the skill `brief` says, but leave out whole sentences about the look (colors,
 
 ## 3. Start from a neutral base
 
-The skill `brief`, section 2, says why an earlier version is not handed over. For direction variants, give
+The skill `brief`, section 2, says why an earlier version is not handed over. For direction variants, the
+orchestrator prepares, before sending the orders, and gives
 every designer the same blank base instead: the page's HTML shell, its build and serve setup, the assets the brief allows,
 and neutral styles (black, white and grey only; inline when the page is one file), with the home page's content
 area empty, plus placeholder sub-pages when the project has them. Each designer gets a copy of the base in their own folder.
@@ -108,7 +109,9 @@ better?"), and suggests no colors beyond the fixed brand rules, not even as exam
 any color they are shown. Collect the image requests of all designers and, before building starts, supply one shared set from the assets the brief allows; it is material, not a layout choice, and each designer
 decides whether and how to use it (the skill
 `brief`, section 4): if it adds files that are not in the base yet, copy them into every variant's folder, update the assets section in every
-variant's brief, and give the new file list in the go-ahead message. Answer requests for other pictures with "draw them in code"; do not make different
+variant's brief, and give the new file list in the go-ahead message. Treat answered facts the same way: add
+each to the facts section of every variant's brief, so the copy check (section 5) reads every page against
+the same facts. Answer requests for other pictures with "draw them in code"; do not make different
 pictures for each variant.
 
 ## 5. Check the words against the facts
@@ -185,4 +188,5 @@ folder, the plan once there is one, and nothing from the other variants, plus a 
   questions; the new asset files, if any; "skip the plan step and build it now; the order's final report
   applies".
 - **Fix**: this variant's `audit` report and copy changes; "fix these in the page already built in your
-  folder; do not rebuild from the base; skip the plan step; the order's final report applies to the fix".
+  folder; do not rebuild from the base; skip the plan step; the order's final report applies to the fix";
+  where the page and the plan differ, the page stands.
