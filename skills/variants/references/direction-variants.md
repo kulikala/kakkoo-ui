@@ -1,67 +1,76 @@
 # Direction variants that actually differ
 
-Asking one designer for three versions gives one idea in three colors. Asking three designers with the same
-brief gives the same: they read the same headlines, layout hints and earlier version, and converge on them.
-Versions differ when the designers differ (in craft, in what they grew up looking at, in what they refuse to
-do) and when the shared part of the brief leaves the look to them.
+Direction variants come from several designers with different roles, each working on the page from a
+different responsibility. A designer answerable for "seen at a glance" and one answerable for "read and
+compared" solve the same page differently; one designer asked for several versions, or several designers with
+the same role, give one idea in several colors. How many designers to use follows from how many directions
+the client wants to compare.
+
+Two things decide whether the variants differ and still serve the project: the roles (section 1) and how much
+the designers share (section 2).
 
 Direction variants are built at level 3 (see `intensity-levels.md`) unless the caller names a level; all
 variants use the same level.
 
-## 1. Give each designer a craft, not a style
+## 1. Give each designer a different role and responsibility
 
-Choose one craft of communication per variant, each from the reader's world and each going after a different
-effect. Style labels (minimal, editorial, brutalist) do not split the set: each designer falls back on the
-web's usual patterns under the label.
+Give each designer a role from the reader's world and the responsibility that comes with it: the effect the
+page must achieve for the reader that this designer answers for. Responsibilities differ between designers;
+that difference is what makes the variants differ. Style labels (minimal, editorial, brutalist) are not roles:
+each designer falls back on the web's usual patterns under the label.
 
 For each designer, write a role file. It replaces the persona at the start of the order (section 7); the
-designer's plan (section 4) becomes that variant's direction:
+designer's plan (section 4) becomes that variant's direction. Write in it what lets the designer work from
+their responsibility:
 
-- **What they have made for twenty years**: a craft, not a job title. For example, for a page selling a
-  scheduling app: airport departure boards and wayfinding signs; the infographics pages of a daily newspaper;
-  concert posters set in large type.
-- **What they grew up looking at**: three concrete things, so the designer has something to draw from.
-- **What they go after**, in one word or phrase, different for each designer (seen at a glance; read and
-  compared; remembered by its shape), with a sentence on what their page could look like in their craft's
-  terms. Crafts alone may still converge on one layout, such as a photo beside a headline.
-- **What they refuse**: three or four patterns that are not their way, usually the moves the other designers
-  rely on. Refusals remove the easy exits, so each designer has to solve the page in their own craft.
-- **How they work**: one version only; push the look to their own side within the shared brief instead of
-  aiming at the middle; describe choices by what is done ("headings in a condensed heavy sans at 96px"), not by
-  adjectives ("modern", "clean"); never open another variant's folder.
+- **The responsibility**, in one word or phrase (seen at a glance; read and compared; remembered by its
+  shape), with a sentence on what a page that meets it could look like.
+- **The role behind it**: the work this person has done for years and what they grew up looking at, as
+  concrete things they can draw from. For example, for a page selling a scheduling app: airport departure
+  boards and wayfinding signs; the infographics pages of a daily newspaper; concert posters set in large type.
+  A job title alone gives nothing to draw from.
+- **What they refuse**: a few patterns that are not their way, usually the moves the other designers rely on.
+  Refusals remove the easy exits, so each designer has to answer for their own responsibility.
+- **How they work**: one version only; push the page toward their own responsibility instead of aiming at the
+  middle; describe choices by what is done ("headings in a condensed heavy sans at 96px"), not by adjectives
+  ("modern", "clean"); never open another variant's folder.
 
-When the caller names the roles, use them as given; change them only when the caller asks. Examples of crafts
-for other kinds of page:
+When the caller names the roles, use them as given; change them only when the caller asks. Roles are chosen
+per project; some examples:
 
-- a restaurant: the menu photographer / the shopfront and signboard maker / the chalkboard writer;
+- a restaurant: the menu photographer / the chalkboard writer;
 - a public service's procedures: the counter clerk / the editor of the town newsletter / the public signage
   designer;
 - B2B software: the writer of operations manuals / the trade-show panel designer / the author of sales
-  proposals.
+  proposals / the analyst who builds comparison tables.
 
-## 2. Share the what, who and why; leave the how
+## 2. Share the concept and the plan; leave the expression open
 
-For direction variants, the shared brief (the skill `variants`, section 2) holds only:
+What the designers share decides both whether they understand the project and whether their variants differ.
 
-- the product, the readers and their problem, in facts;
-- the key message: the idea the reader should keep, in one or two sentences, marked as meaning to convey, not
-  wording to use (two designers given a sentence will both make it the headline);
-- the facts the reader may be told, in place of approved copy (each designer writes their own words from
-  them), plus the copy rules and the stance: whose voice
-  speaks and who is the subject (an LP speaks from the reader's side, not the maker's);
-- what the page must cover, without the order or layout of the home page's sections;
-- the call to action and what happens after it;
-- the brand rules the client fixed (logo use, a required brand color), the assets, the patterns not to use;
-- the list of pages and how they link, the technical rules and the quality floor.
+- **Share what everyone must get right.** A designer who has to guess the concept or the plan misreads the
+  project, and the variant fails however good it looks. Every designer gets: the product, the readers and
+  their problem; the concept (what the page argues, for whom, and why now); the key message (the idea the
+  reader should keep, in one or two sentences); the stance (whose voice speaks and who is the subject; an LP
+  speaks from the reader's side, not the maker's); what the page must achieve and cover; the call to action
+  and what happens after it; and, when the page has layers (for example a company's idea, its products, the
+  item being sold), each layer and where it is told, or every variant will lead with the narrowest one.
+- **Withhold what makes the variants converge.** Designers given the same visual theme, section order,
+  images or wording build nearly the same page from them. Do not give headlines or sentences to use (mark the
+  key message as meaning to convey, not wording: two designers given a sentence will both make it the
+  headline), the order or layout of the home page's sections, a visual theme or motif, sizes, colors and fonts
+  beyond the fixed brand rules, images chosen for a layout, the earlier version's screens, or the client's
+  taste.
+- **Rules and material stay shared**: the facts the reader may be told, written as bare facts rather than
+  sentences ready to paste (each designer writes their own words from them), the copy rules, the brand rules
+  the client fixed (logo use, a required brand color), the assets the brief allows (the skill `brief`,
+  section 4), the patterns not to use, the list of pages and how they link, the technical rules and the
+  quality floor.
 
-Leave out headlines, the order and layout of the home page's sections, sizes, colors and fonts beyond the
-fixed brand rules, the earlier version's screens and the client's taste. Check each line of the brief: if it
-could be copied straight into a headline, a layout, a color or an order, it is "how"; remove it. Quote the
-client's words about the goal and the strength as the skill `brief` says, but leave out whole sentences about
-the look (colors, references, "like X").
-
-When the page has layers (for example a company's idea, its products, the item being sold), write them as separate layers and say where each is told, or every variant will lead with the
-narrowest one.
+For direction variants, these lists are the shared brief (the skill `variants`, section 2). Check each line
+of it: if it could be copied straight into a headline, a layout, a color or an order, it gives the expression
+away; rewrite it as the idea behind it, or remove it. Quote the client's words about the goal and the strength
+as the skill `brief` says, but leave out whole sentences about the look (colors, references, "like X").
 
 ## 3. Start from a neutral base
 
@@ -120,7 +129,7 @@ brief or the copy).
 
 Use the order for the variants' level (`intensity-levels.md`), changed as follows:
 
-- Replace the opening "You are a world-class ..." sentence with the designer's craft from the role file, and
+- Replace the opening "You are a world-class ..." sentence with the designer's role and responsibility from the role file, and
   put the role file first under "Read first".
 - In "Read first", replace the copy-source item with: "Facts list: <section: facts>. Write all copy yourself
   from these facts only; do not invent claims, testimonials, track records, numerical effects or prices, and
