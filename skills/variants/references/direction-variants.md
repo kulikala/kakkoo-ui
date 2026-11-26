@@ -35,7 +35,7 @@ their responsibility:
   Refusals remove the easy exits, so each designer has to answer for their own responsibility.
 - **How they work**: one version only; push the page toward their own responsibility instead of aiming at the
   middle; describe choices by what is done ("headings in a condensed heavy sans at 96px"), not by adjectives
-  ("modern", "clean"); never open another variant's folder.
+  ("modern", "clean"); never open another variant's folder or another designer's role file or plan.
 
 When the caller names the roles, use them as given; change them only when the caller asks. Roles are chosen
 per project; some examples:
@@ -100,8 +100,8 @@ wording.
 The orchestrator answers only questions of fact and background, never questions of look ("which color is
 better?"), and suggests no colors beyond the fixed brand rules, not even as examples: designers drift toward
 any color they are shown. Collect the image requests of all designers and, before building starts, supply one shared set from the assets the brief allows (the skill
-`brief`, section 4): copy it into every variant's folder and update the image count in each order before the
-go-ahead. Answer requests for other pictures with "draw them in code"; do not make different
+`brief`, section 4): if it differs from the base, copy it into every variant's folder, update the assets section in every
+variant's brief, and give the new file list in the go-ahead message. Answer requests for other pictures with "draw them in code"; do not make different
 pictures for each variant.
 
 ## 5. Check the words against the facts
@@ -115,7 +115,7 @@ send only the sentences that go beyond the facts list and report the rest.
 
 ## 6. A reviewer who planned nothing
 
-Have one reviewer who took no part in planning read the shared brief, the variants, their screenshots and
+Have one reviewer who took no part in planning read the shared part of one variant's brief file, the variants, their screenshots and
 the `audit` reports
 (the skill `variants`, section 4), without changing anything (a read-only agent type) and without reading the
 designers' plans, so the authors' explanations do not come first. The reviewer looks first at what `audit`
@@ -156,6 +156,12 @@ Use the order for the variants' level (`intensity-levels.md`), changed as follow
 - Add: "First write only the plan (the items in section 4), return it in your report and stop." The
   orchestrator saves the plans and the role files outside the folder that holds the variants (which is also
   the folder `compare.mjs` serves), so the reviewer (section 6) and the other designers do not read them; it
-  passes each designer only their own role file.
+  passes each designer only their own role file. The order's final report applies to the build, after the
+  go-ahead.
+- At level 1 or 2, a weight cap in the required strength section stays as a range the designer applies to
+  the fonts they choose.
+
+Write `audit` output and the comparison page outside the variants' folders, and build the comparison page
+only after the fixes, so no designer sees another variant while still working.
   Run each designer as a subagent that can be continued; after reviewing the plan, continue the same
   subagent with the answers and the go-ahead to build, so it keeps its role and its plan.
