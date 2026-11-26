@@ -10,7 +10,8 @@ it reports and fixes only when the caller asked for fixes, because some findings
 caller's to decide. Run by the agent that built the page (from `direction` or `bolder`), that agent fixes the
 failures, risks and AI-look signs itself and reports only the copy and brand findings it cannot settle. Run
 by an orchestrator on a page a design subagent built (from `brief`), the orchestrator sends the findings back
-to that designer to fix, as `brief` section 7 says. Run during a feedback round (from `refine`), the agent
+to that designer to fix, as `brief` section 7 says (for direction variants, to whoever the skill `variants`
+assigns). Run during a feedback round (from `refine`), the agent
 doing the round fixes the findings, whoever built the page, except copy and brand findings the client
 has to decide.
 

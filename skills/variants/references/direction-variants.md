@@ -117,7 +117,7 @@ The orchestrator's copy check (the skill `brief`, section 6) matters more here, 
 their own words, and designer-written copy tends to add facts that are not in the facts list. Read every visible sentence of each variant against the facts list.
 Also look for words whose referent is outside their block ("this approach" pointing at the previous section),
 words from the maker's workflow ("to be confirmed"), and sentences whose subject is missing. Show the list of
-proposed changes to the caller before sending it to the designers when the caller can be reached; otherwise
+proposed changes to the caller before sending it to whoever fixes each variant (section 7) when the caller can be reached; otherwise
 send only the sentences that go beyond the facts list and report the rest.
 
 ## 6. A reviewer who planned nothing
@@ -171,8 +171,16 @@ Use the order for the variants' level (`intensity-levels.md`), changed as follow
 Write `audit` output and the comparison page outside the variants' folders, and build the comparison page
 only after the fixes, so no designer sees another variant while still working.
 
-Who builds a variant after the go-ahead, and who fixes it after `audit` and the copy check, is decided by the
-orchestrator when it gets there: the agent that wrote the plan, continued, or another agent. Do not fix the
-choice in advance or make it the same for every variant; the differences it brings are welcome. Whoever builds
-or fixes a variant gets that variant's order, brief file, role file, plan, the answers to its questions and
-folder, and nothing from the other variants.
+Who redoes a sent-back plan, who builds a variant after the go-ahead, and who fixes it after `audit` and the
+copy check is decided by the orchestrator when it gets there: the agent that worked on that variant so far,
+continued, or a new agent that has not worked on any other variant (an agent that has seen another variant
+carries that look into this one). Do not fix the choice in advance or make it the same for every variant; the
+differences it brings are welcome. Whoever takes a step gets that variant's order, brief file, role file and
+folder, the plan once there is one, and nothing from the other variants, plus a message for the step:
+
+- **Redo the plan**: the reasons the plan was sent back.
+- **Build** (the go-ahead): the plan is approved, as it is or with the changes named; the answers to its
+  questions; the new asset files, if any; "skip the plan step and build it now; the order's final report
+  applies".
+- **Fix**: this variant's `audit` report and copy changes; "fix these in the page already built in your
+  folder; do not rebuild from the base".

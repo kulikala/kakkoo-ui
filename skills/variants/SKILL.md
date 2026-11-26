@@ -86,8 +86,8 @@ assets, pictures drawn from the product, roles, review) applies as written.
 Run the skill `audit` on each variant, telling it the variant's level; `audit` judges a level 1 or 2 variant
 against its own level (section 2 of `audit`); for direction variants, tell it the copy source is the facts
 list and also run the copy check in `references/direction-variants.md`, section 5. Have requirement failures
-fixed and audit the fixed variant again; for direction variants, who fixes them is decided at that point
-(`references/direction-variants.md`, section 7). For
+fixed and audit the fixed variant again; intensity variants go back to their designer (the skill `brief`, section 7); for
+direction variants, who fixes them is decided at that point (`references/direction-variants.md`, section 7). For
 direction variants, then hand the final `audit` reports and screenshots to the reviewer in
 `references/direction-variants.md`, section 6. Then put the variants side by side:
 
