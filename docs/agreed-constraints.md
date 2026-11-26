@@ -12,7 +12,7 @@ constraint is agreed.
 - **No concrete examples of roles, role backgrounds or looks.** The skill says how to choose responsibilities
   and roles, not which ones. Why: an agent copies examples, so they constrain more than they help.
 - **Share the concept and the plan; withhold the expression.** Every designer gets the concept and the plan
-  for the page; no designer gets a visual theme or motif, a section order, images chosen for a layout, or
+  for the page (both defined in `skills/variants/references/direction-variants.md`, section 2); no designer gets a visual theme or motif, a section order, images chosen for a layout, or
   ready-made wording. Why: without the concept designers misread the project; with the expression handed over
   they build nearly the same page.
 

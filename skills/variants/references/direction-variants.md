@@ -27,11 +27,11 @@ what the page is built around. Then give each designer a role whose own everyday
 effect, so the designer has a practice to draw from rather than a label. The role need not be a web designer;
 it can be any trade, in the world of these readers or this product, whose work makes that effect happen. Find
 the roles project by project; a set of roles carried over from another project brings that project's answers
-with it. Style labels (minimal, editorial, brutalist) are not roles: each designer falls back on the web's
+with it. Style labels are not roles: each designer falls back on the web's
 usual patterns under the label.
 
 For each designer, write a role file. It is the first thing the designer reads, and its role and
-responsibility replace the opening "You are a world-class ..." sentence of the order (section 7); the designer's
+responsibility replace the role in the opening "You are a world-class ..." sentence of the order (section 7); the designer's
 plan (section 4) becomes that variant's direction. Write in it what lets the designer work from
 their responsibility:
 
@@ -105,7 +105,8 @@ wording.
 
 The orchestrator answers only questions of fact and background, never questions of look ("which color is
 better?"), and suggests no colors beyond the fixed brand rules, not even as examples: designers drift toward
-any color they are shown. Collect the image requests of all designers and, before building starts, supply one shared set from the assets the brief allows (the skill
+any color they are shown. Collect the image requests of all designers and, before building starts, supply one shared set from the assets the brief allows; it is material, not a layout choice, and each designer
+decides whether and how to use it (the skill
 `brief`, section 4): if it adds files that are not in the base yet, copy them into every variant's folder, update the assets section in every
 variant's brief, and give the new file list in the go-ahead message. Answer requests for other pictures with "draw them in code"; do not make different
 pictures for each variant.
@@ -141,8 +142,8 @@ brief or the copy).
 
 Use the order for the variants' level (`intensity-levels.md`), changed as follows:
 
-- Replace the opening "You are a world-class ..." sentence with the designer's role and responsibility from
-  the role file, and put the role file first under "Read first", followed by the brief's concept and plan
+- Replace the role in the opening "You are a world-class ..." sentence with the designer's role and
+  responsibility from the role file, and put the role file first under "Read first", followed by the brief's concept and plan
   sections.
 - In "Read first", replace the copy-source item with: "Facts list: <section: facts>. Write all copy yourself
   from these facts only; do not invent claims, testimonials, track records, numerical effects or prices, and
