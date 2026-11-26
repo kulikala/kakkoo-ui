@@ -17,12 +17,13 @@ variants use the same level.
 
 Take the concept and the plan for the page (section 2) from the caller's material; when they are missing, draft
 them and have the caller confirm them before writing any role file, because every responsibility is built on
-them. List the effects the page must achieve for its readers, and give
+them; when the caller cannot be reached, go on with the draft and report it as unconfirmed. From the plan's
+list of what the page must achieve, take or derive the effects on its readers, and give
 each designer one of them as their responsibility: the effect their page leads with. The page still achieves
 and covers everything in the plan for the page; the responsibility decides what comes first and what the page is built
 around. An effect every page shares (the reader understands the product, the reader presses the button) is
-not a responsibility; two effects are different when meeting each would lead to a different first screen and
-a different page structure. Then give each designer a role whose own everyday work already answers for that
+not a responsibility; two effects are different when meeting each changes what the reader meets first and
+what the page is built around. Then give each designer a role whose own everyday work already answers for that
 effect, so the designer has a practice to draw from rather than a label. The role need not be a web designer;
 it can be any trade, in the world of these readers or this product, whose work makes that effect happen. Find
 the roles project by project; a set of roles carried over from another project brings that project's answers
@@ -62,7 +63,7 @@ What the designers share decides both whether they understand the project and wh
     stance (whose voice speaks and who is the subject; an LP speaks from the reader's side, not the maker's);
     what the page must achieve and what it must cover (as content, not in an order); the call to action and
     what happens after it; and, when the page has layers (for example a company's idea, its products, the item
-    being sold), each layer and where it is told, or every variant will lead with the narrowest one.
+    being sold), each layer and on which page it is told (not where on the page), or every variant will lead with the narrowest one.
 - **Withhold what makes the variants converge.** Designers given the same visual theme, section order,
   images or wording build nearly the same page from them. Do not give headlines or sentences to use (mark the
   key message as meaning to convey, not wording: two designers given a sentence will both make it the
@@ -98,14 +99,14 @@ refusals are kept; how the plan answers the responsibility; questions about fact
 The orchestrator reads all plans before building starts and sends back any plan that speaks from the maker's
 side, loses the key message, drops something the page must achieve or cover (section 2), breaks the stance or the copy
 rules, or looks like one of the others (compare
-structure, words and the treatment of images, not only colors and fonts); say what to move away from without
-describing the other plan. Headlines are not checked for
+structure, words and the treatment of images, not only colors and fonts); point the designer back to their own responsibility and refusals and name which part of
+the plan to rethink (structure, first screen, treatment of images), without describing the other plan. Headlines are not checked for
 wording.
 
 The orchestrator answers only questions of fact and background, never questions of look ("which color is
 better?"), and suggests no colors beyond the fixed brand rules, not even as examples: designers drift toward
 any color they are shown. Collect the image requests of all designers and, before building starts, supply one shared set from the assets the brief allows (the skill
-`brief`, section 4): if it differs from the base, copy it into every variant's folder, update the assets section in every
+`brief`, section 4): if it adds files that are not in the base yet, copy them into every variant's folder, update the assets section in every
 variant's brief, and give the new file list in the go-ahead message. Answer requests for other pictures with "draw them in code"; do not make different
 pictures for each variant.
 

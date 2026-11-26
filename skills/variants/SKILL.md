@@ -102,7 +102,7 @@ page into the folder that holds the variants' folders and serve that folder (for
 ## 5. Present
 
 Give the client a short table: each variant, its value on the axis (for direction variants, its designer's
-responsibility), who or what it suits (for example
+responsibility), who or what it suits (for intensity variants, for example
 "Still: for older readers and low-end phones; nothing moves", "Scenes: the strongest impression, the longest
 page"), and the audit's verdict. Report requirement failures (overflow, contrast, copy) as failures;
 differences of taste are what the client is choosing between, so do not drop or hide a variant for taste. A
