@@ -100,7 +100,8 @@ wording.
 The orchestrator answers only questions of fact and background, never questions of look ("which color is
 better?"), and suggests no colors beyond the fixed brand rules, not even as examples: designers drift toward
 any color they are shown. Collect the image requests of all designers and, before building starts, supply one shared set from the assets the brief allows (the skill
-`brief`, section 4), and answer requests for other pictures with "draw them in code"; do not make different
+`brief`, section 4): copy it into every variant's folder and update the image count in each order before the
+go-ahead. Answer requests for other pictures with "draw them in code"; do not make different
 pictures for each variant.
 
 ## 5. Check the words against the facts
@@ -114,7 +115,8 @@ send only the sentences that go beyond the facts list and report the rest.
 
 ## 6. A reviewer who planned nothing
 
-Have one reviewer who took no part in planning read the variants, their screenshots and the `audit` reports
+Have one reviewer who took no part in planning read the shared brief, the variants, their screenshots and
+the `audit` reports
 (the skill `variants`, section 4), without changing anything (a read-only agent type) and without reading the
 designers' plans, so the authors' explanations do not come first. The reviewer looks first at what `audit`
 does not:
@@ -133,8 +135,9 @@ brief or the copy).
 
 Use the order for the variants' level (`intensity-levels.md`), changed as follows:
 
-- Replace the opening "You are a world-class ..." sentence with the designer's role and responsibility from the role file, and
-  put the role file first under "Read first".
+- Replace the opening "You are a world-class ..." sentence with the designer's role and responsibility from
+  the role file, and put the role file first under "Read first", followed by the brief's concept and plan
+  sections.
 - In "Read first", replace the copy-source item with: "Facts list: <section: facts>. Write all copy yourself
   from these facts only; do not invent claims, testimonials, track records, numerical effects or prices, and
   do not use the banned words in <section: copy rules>."
@@ -150,7 +153,9 @@ Use the order for the variants' level (`intensity-levels.md`), changed as follow
 - Drop `<section: visual direction>` from "Read first" and from the required strength section; fonts and
   colors are the designer's.
 - Add: "Build from the neutral base already in your working folder."
-- Add: "First write only the plan (the items in section 4) to <plan file>, report it and stop." Keep plan
-  files and role files outside the variants' folders, so the reviewer (section 6) does not read them.
+- Add: "First write only the plan (the items in section 4), return it in your report and stop." The
+  orchestrator saves the plans and the role files outside the folder that holds the variants (which is also
+  the folder `compare.mjs` serves), so the reviewer (section 6) and the other designers do not read them; it
+  passes each designer only their own role file.
   Run each designer as a subagent that can be continued; after reviewing the plan, continue the same
   subagent with the answers and the go-ahead to build, so it keeps its role and its plan.

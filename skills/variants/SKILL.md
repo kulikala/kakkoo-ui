@@ -42,7 +42,7 @@ their own words from a facts list (`references/direction-variants.md`, section 2
 
 ## 2. Share everything that is not the axis
 
-Write the shared part of the brief once: product and readers, page sections (for direction variants, their content only, without an order), copy
+Write the shared part of the brief once: product and readers (for direction variants, also the concept and the plan for the page), page sections (for direction variants, their content only, without an order), copy
 rules, copy source (for direction variants, a facts section instead),
 brand rules, assets, the patterns not to use (in a section of their own, which each level's "required
 strength" section points to), technical rules (see the skill `brief`, section 6). For intensity variants the
