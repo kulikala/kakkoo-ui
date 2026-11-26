@@ -1,11 +1,11 @@
 # Direction variants that actually differ
 
-Direction variants come from several designers with different roles, each working on the page from a
-different responsibility. A designer answerable for "seen at a glance" and one answerable for "read and
-compared" solve the same page differently; one designer asked for several versions, or several designers with
-the same role, give one idea in several colors. How many designers to use follows from how many
-clearly different responsibilities are worth comparing for these readers, within what the client can compare
-in one sitting.
+Direction variants come from several designers, each working on the page from a different responsibility
+toward its readers. Designers answerable for different effects on the reader solve the same page differently;
+one designer asked for several versions, or several designers with the same responsibility, give one idea in
+several colors. How many designers to use follows from how many clearly different responsibilities are worth
+comparing for these readers (at least two), within what the client can compare in one sitting. If fewer than
+two clearly different responsibilities can be found, tell the caller and offer intensity variants instead.
 
 Two things decide whether the variants differ and still serve the project: the roles (section 1) and how much
 the designers share (section 2).
@@ -15,36 +15,40 @@ variants use the same level.
 
 ## 1. Give each designer a different role and responsibility
 
-List the effects the page must achieve for its readers (from the concept and the plan in section 2), and give
-each designer one of them as their responsibility, with a role from the reader's world that would naturally
-answer for it. Responsibilities differ between designers;
-that difference is what makes the variants differ. Style labels (minimal, editorial, brutalist) are not roles:
-each designer falls back on the web's usual patterns under the label.
+Take the concept and the plan for the page (section 2) from the caller's material; when they are missing, draft
+them and have the caller confirm them before writing any role file, because every responsibility is built on
+them. List the effects the page must achieve for its readers, and give
+each designer one of them as their responsibility: the effect their page leads with. The page still achieves
+and covers everything in the plan for the page; the responsibility decides what comes first and what the page is built
+around. An effect every page shares (the reader understands the product, the reader presses the button) is
+not a responsibility; two effects are different when meeting each would lead to a different first screen and
+a different page structure. Then give each designer a role whose own everyday work already answers for that
+effect, so the designer has a practice to draw from rather than a label. The role need not be a web designer;
+it can be any trade, in the world of these readers or this product, whose work makes that effect happen. Find
+the roles project by project; a set of roles carried over from another project brings that project's answers
+with it. Style labels (minimal, editorial, brutalist) are not roles: each designer falls back on the web's
+usual patterns under the label.
 
-For each designer, write a role file. It replaces the persona at the start of the order (section 7); the
-designer's plan (section 4) becomes that variant's direction. Write in it what lets the designer work from
+For each designer, write a role file. It is the first thing the designer reads, and its role and
+responsibility replace the opening "You are a world-class ..." sentence of the order (section 7); the designer's
+plan (section 4) becomes that variant's direction. Write in it what lets the designer work from
 their responsibility:
 
-- **The responsibility**, in one word or phrase (seen at a glance; read and compared; remembered by its
-  shape), with a sentence on what a page that meets it could look like.
-- **The role behind it**: the work this person has done for years and what they grew up looking at, as
-  concrete things they can draw from. For example, for a page selling a scheduling app: airport departure
-  boards and wayfinding signs; the infographics pages of a daily newspaper; concert posters set in large type.
-  A job title alone gives nothing to draw from.
-- **What they refuse**: a few patterns that are not their way, usually the moves the other designers rely on.
-  Refusals remove the easy exits, so each designer has to answer for their own responsibility.
+- **The responsibility**: the effect on the reader this designer answers for, in a short phrase, with a
+  sentence on what the reader does or takes away on a page that meets it.
+- **The role behind it**: the work this person has done for years and what they grew up looking at, named as
+  concrete works, objects or places they can draw from. A job title alone gives nothing to draw from. These
+  sources differ per designer and belong to the role; they are not look references from the client (section
+  2). They inform how the designer works; the page does not reproduce them as its motif or imagery.
+- **What they refuse**: a few things this trade would not do to get its effect, taken from the role's own
+  practice. Do not write them by imagining the other designers' looks: that fixes looks before any plan
+  exists. Refusals remove the easy exits, so each designer has to answer for their own responsibility.
 - **How they work**: one version only; push the page toward their own responsibility instead of aiming at the
-  middle; describe choices by what is done ("headings in a condensed heavy sans at 96px"), not by adjectives
-  ("modern", "clean"); never open another variant's folder or another designer's role file or plan.
+  middle; describe choices by what is done, with values, not by adjectives ("modern", "clean"); never open
+  another variant's folder or another designer's role file or plan.
 
-When the caller names the roles, use them as given; change them only when the caller asks. Roles are chosen
-per project; some examples:
-
-- a restaurant: the menu photographer / the chalkboard writer;
-- a public service's procedures: the counter clerk / the editor of the town newsletter / the public signage
-  designer;
-- B2B software: the writer of operations manuals / the trade-show panel designer / the author of sales
-  proposals / the analyst who builds comparison tables.
+When the caller names the roles, use them as given; change them only when the caller asks. If the caller
+names roles without responsibilities, derive each responsibility from its role.
 
 ## 2. Share the concept and the plan; leave the expression open
 
@@ -81,7 +85,7 @@ as the skill `brief` says, but leave out whole sentences about the look (colors,
 The skill `brief`, section 2, says why an earlier version is not handed over. For direction variants, give
 every designer the same blank base instead: the page's HTML shell, its build and serve setup, the assets the brief allows,
 and neutral styles (black, white and grey only; inline when the page is one file), with the home page's content
-area empty, plus the build setup and placeholder sub-pages when the project has them. Each designer gets a copy of the base in their own folder.
+area empty, plus placeholder sub-pages when the project has them. Each designer gets a copy of the base in their own folder.
 
 ## 4. Plan before building, and answer only facts
 
@@ -89,10 +93,11 @@ Have each designer first write a plan, without code: one line of concept; colors
 the contrast of body text; fonts with weights and the type scale; the home page's sections with their
 headlines and button labels in the designer's own words (facts from the facts list only); a wireframe per
 section (at level 3, the scene plan with a sketch per scene); the first screen at phone and desktop size; who the version speaks to and who it does not; how the
-refusals are kept; questions about facts and image requests.
+refusals are kept; how the plan answers the responsibility; questions about facts and image requests.
 
 The orchestrator reads all plans before building starts and sends back any plan that speaks from the maker's
-side, loses the key message, breaks the stance or the copy rules, or looks like one of the others (compare
+side, loses the key message, drops something the page must achieve or cover (section 2), breaks the stance or the copy
+rules, or looks like one of the others (compare
 structure, words and the treatment of images, not only colors and fonts); say what to move away from without
 describing the other plan. Headlines are not checked for
 wording.
@@ -163,5 +168,6 @@ Use the order for the variants' level (`intensity-levels.md`), changed as follow
 
 Write `audit` output and the comparison page outside the variants' folders, and build the comparison page
 only after the fixes, so no designer sees another variant while still working.
-  Run each designer as a subagent that can be continued; after reviewing the plan, continue the same
-  subagent with the answers and the go-ahead to build, so it keeps its role and its plan.
+
+Run each designer as a subagent that can be continued; after reviewing the plan, continue the same
+subagent with the answers and the go-ahead to build, so it keeps its role and its plan.

@@ -25,8 +25,7 @@ There are two axes. Decide which one the choice is about, and vary only that one
   3. **Scenes**: the page as a sequence of full-screen scenes, no caps on expression (the default of the
      skill `brief`).
 - **Direction**: different visual worlds at the same intensity: type, color, layout, material, each drawn
-  from the product's world in its own way (for example a heavy condensed sans on flat color, a serif with wide margins, photographs on a dark
-  ground). Use it when the look itself is undecided. How to make such variants actually differ (designers
+  from the product's world in its own way. Use it when the look itself is undecided. How to make such variants actually differ (designers
   with different roles and responsibilities, a shared brief that gives the concept but leaves the expression
   open, a neutral base, a reviewer who planned nothing) is in
   `references/direction-variants.md`.
@@ -102,7 +101,8 @@ page into the folder that holds the variants' folders and serve that folder (for
 
 ## 5. Present
 
-Give the client a short table: each variant, its value on the axis, who or what it suits (for example
+Give the client a short table: each variant, its value on the axis (for direction variants, its designer's
+responsibility), who or what it suits (for example
 "Still: for older readers and low-end phones; nothing moves", "Scenes: the strongest impression, the longest
 page"), and the audit's verdict. Report requirement failures (overflow, contrast, copy) as failures;
 differences of taste are what the client is choosing between, so do not drop or hide a variant for taste. A
