@@ -174,13 +174,15 @@ only after the fixes, so no designer sees another variant while still working.
 Who redoes a sent-back plan, who builds a variant after the go-ahead, and who fixes it after `audit` and the
 copy check is decided by the orchestrator when it gets there: the agent that worked on that variant so far,
 continued, or a new agent that has not worked on any other variant (an agent that has seen another variant
-carries that look into this one). Do not fix the choice in advance or make it the same for every variant; the
+carries that look into this one). Do not fix the choice in advance; it need not be the same for every variant; the
 differences it brings are welcome. Whoever takes a step gets that variant's order, brief file, role file and
 folder, the plan once there is one, and nothing from the other variants, plus a message for the step:
 
-- **Redo the plan**: the reasons the plan was sent back.
+- **Redo the plan**: the reasons the plan was sent back; "rethink the named parts and keep the rest unless
+  they require changing it". Check the redone plan as in section 4, against the current plans; no variant is
+  built until all plans pass.
 - **Build** (the go-ahead): the plan is approved, as it is or with the changes named; the answers to its
   questions; the new asset files, if any; "skip the plan step and build it now; the order's final report
   applies".
 - **Fix**: this variant's `audit` report and copy changes; "fix these in the page already built in your
-  folder; do not rebuild from the base".
+  folder; do not rebuild from the base; skip the plan step; the order's final report applies to the fix".
