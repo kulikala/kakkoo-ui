@@ -44,6 +44,11 @@ Local only. In Claude Code:
 /plugin install kakkoo-ui@kakkoo-ui
 ```
 
+## Changing the skills
+
+`docs/agreed-constraints.md` lists constraints the owner agreed to on purpose. Keep them when reviewing or
+rewriting a skill, and record a new one there when it is agreed.
+
 ## License and credits
 
 MIT.
