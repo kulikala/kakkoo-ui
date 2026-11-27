@@ -30,9 +30,11 @@ form, says what counts as failure and asks for motion that explains the product 
 
 The orchestrator's job here runs from writing the brief and the order (sections 1-6 below) to reviewing the
 delivered page (the end of section 6, and section 7). When drafting, read `references/brief-template.md`: templates for the brief's "required
-strength" and "assets" sections and for the order, with placeholders. The brief's other sections (product,
-readers, page sections, copy rules, brand rules, technical rules) follow the project's own content and are written
-as usual; numbers such as widths and font sizes come from the project's technical rules. Write the brief and
+strength" and "assets" sections and for the order, with placeholders. For the brief's other sections (product,
+readers, page sections, copy rules, brand rules, technical rules), read `references/brief-contents.md`: what
+they hold, what to leave to the designer, and the mistakes that change the page; `references/site-structure.md`
+covers the pages, navigation and architecture. Numbers such as widths and font sizes come from the project's
+technical rules. Write the brief and
 the order in the language the orchestrator and the designer share (translating the template), keep the
 client's words in their original language, and keep page copy in the page's language.
 

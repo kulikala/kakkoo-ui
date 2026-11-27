@@ -73,7 +73,7 @@ What the designers share decides both whether they understand the project and wh
 - **Rules and material stay shared**: the facts the reader may be told, written as bare facts rather than
   sentences ready to paste (each designer writes their own words from them), the copy rules, the brand rules
   the client fixed (logo use, a required brand color), the assets the brief allows (the skill `brief`,
-  section 4), the patterns not to use, the list of pages and how they link, the technical rules and the
+  section 4), the patterns not to use, the list of pages and how they link (the skill `brief`, `references/site-structure.md`), the technical rules and the
   quality floor.
 
 For direction variants, these lists are the shared brief (the skill `variants`, section 2). Check each line
