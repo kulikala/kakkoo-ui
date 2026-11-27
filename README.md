@@ -8,9 +8,10 @@ Asked for a landing page, an agent tends to return one that is tidy and forgetta
 gradients and rows of cards on every product. kakkoo-ui changes what the agent is asked for:
 
 - the page's overall structure, such as a sequence of full-screen scenes that change as the visitor
-  scrolls, and what counts as failure, such as a page that is merely tidy;
+  scrolls;
+- what counts as failure, such as a page that is merely tidy;
 - no upper limits on type weight, color or motion, only a short list of patterns that make a page look
-  machine-made;
+  machine-made, while accessibility and copy rules stay;
 - pictures and motion built from the product itself, such as parts of its real screens, instead of stock
   images.
 
@@ -24,7 +25,7 @@ LP/HP needs boldness, and the restraint that holds it back is exactly what makes
 | Skill | Use it to |
 |---|---|
 | `kakkoo-ui` | Decide whether the target is an LP/HP, an app UI, or out of scope, and hand the work to the skill for that case |
-| `brief` | Write the brief and the instructions (the order) for a design subagent that builds an LP/HP |
+| `brief` | Write the brief and the instructions for a design subagent that builds an LP/HP |
 | `direction` | Have the agent build an LP/HP itself, without a design subagent: fix a direction and a scene plan first, then build and look |
 | `bolder` | Strengthen an existing LP/HP that is tidy but flat, keeping its content |
 | `variants` | Make several versions of an LP/HP, at different levels of motion or in different visual directions, and compare them side by side |
@@ -148,9 +149,9 @@ To run the scripts by hand, install Playwright in a scratch folder first:
 npm i playwright && npx playwright install chromium
 ```
 
-Then run the scripts from that folder, or from anywhere with `PLAYWRIGHT_PATH` set to
+Then run the scripts from that folder, or from anywhere with `PLAYWRIGHT_PATH` set to the absolute path of
 `<scratch folder>/node_modules/playwright`. `<skills>` is the `skills` folder of a clone of this repository,
-or the folder the skills were installed into.
+or the folder the skills were installed into; a clone is the simplest way to run the scripts by hand.
 
 ```sh
 # Measure a page
@@ -182,14 +183,14 @@ not found, and 3 when the page fails to load. The options:
 | `--cta` | Adds whether the main call to action is on the first screen |
 
 `compare.mjs` writes a page that shows each variant in a desktop and a phone frame that scroll
-independently. It writes paths relative to the output file, so open the page through a local server whose
+independently. When variants are given as local paths, it writes them relative to the output file, so open the page through a local server whose
 root holds both the page and the variants, for example `python3 -m http.server` in that folder.
 
 ## Using kakkoo-ui with Modern Web Guidance
 
 [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) is a skill that gives coding
 agents current practice for HTML, CSS and client-side JavaScript. When it is installed, the kakkoo-ui skills
-that build or fix pages use it before writing code, and the orders they give design subagents tell them to
+that build or fix pages use it before writing code, and the instructions they give design subagents tell them to
 use it too. Modern Web Guidance decides how each effect is built; kakkoo-ui decides what the page does and
 how bold it is. kakkoo-ui works without it.
 
