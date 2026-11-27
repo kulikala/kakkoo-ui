@@ -38,19 +38,39 @@ with holds that are too long, the moving stretches get short and the page reacts
 
 - Keep holds short and moving stretches long. Starting points on phones: a hold of about 0.3-0.5 screen
   heights, a moving stretch of about 0.8, a scene change of about 1; desktop can be shorter.
-- Let the picture follow the scroll with a slight lag and ease the
-  start and end of each motion, so small finger jitter does not make it jump.
+- Ease the start and end of each motion, so small finger jitter does not make it jump. For wheel input, a
+  slight lag may smooth the follow; for touch, add none. On touch devices let the picture follow the scroll position directly: the
+  browser's own inertia already smooths it, and an added lag shows a different picture at the same position
+  depending on the direction of travel.
+- Where a pinned stretch starts and ends, the picture stays continuous in both directions: the scene does not
+  shift by more than the scroll moved it.
 - Measure sensitivity: scroll a fixed small amount (for example 40px) and see how far the main element (the
   one the eye follows) moves on screen once it settles; the skill `audit` measures it down the whole page with
   `--sensitivity`, one selector per section's main element. More than half the screen per step is too
-  sensitive. The number falls when a moving stretch gets longer or the motion shorter. A lag and easing
+  sensitive. The number falls when a moving stretch gets longer or the motion shorter. Easing, and a lag for wheel input,
   remove jitter instead, which the number does not show (easing even raises its peak, so compare numbers
   taken with the same easing); judge them by touching the page.
 - Shorter holds mean fewer swipes stop inside a key moment; smooth reaction matters more to the impression,
   so lengthen holds only step by step and watch the page length.
+- Apart from forward snapping with a mouse wheel (see the touch devices section), never stop, delay or move
+  the reader's scroll so that a motion can finish. Give the motion scroll distance instead; when a transition
+  must not rest halfway, let it finish on a timer once the scroll enters it, and leave the scroll position
+  alone.
 
-## Touch devices: no position correction
+## Direction of travel
 
+Decide per page whether motion plays in reverse when the reader scrolls back up. An entrance motion can be played once
+and left finished. A scene whose picture follows the scroll position, a pinned scene
+above all, is simplest and most stable left reversible. When a page plays forward only, state in the plan what
+scrolling up shows, and check each point: a finished scene stays finished while it is on screen; a pinned
+stretch does not leave a still screen to scroll through; the top of the page returns to its opening picture; a
+motion resets once its element has left the screen at the bottom, so it plays again on the way down.
+
+## Touch devices: native scrolling, no position correction
+
+- On touch devices the browser scrolls the page; do not replace or intercept touch scrolling with
+  script-driven scrolling. It breaks pinned stretches on some phone browsers and keeps the browser's bars from
+  retracting.
 - On touch devices (`hover: none`, `pointer: coarse`), do not move the page with JavaScript after the finger
   lifts. Snapping to a key moment fights inertial scrolling and causes overshoot, bounce-back and catches;
   a desktop simulation does not show it.
@@ -66,11 +86,21 @@ Holds are made by how the scroll distance is divided, not by snapping.
 - Compute where an in-page link or a tab lands from the start and end positions the scroll-driven animation
   itself holds, aiming at the middle of a hold; positions computed from scene heights drift when the mobile
   address bar grows or shrinks.
-- Add the difference between the large and small viewport heights (`100lvh` and `100svh`) to the height of a
-  pinned scene, so no gap shows under it when the address bar retracts.
+- On phones the browser's bars show and hide while the page scrolls, so the viewport height changes
+  mid-scroll. Nothing that decides layout, the length of a pinned stretch, or whether a motion is active may
+  follow that changing height: these values change only when the width or the orientation changes, and no gap
+  shows under a pinned scene when the bars retract.
+- However the reader arrives at a position (an in-page link, a tab, a reload, a URL with a hash), the page
+  shows the picture that belongs to that position: every motion is in its state for that position (finished
+  when its whole stretch lies above it), and a pinned scene is in its state for that point.
+- When the page scrolls itself to a link target, any input from the reader ends that scroll and hands
+  scrolling back to the reader. An interrupted scroll leaves no state that stops later motion from running.
 - On phones, hiding the header (logo included) while scrolling down and showing it when scrolling up gives
   scenes the full screen. Keep it shown near the top of the page, while the menu is open, and while focus is
   inside it.
+- A landing position and the start of a pinned stretch take the header's height from the same source, so a
+  section top never sits under the header or leaves a gap below it. When the header hides on scrolling down,
+  compute landings with the header shown.
 
 ## Overflow inside pinned stages
 
@@ -85,10 +115,10 @@ change the page's width, yet it looks cut off at the edge.
 
 ## Animation code that survives a resize
 
-- An animation written only as "from where" (a `from()` tween) can record its paused state (for example
-  transparent) as the end state when positions are recalculated on resize, leaving an element invisible and a
-  screen with nothing on it. Write start and end explicitly (`fromTo()`) for anything that may be
-  recalculated.
+- After any recalculation, every element is in the state for the current scroll position, as on arrival
+  (above), including elements a scene has not reached yet, which stay out of sight. An animation that records its
+  paused state as its end state when positions are recalculated leaves an element invisible and a screen with
+  nothing on it, so anything that may be recalculated has its start and end both stated.
 - Write the static, visible layout as the base state in CSS and let the animation override it only once the
   library has loaded. The other way round leaves hidden elements when the library fails.
 

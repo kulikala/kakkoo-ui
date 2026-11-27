@@ -57,8 +57,9 @@ the swap test: if a scene or part would still work with another product's name i
 
 Build within the project's stack and the technical rules (widths without horizontal overflow, minimum font and
 tap-target sizes, contrast, reduced motion and a static fallback when scripts fail to load). Motion does not shift the layout. For motion that follows the scroll, read
-`references/scroll-motion.md`: the size and meaning of motion, pacing, touch devices, in-page links and the
-mobile address bar, overflow inside pinned stages, and animation code that survives a resize.
+`references/scroll-motion.md`: the size and meaning of motion, pacing, direction of travel, touch devices,
+in-page links, the mobile address bar and the header, overflow inside pinned stages, and animation code that
+survives a resize.
 
 When the skill `modern-web-guidance` is available, use it before writing or changing HTML, CSS or
 client-side JavaScript: it holds current web platform practice that model training lags behind. It decides

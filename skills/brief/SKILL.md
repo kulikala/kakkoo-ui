@@ -132,10 +132,8 @@ reader do not get in the way of impact; caps do.
 - **The designer decides:** the scene plan, the motion and which motions to use, the fonts, the colors (within
   the brand rules). Say in the order that these are the designer's to decide. When the client has brand
   colors, put them in the brand rules as the base of the palette (the skill `refine`, section 2, says why).
-- **Motion that follows the scroll** has rules of its own that hold up on real phones (pacing, no position
-  correction on touch devices, in-page links, overflow inside pinned stages, animation code that survives a
-  resize): see the skill `direction`, `references/scroll-motion.md`, and add the ones that apply to the
-  technical rules.
+- **Motion that follows the scroll** has rules of its own that hold up on real phones: see the skill
+  `direction`, `references/scroll-motion.md`, and add the ones that apply to the technical rules.
 - **When boldness and a kept rule conflict, the kept rule wins** (for example a pinned scene that cannot fit
   44px tap targets or AA contrast): the designer finds another bold way rather than breaking the rule.
 - **Ask the designer to look at its own result.** With whatever browser automation it has, it screenshots each

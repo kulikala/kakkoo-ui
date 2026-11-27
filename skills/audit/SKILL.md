@@ -60,7 +60,10 @@ motion (`reduced-motion-*.png`) and with JavaScript disabled (`no-js-*.png`). Ex
 Playwright not found, and 3 means the page did not load; neither says anything about the page's design.
 
 A simulated swipe does not reproduce a real phone's inertia exactly: a clean result is not proof of stability,
-and the result should be reported that way.
+and the result should be reported that way. The script also cannot show the browser's bars appearing and
+disappearing on a real phone. For a page with pinned or scroll-linked motion, report the real-phone checks
+still open: scrolling down and back up through each pinned stretch, lifting the finger mid-motion, and the
+moment the bars return.
 
 Limits of the script: it measures window scrolling; when the page scrolls inside a container it warns, and
 the scroll steps, `--gestures` and `--sensitivity` do not apply, so check those by hand. In-page links are tested by setting the URL hash, which skips click handlers; on a page
@@ -103,6 +106,13 @@ For a page with pinned scenes, scroll-driven motion or large type:
   devices.
 - **Pacing**: run with `--sensitivity <main element>`; a small scroll in a moving stretch does not make the
   main element jump (the skill `direction`, `references/scroll-motion.md`).
+- **Direction of travel and arrival**: scrolling back up shows what the page decided for it, with no still
+  screen to scroll through inside a pinned stretch; the picture stays continuous where a pinned stretch starts
+  and ends; arriving by an in-page link or a reload shows the picture for that position; nothing stops or
+  moves the reader's scroll to let a motion finish; on touch devices the page scrolls natively, and a
+  position shows the same picture whether reached scrolling down or up (unless the page plays forward only);
+  layout and pinned lengths do not change when only the
+  viewport height changes.
 - **Blank screens and cut elements**: the entries in `blankSteps` and `cutAtEdge`, confirmed in the
   screenshots (when `cutAtEdge` reaches its cap, look through the screenshots for more). A screen with nothing on it after a heading often means an animation lost its end state on
   resize.

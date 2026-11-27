@@ -72,8 +72,8 @@ with the same content. When refining:
 
 ## 4. Motion and scroll
 
-Fix the size of motion, pacing, touch behavior, in-page links and pinned-stage overflow by the rules in the
-skill `direction`, `references/scroll-motion.md`.
+Fix the size of motion and how the page behaves while scrolling by the rules in the skill `direction`,
+`references/scroll-motion.md`.
 
 ## 5. Check, then tell the client the trade-offs
 
