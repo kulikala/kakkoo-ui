@@ -30,10 +30,9 @@ form, says what counts as failure and asks for motion that explains the product 
 
 The orchestrator's job here runs from writing the brief and the order (sections 1-6 below) to reviewing the
 delivered page (the end of section 6, and section 7). When drafting, read `references/brief-template.md`: templates for the brief's "required
-strength" and "assets" sections and for the order, with placeholders. For the brief's other sections (product,
-readers, page sections, copy rules, brand rules, technical rules), read `references/brief-contents.md`: what
-they hold, what to leave to the designer, and the mistakes that change the page; `references/site-structure.md`
-covers the pages, navigation and architecture. Numbers such as widths and font sizes come from the project's
+strength" and "assets" sections and for the order, with placeholders. For the brief's other sections, read
+`references/brief-contents.md`: what each holds and the mistakes in them that change the page;
+`references/site-structure.md` covers the pages, navigation and architecture within the technical rules. Numbers such as widths and font sizes come from the project's
 technical rules. Write the brief and
 the order in the language the orchestrator and the designer share (translating the template), keep the
 client's words in their original language, and keep page copy in the page's language.
@@ -148,7 +147,8 @@ reader do not get in the way of impact; caps do.
   scene partway through the scroll at a desktop and a phone width, judges with its own eyes whether the page
   has impact and belongs to this product, and fixes it until it does. This self-review tends to raise the level
   of the result.
-- **After delivery, the orchestrator checks** the copy against the copy source and the copy rules (banned
+- **After delivery, the orchestrator checks** the page against the content sections (the end of
+  `references/brief-contents.md`), the copy against the copy source and the copy rules (banned
   words, invented claims), horizontal overflow, and the quality of the copy in the page's language, then runs
   the review in section 7.
 
