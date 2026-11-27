@@ -4,7 +4,7 @@
 // It scrolls the page one screen at a time, measuring and screenshotting each step, so content that
 // scroll-driven animation reveals is included. A last pass at the narrowest width screenshots the page
 // with reduced motion and with JavaScript disabled.
-// Usage: PLAYWRIGHT_PATH=<dir>/node_modules/playwright node measure.mjs <url> <out dir> [--widths 320,390,1440] [--app] [--gestures]
+// Usage: [PLAYWRIGHT_PATH=<dir>/node_modules/playwright] node measure.mjs <url> <out dir> [--widths 320,390,1440] [--app] [--gestures]
 // --gestures: at a phone width with touch, run inertial swipes (fast flick, flick then reverse, slow scroll,
 // down and up) and report reversals of direction and catches (stops that start moving again). Chromium only.
 // Swipes start at the top and at 25%, 50% and 75% of the page. Only window scrolling is seen.
@@ -41,16 +41,21 @@ const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1
 const positional = args.filter((a, i) => !a.startsWith('--') && !(i > 0 && ['--widths', '--sensitivity', '--cta'].includes(args[i - 1])));
 const [url, outDir] = positional;
 if (!url || !outDir) {
-  console.error('usage: PLAYWRIGHT_PATH=<dir>/node_modules/playwright node measure.mjs <url> <out dir> [--widths 320,390] [--app] [--gestures] [--sensitivity "<selector>|<selector>"] [--cta "<selector>"]');
+  console.error('usage: [PLAYWRIGHT_PATH=<dir>/node_modules/playwright] node measure.mjs <url> <out dir> [--widths 320,390] [--app] [--gestures] [--sensitivity "<selector>|<selector>"] [--cta "<selector>"]');
   process.exit(2);
 }
+// Playwright is looked up in PLAYWRIGHT_PATH when it is set; otherwise from the current folder, then from
+// this script's folder (each including the folders above it).
 const pwPath = process.env.PLAYWRIGHT_PATH;
 let chromium;
-try {
-  const require = createRequire(import.meta.url);
-  ({ chromium } = require(pwPath ? path.resolve(process.cwd(), pwPath) : 'playwright'));
-} catch (e) {
-  console.error(`Playwright not found (${pwPath || 'playwright'}). Set PLAYWRIGHT_PATH to <dir>/node_modules/playwright.`);
+const lookups = pwPath
+  ? [() => createRequire(import.meta.url)(path.resolve(process.cwd(), pwPath))]
+  : [() => createRequire(path.join(process.cwd(), 'noop.js'))('playwright'), () => createRequire(import.meta.url)('playwright')];
+for (const load of lookups) {
+  try { ({ chromium } = load()); break; } catch (e) { /* try the next place */ }
+}
+if (!chromium) {
+  console.error(`Playwright not found (${pwPath || 'from the current folder or this script'}). Run from a folder with Playwright installed, or set PLAYWRIGHT_PATH to <dir>/node_modules/playwright.`);
   process.exit(2);
 }
 const widths = (opt('--widths') || '320,360,390,768,1024,1280,1440').split(',').map(Number);

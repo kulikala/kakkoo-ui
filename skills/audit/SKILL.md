@@ -17,20 +17,20 @@ has to decide.
 
 ## 1. Measure
 
-Run the plugin's measuring script against the page:
+Run the measuring script in this skill's folder against the page:
 
 ```bash
-PLAYWRIGHT_PATH=<folder>/node_modules/playwright node <plugin root>/scripts/measure.mjs <url> <out dir>
+node <this skill's folder>/scripts/measure.mjs <url> <out dir>
 ```
 
-`<plugin root>` is the folder that holds `.claude-plugin/`, two levels above this skill's folder.
-
-Playwright is not bundled. Use one the project already has, or install it in a scratch folder
-(`npm i playwright && npx playwright install chromium`) and pass that folder; do not install it globally
-without the caller's agreement. A local HTML file is served or opened as a `file://` URL. For a site, run the script on each page in
+Playwright is not bundled. The script finds it from the current folder, or from the folder named by
+`PLAYWRIGHT_PATH` (`<folder>/node_modules/playwright`, absolute or relative to the current folder). Use one
+the project already has, or install it in a scratch folder (`npm i playwright && npx playwright install
+chromium`) and run from there or point `PLAYWRIGHT_PATH` at it; do not install it globally without the
+caller's agreement. A local HTML file is served or opened as a `file://` URL. For a site, run the script on each page in
 scope, or at least on each distinct page type (home, a product or service page, a form page).
 
-The path given in `PLAYWRIGHT_PATH` may be absolute or relative to the current folder. `--widths 360,1280`
+`--widths 360,1280`
 limits the widths. `--gestures` adds a stability check for pages whose motion follows the scroll: on a touch
 phone (390px), it runs inertial swipes (a fast flick, a flick followed by a swipe back, a slow scroll, down and
 up) and reports swipes where the scroll reversed direction on its own or stopped and then started again,

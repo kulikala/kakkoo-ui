@@ -1,16 +1,22 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "kakkoo-ui",
-  "description": "Local marketplace for the kakkoo-ui plugin",
-  "owner": { "name": "kulikala" },
+  "description": "Claude Code marketplace for kakkoo-ui",
+  "owner": {
+    "name": "Kaz Namba"
+  },
   "plugins": [
     {
       "name": "kakkoo-ui",
       "description": "Landing pages and websites with impact: tell an LP/HP from an app UI first, then brief a design agent, set a direction, build bolder, and audit the result; app UI gets restraint instead.",
       "version": "0.1.0",
-      "author": { "name": "kulikala" },
+      "author": {
+        "name": "Kaz Namba"
+      },
       "source": "./",
       "category": "design",
+      "homepage": "https://github.com/kulikala/kakkoo-ui",
+      "repository": "https://github.com/kulikala/kakkoo-ui",
       "license": "MIT"
     }
   ]

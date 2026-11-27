@@ -26,25 +26,28 @@ In short: one spacing scale; a neutral palette with one accent used for the prim
 important state; two or three type weights, hierarchy by size and color; one icon set; motion only as
 feedback; every screen designed in its empty, loading, error and full states; numbers aligned.
 
+When the skill `modern-web-guidance` is available, use it before writing or changing HTML, CSS or
+client-side JavaScript: it holds current web platform practice that model training lags behind. It decides
+how each effect is built; the restraint rules decide what the screens look like.
+
 ## Review
 
 1. Look at the screens at the widths they are used at (desktop first for most apps, plus the narrowest
-   supported width). The measuring script of the plugin runs in app mode:
+   supported width). The measuring script in the skill `audit`'s folder runs in app mode:
 
    ```bash
-   PLAYWRIGHT_PATH=<folder>/node_modules/playwright node <plugin root>/scripts/measure.mjs <url> <out dir> --app --widths <widths>
+   node <audit skill folder>/scripts/measure.mjs <url> <out dir> --app --widths <widths>
    ```
 
    Pass the widths the app supports in `--widths` (for example `1024,1280,1440`, plus the narrowest
-   supported width); overflow below the supported range is not a finding. `PLAYWRIGHT_PATH` may be absolute
-   or relative to the current folder. In app mode the script measures the whole page at each width, takes one
+   supported width); overflow below the supported range is not a finding. In app mode the script measures the whole page at each width, takes one
    screenshot of the first screen (plus the reduced-motion and no-JavaScript screenshots), and skips the page-length warning. Run it on each screen in scope. Its 44px tap-target and 14px text warnings are findings for touch
    screens and for body text; in dense desktop tables and toolbars, judge them against the rows' purpose
    (a 32px row button on a mouse-driven admin table is acceptable, a 12px body text is not).
 
-   `<plugin root>` is the folder that holds `.claude-plugin/`, two levels above this skill's folder.
-   Playwright is not bundled; use the project's own or one installed in a scratch folder, not a global
-   install without the caller's agreement.
+   `<audit skill folder>` is the folder of the skill `audit`, next to this skill's folder. Playwright is
+   found as the skill `audit`, section 1, describes; use the project's own or one installed in a scratch
+   folder, not a global install without the caller's agreement.
 2. List findings as "rule - place", against the restraint rules, and check the states the screens do not show
    yet (empty, loading, error, long text, many rows).
 3. Decide the extent: a screen that breaks most rules gets every pass; a screen that is mostly consistent gets

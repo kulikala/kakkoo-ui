@@ -61,6 +61,11 @@ transform, opacity and clip-path so the layout does not shift. For motion that f
 `references/scroll-motion.md`: the size and meaning of motion, pacing, touch devices, in-page links and the
 mobile address bar, overflow inside pinned stages, and animation code that survives a resize.
 
+When the skill `modern-web-guidance` is available, use it before writing or changing HTML, CSS or
+client-side JavaScript: it holds current web platform practice that model training lags behind. It decides
+how each effect is built; the direction, the form and the rules here decide what the page does and how strong it
+is.
+
 ## 5. Look, then fix
 
 Screenshot the page one screen at a time down the scroll at a desktop and a phone width, and judge with your own eyes

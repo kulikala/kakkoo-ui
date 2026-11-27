@@ -94,10 +94,10 @@ direction variants, then hand the final `audit` reports and screenshots to the r
 `references/direction-variants.md`, section 6. Then put the variants side by side:
 
 ```bash
-node <plugin root>/scripts/compare.mjs <out file>.html <label>=<url or path> [<label>=<url or path> ...]
+node <this skill's folder>/scripts/compare.mjs <out file>.html <label>=<url or path> [<label>=<url or path> ...]
 ```
 
-`<plugin root>` is the folder that holds `.claude-plugin/`, two levels above this skill's folder. The page
+The page
 shows each variant in a desktop and a phone frame that scroll independently. For local files, write the
 page into the folder that holds the variants' folders and serve that folder (for example
 `python3 -m http.server` there); the frames load each variant by a path relative to the page.

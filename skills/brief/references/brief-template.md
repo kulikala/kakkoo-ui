@@ -106,6 +106,8 @@ What is wanted:
 - 60fps. Mainly transform, opacity and clip-path; do not shake the layout. <Libraries with pinned versions,
   e.g. GSAP + ScrollTrigger, Lenis> may be used. With reduced motion, or if the libraries fail to load, the
   whole content is readable statically.
+- If the skill `modern-web-guidance` is available to you, use it before writing HTML, CSS or JavaScript, and
+  follow it for how each effect is built; this order still decides what the page does and how bold it is.
 - No horizontal overflow from <number: min width>px to <number: max width>px wide. Keep the scenes' impact on phones without making it
   heavy. Headings do not break inside a word. Body text at least <number: body size>px, notes at least <number: note
   size>px, tap targets at

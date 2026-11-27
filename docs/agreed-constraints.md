@@ -20,4 +20,11 @@ constraint is agreed.
   the audit. Why: leaving the choice to the moment lets the variants waver, which adds to their differences.
   The isolation between variants still holds.
 
-Agreed: 2026-11-26.
+## All skills that write HTML, CSS or client-side JavaScript
+
+- **Use the skill `modern-web-guidance` when it is available.** The skills that build or fix pages, and
+  the orders they give designers, say to use it before writing HTML, CSS or client-side JavaScript. It
+  decides how each effect is built; the kakkoo-ui skills decide what the page does and how strong it is.
+  Why: model training lags behind the web platform, and the guidance keeps the code current.
+
+Agreed: 2026-11-26 (variants); 2026-11-27 (modern-web-guidance).

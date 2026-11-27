@@ -73,6 +73,10 @@ with the same content. When refining:
 Fix the size of motion, pacing, touch behavior, in-page links and pinned-stage overflow by the rules in the
 skill `direction`, `references/scroll-motion.md`.
 
+When the skill `modern-web-guidance` is available, use it before writing or changing HTML, CSS or
+client-side JavaScript: it holds current web platform practice that model training lags behind. It decides
+how each effect is built; the criteria and rules here decide what changes.
+
 ## 5. Check, then tell the client the trade-offs
 
 Run the skill `audit` again with the same options after the fixes and compare with the baseline, and look at screenshots taken after

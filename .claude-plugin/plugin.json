@@ -3,6 +3,10 @@
   "description": "Landing pages and websites with impact: tell an LP/HP from an app UI first, then brief a design agent, set a direction, build bolder, and audit the result; app UI gets restraint instead.",
   "version": "0.1.0",
   "skills": "./skills/",
-  "author": { "name": "kulikala" },
+  "author": {
+    "name": "Kaz Namba"
+  },
+  "homepage": "https://github.com/kulikala/kakkoo-ui",
+  "repository": "https://github.com/kulikala/kakkoo-ui",
   "license": "MIT"
 }
