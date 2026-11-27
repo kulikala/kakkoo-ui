@@ -1,6 +1,6 @@
 ---
 name: kakkoo-ui
-description: Entry point of the kakkoo-ui plugin. Use when asked to make, redesign, strengthen, brief or review a landing page, product page, campaign page, corporate or service homepage or other marketing website ("make this LP", "the page feels flat", "make it bolder", "AI-looking"), or a screen whose kind is not yet clear. It first decides whether the target is an LP/HP (marketing page or site) or an app UI (screens where people do tasks), then hands the work to the plugin's skill for that case. Not for docs, articles or help pages.
+description: Entry point of the kakkoo-ui skills. Use when asked to make, redesign, strengthen, brief or review a landing page, product page, campaign page, corporate or service homepage or other marketing website ("make this LP", "the page feels flat", "make it bolder", "AI-looking"), or a screen whose kind is not yet clear. It first decides whether the target is an LP/HP (marketing page or site) or an app UI (screens where people do tasks), then hands the work to the kakkoo-ui skill for that case. Not for docs, articles or help pages.
 ---
 
 # kakkoo-ui: classify the target, then route

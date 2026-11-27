@@ -1,6 +1,6 @@
 ---
 name: app-ui
-description: Build, fix or review app screens (dashboards, admin panels, settings, data tables, editors, multi-step forms, onboarding inside an app) so they are calm, consistent and quick to use, and do not look machine-made. Applies restraint rules that the plugin's LP/HP skills deliberately drop. Use when the target is an app UI, including when told an app "looks AI-made" or "feels off". Not for landing pages or marketing sites (use kakkoo-ui to route those), and not for user research, information architecture of a whole product, or building a design system from scratch.
+description: Build, fix or review app screens (dashboards, admin panels, settings, data tables, editors, multi-step forms, onboarding inside an app) so they are calm, consistent and quick to use, and do not look machine-made. Applies restraint rules that kakkoo-ui's LP/HP skills deliberately drop. Use when the target is an app UI, including when told an app "looks AI-made" or "feels off". Not for landing pages or marketing sites (use kakkoo-ui to route those), and not for user research, information architecture of a whole product, or building a design system from scratch.
 ---
 
 # App UI: restraint is the policy here
@@ -45,7 +45,9 @@ how each effect is built; the restraint rules decide what the screens look like.
    screens and for body text; in dense desktop tables and toolbars, judge them against the rows' purpose
    (a 32px row button on a mouse-driven admin table is acceptable, a 12px body text is not).
 
-   `<audit skill folder>` is the folder of the skill `audit`, next to this skill's folder. Playwright is
+   `<audit skill folder>` is the folder of the installed skill `audit`, next to this one when both are
+   installed. When the script is not available or cannot run, look at screenshots and the code, and say the
+   measurements were not taken. Playwright is
    found as the skill `audit`, section 1, describes; use the project's own or one installed in a scratch
    folder, not a global install without the caller's agreement.
 2. List findings as "rule - place", against the restraint rules, and check the states the screens do not show

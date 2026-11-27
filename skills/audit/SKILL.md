@@ -1,6 +1,6 @@
 ---
 name: audit
-description: Review a built landing page or marketing website (LP/HP), given as a file, a local server or a URL - for signs that it looks machine-made or like a template, for copy that strays from its source, and for the risks a bold page brings (page length, in-page links, narrow screens, drift from the brief). Measures with the plugin's script (Playwright itself is not bundled) and returns findings with locations. Use after building or strengthening an LP/HP, or when asked whether a page looks AI-made. For app screens, use app-ui, whose review keeps restraint rules.
+description: Review a built landing page or marketing website (LP/HP), given as a file, a local server or a URL - for signs that it looks machine-made or like a template, for copy that strays from its source, and for the risks a bold page brings (page length, in-page links, narrow screens, drift from the brief). Measures with its bundled script (Playwright itself is not bundled) and returns findings with locations. Use after building or strengthening an LP/HP, or when asked whether a page looks AI-made. For app screens, use app-ui, whose review keeps restraint rules.
 ---
 
 # Audit an LP/HP
@@ -13,7 +13,8 @@ by an orchestrator on a page a design subagent built (from `brief`), the orchest
 to that designer to fix, as `brief` section 7 says (for direction variants, to whoever the skill `variants`
 assigns). Run during a feedback round (from `refine`), the agent
 doing the round fixes the findings, whoever built the page, except copy and brand findings the client
-has to decide.
+has to decide. When you fix the page yourself and the skill `modern-web-guidance` is available, use it before
+changing HTML, CSS or client-side JavaScript; the findings decide what changes.
 
 ## 1. Measure
 

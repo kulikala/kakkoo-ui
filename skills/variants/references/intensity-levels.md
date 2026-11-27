@@ -80,8 +80,9 @@ What is wanted:
 - In each section, a first point for the eye; at the end, the eye gathers on "<call to action>".
 - Motion: one short reveal on load, built so that the content is visible without it (with reduced motion, or
   if scripts fail, the whole content is readable). No loops, parallax or hover that scales.
-- If the skill `modern-web-guidance` is available to you, use it before writing HTML, CSS or JavaScript, and
-  follow it for how each effect is built; this order still decides what the page does and how bold it is.
+- If the skill `modern-web-guidance` is available to you, use it before writing or changing HTML, CSS or
+  client-side JavaScript, and follow it for how each effect is built within the technical rules here; this
+  order still decides what the page does and how bold it is.
 - No horizontal overflow from <number: min width>px to <number: max width>px wide. Headings do not break inside
   a word. Body text at least <number: body size>px, notes at least <number: note size>px, tap targets at least
   44px, contrast WCAG AA. Interactive parts (<menu, screen switcher, modal, FAQ, ...>) as in
@@ -171,8 +172,9 @@ What is wanted:
 - 60fps. Mainly transform, opacity and clip-path; do not shake the layout. <Libraries with pinned versions,
   e.g. GSAP + ScrollTrigger, Lenis> may be used. With reduced motion, or if the libraries fail to load, the
   whole content is readable statically.
-- If the skill `modern-web-guidance` is available to you, use it before writing HTML, CSS or JavaScript, and
-  follow it for how each effect is built; this order still decides what the page does and how bold it is.
+- If the skill `modern-web-guidance` is available to you, use it before writing or changing HTML, CSS or
+  client-side JavaScript, and follow it for how each effect is built within the technical rules here; this
+  order still decides what the page does and how bold it is.
 - No horizontal overflow from <number: min width>px to <number: max width>px wide. Keep the motion on phones
   without making it heavy. Headings do not break inside a word. Body text at least <number: body size>px,
   notes at least <number: note size>px, tap targets at least 44px, contrast WCAG AA. Interactive parts

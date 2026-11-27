@@ -36,6 +36,6 @@ copy. Cutting copy short or splitting it across scenes is fine; changing its mea
 
 ## 4. Build, look, audit
 
-Build it (yourself, as in `direction`, or through a design subagent, as in `brief`, where the old page is
+Build it (yourself, as in `direction`, sections 4 and 5, or through a design subagent, as in `brief`, where the old page is
 named as the copy source only). Then run the skill `audit`, including its review of the risks that come with
 boldness.
