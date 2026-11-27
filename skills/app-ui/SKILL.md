@@ -28,7 +28,7 @@ feedback; every screen designed in its empty, loading, error and full states; nu
 
 When the skill `modern-web-guidance` is available, use it before writing or changing HTML, CSS or
 client-side JavaScript: it holds current web platform practice that model training lags behind. It decides
-how each effect is built; the restraint rules decide what the screens look like.
+how each effect is built within the project's technical rules; the restraint rules decide what the screens look like.
 
 ## Review
 

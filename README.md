@@ -1,24 +1,31 @@
 # kakkoo-ui
 
-kakkoo-ui is a set of agent skills for building landing pages and marketing websites (LP/HP) with impact. It
-works as a plugin for Claude Code and the Claude apps, and as plain skills for other coding agents.
+kakkoo-ui is a set of agent skills for building landing pages (LP) and marketing websites or homepages
+(HP) that visitors remember. It works as a plugin for Claude Code and the Claude apps, and as plain skills
+for other coding agents.
 
 Asked for a landing page, an agent tends to return one that is tidy and forgettable: the same layouts,
-gradients and rows of cards on every product. kakkoo-ui changes what the agent is asked for. It names the
-page's form and what counts as failure, removes the limits that keep the page flat, and has the pictures and
-motion drawn from the product itself. It then measures and reviews the result.
+gradients and rows of cards on every product. kakkoo-ui changes what the agent is asked for:
 
-The skills first decide whether the target is an LP/HP or an app UI, because the two need opposite
-treatment: an LP/HP needs boldness, and the restraint that holds it back is exactly what makes an app screen
-easy to use.
+- the page's overall structure, such as a sequence of full-screen scenes that change as the visitor
+  scrolls, and what counts as failure, such as a page that is merely tidy;
+- no upper limits on type weight, color or motion, only a short list of patterns that make a page look
+  machine-made;
+- pictures and motion built from the product itself, such as parts of its real screens, instead of stock
+  images.
+
+It then measures the page at several widths and reviews it for copy, layout and scrolling problems.
+
+The skills first decide whether the target is an LP/HP or an app UI. The two need opposite treatment: an
+LP/HP needs boldness, and the restraint that holds it back is exactly what makes an app screen easy to use.
 
 ## Skills
 
 | Skill | Use it to |
 |---|---|
 | `kakkoo-ui` | Decide whether the target is an LP/HP, an app UI, or out of scope, and hand the work to the skill for that case |
-| `brief` | Write the brief and the order for a design subagent that builds an LP/HP |
-| `direction` | Build an LP/HP yourself: fix a direction and a scene plan first, then build and look |
+| `brief` | Write the brief and the instructions (the order) for a design subagent that builds an LP/HP |
+| `direction` | Have the agent build an LP/HP itself, without a design subagent: fix a direction and a scene plan first, then build and look |
 | `bolder` | Strengthen an existing LP/HP that is tidy but flat, keeping its content |
 | `variants` | Make several versions of an LP/HP, at different levels of motion or in different visual directions, and compare them side by side |
 | `refine` | Finish an LP/HP from the client's feedback: impressions turned into measurable criteria, brand colors, the client's own words, scroll pacing and stability |
@@ -34,31 +41,32 @@ picks the skill.
 | Environment | Skills | Measuring and comparison scripts |
 |---|---|---|
 | Claude Code | Yes | Yes |
-| Claude apps (claude.ai on the web, desktop and mobile) | Yes | No: the chat cannot run the scripts |
+| Claude apps (claude.ai on the web, desktop and mobile) | Yes | Not tested |
 | Cowork | Yes | Not tested |
 | Codex, Cursor, GitHub Copilot and other agents that read skills | Not tested | Not tested |
 
 ## Requirements
 
-The skills themselves need nothing else. Two skills run bundled Node.js scripts:
+The scripts need [Node.js](https://nodejs.org/), and the measuring script also needs
+[Playwright](https://playwright.dev/docs/intro) with Chromium, which is not bundled. The skills themselves
+need nothing else.
 
-- `audit`, and `app-ui` through it, measures pages with `skills/audit/scripts/measure.mjs`.
+- `audit`, `app-ui` and `refine` measure pages with `skills/audit/scripts/measure.mjs`.
 - `variants` writes a side-by-side comparison page with `skills/variants/scripts/compare.mjs`.
 
 > [!NOTE]
-> The scripts need [Node.js](https://nodejs.org/). `measure.mjs` also needs
-> [Playwright](https://playwright.dev/docs/intro) with Chromium, which is not bundled. The agent uses the
-> project's own Playwright or installs it in a scratch folder.
+> When a skill measures a page, the agent uses the project's own Playwright or installs it in a scratch
+> folder.
 
 ## Installation
 
 Use the Claude Code plugin in Claude Code, and the Claude apps method for claude.ai and Cowork. For other
-agents, install the skills with one of the three skill installers; each installs the same skills, so choose
+agents, install the skills with one of the skill installers below; each installs the same skills, so choose
 the one whose command you have (`npx` comes with Node.js, `gh` is the GitHub CLI).
 
 > [!IMPORTANT]
-> Install all the skills, not a selection. The skills hand work to each other, and `app-ui` runs the
-> measuring script in the `audit` skill's folder.
+> Install all the skills, not a selection. The skills hand work to each other, and `app-ui` and `refine` run
+> the measuring script in the `audit` skill's folder.
 
 ### Claude Code plugin
 
@@ -85,7 +93,7 @@ is also available in the mobile app and in Cowork when you sign in with the same
 
 ### `npx skills add`
 
-Install the skills with [skills](https://github.com/vercel-labs/skills):
+Install the skills with the [`skills` CLI](https://github.com/vercel-labs/skills):
 
 ```sh
 # Install
@@ -127,45 +135,55 @@ npx openskills update
 npx openskills sync -y
 ```
 
-`-y` installs all the skills without asking which ones.
+`-y` skips the prompts; on `install`, it installs all the skills.
 
 ## Usage
 
 Ask the agent for a page, a stronger page, versions to choose from, or a review, as in the examples under
-[Skills](#skills). The agent runs the scripts itself when a skill calls for them. To run them by hand, from
-the repository's top folder:
+[Skills](#skills). The agent runs the scripts itself when a skill calls for them.
+
+To run the scripts by hand, install Playwright in a scratch folder first:
+
+```sh
+npm i playwright && npx playwright install chromium
+```
+
+Then run the scripts from that folder, or from anywhere with `PLAYWRIGHT_PATH` set to
+`<scratch folder>/node_modules/playwright`. `<skills>` is the `skills` folder of a clone of this repository,
+or the folder the skills were installed into.
 
 ```sh
 # Measure a page
-node skills/audit/scripts/measure.mjs <url> <out dir> [--widths 360,1280] [--app] [--gestures] [--sensitivity "<selector>|<selector>"] [--cta "<selector>"]
+node <skills>/audit/scripts/measure.mjs <url> <out dir> [--widths 360,1280] [--app] [--gestures] [--sensitivity "<selector>|<selector>"] [--cta "<selector>"]
 
 # Compare variants side by side
-node skills/variants/scripts/compare.mjs <out file>.html <label>=<url or path> [<label>=<url or path> ...]
+node <skills>/variants/scripts/compare.mjs <out file>.html <label>=<url or path> [<label>=<url or path> ...]
 ```
 
-`measure.mjs` loads each page at several widths and scrolls it one screen at a time. It reports:
+`measure.mjs` loads the page at several widths (by default 320, 360, 390, 768, 1024, 1280 and 1440px) and
+scrolls it one screen at a time. It reports:
 
 - horizontal overflow and console errors;
-- tap targets under 44px, text under 14px and low contrast;
-- page length, in-page links hidden under a fixed header, elements cut off at the screen edge inside pinned
-  stages, and blank screens.
+- tap targets under 44px, text under 14px and low contrast (text over images or gradients is not checked);
+- page length, in-page links hidden under a fixed header, elements cut off at the left or right screen edge,
+  and blank screens.
 
-It saves a screenshot of each scroll step, plus screenshots with reduced motion and with JavaScript turned
-off at the narrowest width. The options:
+It writes `report.json` and a screenshot of each scroll step into `<out dir>`, plus screenshots with reduced
+motion and with JavaScript turned off at the narrowest width; use a new folder for each run. It exits with 0
+when the page passes, 1 on horizontal overflow or a console error, 2 on a usage error or when Playwright is
+not found, and 3 when the page fails to load. The options:
 
 | Option | What it does |
 |---|---|
-| `--widths` | Measures at the given widths instead of the default set |
-| `--app` | App mode: measures the whole page at each width and takes one screenshot of the first screen |
+| `--widths` | Measures at the given widths instead of the default ones |
+| `--app` | App mode: no page-length warning, and only the first screen is scrolled to and screenshotted, so the cut-off and blank-screen checks cover that screen only |
 | `--gestures` | Adds a check of scroll stability under inertial swipes on a touch phone |
 | `--sensitivity` | Adds how far each given element moves on screen per small scroll |
 | `--cta` | Adds whether the main call to action is on the first screen |
 
-The script finds Playwright from the current folder. Run it from a folder where Playwright is installed, or
-set `PLAYWRIGHT_PATH` to that Playwright's folder (`<folder>/node_modules/playwright`).
-
 `compare.mjs` writes a page that shows each variant in a desktop and a phone frame that scroll
-independently.
+independently. It writes paths relative to the output file, so open the page through a local server whose
+root holds both the page and the variants, for example `python3 -m http.server` in that folder.
 
 ## Using kakkoo-ui with Modern Web Guidance
 
@@ -181,20 +199,20 @@ To install it, follow its README. Its quickstart is:
 npx modern-web-guidance@latest install
 ```
 
-## Changing the skills
+## Contributing
 
-[`docs/agreed-constraints.md`](docs/agreed-constraints.md) lists constraints the owner agreed to on
-purpose. Keep them when reviewing or rewriting a skill, and record a new one there when it is agreed.
+[`docs/agreed-constraints.md`](docs/agreed-constraints.md) lists deliberate design constraints of the
+skills. Keep them when changing a skill, and add new ones there.
 
 ## Credits
 
 - The direction fields in `direction` (product, character words that fit no other product, world, signature)
   and the review approach in `app-ui` (deciding how much to change, fixing one aspect at a time) follow ideas
-  from [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, CC BY 4.0. The text here is newly
-  written.
+  from [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, CC BY 4.0. No text from unslop is
+  reused.
 - The idea in `variants` of splitting designers by role and responsibility, with what they refuse, follows a
-  note.com article (September 2026) on getting divergent design options from AI agents. The text here is
-  newly written.
+  note.com article (September 2026) on getting divergent design options from AI agents. No text from the
+  article is reused.
 - [Hallmark](https://github.com/nutlope/hallmark), [Impeccable](https://github.com/pbakaus/impeccable) and
   [Taste Skill](https://github.com/leonxlnx/taste-skill) served as references for which capabilities a
   design plugin offers; no text or assets were taken from them.

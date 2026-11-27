@@ -12,7 +12,7 @@ toward the client's reference points, and showing what each fix costs.
 
 When the skill `modern-web-guidance` is available, use it before writing or changing HTML, CSS or
 client-side JavaScript: it holds current web platform practice that model training lags behind. It decides
-how each effect is built; the criteria and rules here decide what changes. Pass the same instruction to any builder you hand criteria to.
+how each effect is built within the project's technical rules; the criteria and rules here decide what changes. Pass the same instruction to any builder you hand criteria to.
 
 ## 1. Turn each impression into a criterion
 
