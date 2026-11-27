@@ -64,7 +64,8 @@ that each designer reads one file and section numbers stay the same across varia
   designer's plan (section 4 there) serves as that variant's direction, and fonts and colors are the
   designer's to decide.
 
-Each variant is built in its own folder with the same file names, so the pages can be compared and swapped.
+Each variant is built in its own folder with the same file names, so the pages can be compared and swapped;
+for direction variants, the files of the home page's sections are each variant's own.
 
 ## 3. Build each variant on its own
 
