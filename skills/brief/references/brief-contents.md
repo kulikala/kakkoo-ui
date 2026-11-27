@@ -12,7 +12,9 @@ Number the sections, so the order (the message that starts the designer) can ref
 templates refer to sections by these names; merge or split the items inside a section as the project needs.
 Variants add sections of their own: a "patterns not to use" section for all variants and a "visual
 direction" section for intensity variants (the skill `variants`, section 2), and a concept section for
-direction variants (the end of this list).
+direction variants (the end of this list). Number them after the list's sections, in the same place in every
+variant's brief, so the other sections keep the same numbers across variants. Section numbers in these
+reference files are the list's item numbers.
 
 1. **Product and readers**
    - *Overview*: what is being made, new or a redesign, for which product, for whom, and what kind of page.
@@ -60,9 +62,10 @@ direction variants (the end of this list).
 12. **Evaluation criteria**: how the page is judged. The quality floor and the check of the copy against the
     copy source (for direction variants, the facts) are judged at delivery; the goal's measure is judged after release.
 
-For direction variants, add a concept section after section 1: what the page argues, for whom and why now,
-written from the overview, the readers' situation and the goal. The plan is sections 3 and 4 themselves; the
-order's "concept and plan sections" (`direction-variants.md`, section 7) points to those numbers.
+For direction variants, add a concept section: what the page argues, for whom and why now,
+written from the overview, the readers' situation and the goal. The plan is the "goal and message" and
+"page sections" sections themselves; the order's "concept and plan sections" (`direction-variants.md`,
+section 7) points to the concept section and to those two.
 
 ## What the content sections leave to the designer
 
