@@ -1,9 +1,9 @@
 ---
 name: direction
-description: Build or redesign a landing page or marketing website (LP/HP) with impact yourself, when no design subagent is used. Fixes a direction that belongs to this product only, the page's form and a plan of its parts before any code, then builds and checks the page by looking at it. When another agent builds the page, use brief; for several versions to choose from, use variants; to strengthen an existing page while keeping its content, use bolder; for app UI, use app-ui; when the kind of target is not yet clear, use kakkoo-ui.
+description: Build or redesign a landing page or marketing website with impact yourself, when no design subagent is used. Fixes a direction that belongs to this product only, the page's form and a plan of its parts before any code, then builds and checks the page by looking at it. When another agent builds the page, use brief; for several versions to choose from, use variants; to strengthen an existing page while keeping its content, use bolder; for app UI, use app-ui; when the kind of target is not yet clear, use kakkoo-ui.
 ---
 
-# Build an LP/HP with impact yourself
+# Build a marketing page with impact yourself
 
 A page built without a direction drifts to the average of every page the model has seen: a centered headline
 and button, three icon cards, a gradient. The way out is to decide, before writing code, what makes this page
@@ -56,8 +56,7 @@ the swap test: if a scene or part would still work with another product's name i
 ## 4. Build
 
 Build within the project's stack and the technical rules (widths without horizontal overflow, minimum font and
-tap-target sizes, contrast, reduced motion and a static fallback when scripts fail to load). Animate with
-transform, opacity and clip-path so the layout does not shift. For motion that follows the scroll, read
+tap-target sizes, contrast, reduced motion and a static fallback when scripts fail to load). Motion does not shift the layout. For motion that follows the scroll, read
 `references/scroll-motion.md`: the size and meaning of motion, pacing, touch devices, in-page links and the
 mobile address bar, overflow inside pinned stages, and animation code that survives a resize.
 

@@ -1,9 +1,9 @@
 ---
 name: bolder
-description: Strengthen an existing landing page or marketing website (LP/HP) that works and looks tidy but is flat or forgettable, keeping its content, facts and brand rules while replacing its look and structure. Use when told "it's boring", "make it bolder", "more impact", or when an audit finds the page reads as a template. When only the size of motion or the colors should change after client feedback, use refine. To build from scratch, use direction (or brief when another agent builds); for app UI, use app-ui, which treats restraint as right there.
+description: Strengthen an existing landing page or marketing website that works and looks tidy but is flat or forgettable, keeping its content, facts and brand rules while replacing its look and structure. Use when told "it's boring", "make it bolder", "more impact", or when an audit finds the page reads as a template. When only the size of motion or the colors should change after client feedback, use refine. To build from scratch, use direction (or brief when another agent builds); for app UI, use app-ui, which treats restraint as right there.
 ---
 
-# Make an existing LP/HP bolder
+# Make an existing marketing page bolder
 
 A flat page is rarely fixed by adding motion to it: the same structure with animation on top is still an
 ordinary scrolling page. Strengthening means keeping what is true about the page (its content, facts, copy,

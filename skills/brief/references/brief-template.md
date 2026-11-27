@@ -22,18 +22,17 @@ describe that form, and keep the failure criterion.
 
 Boldness comes first, within the copy, brand and technical rules in this brief (when they conflict,
 the rule wins and another bold way is found). The goal is impact that is graphical, like watching motion
-graphics[benchmark], beyond <benchmark, e.g. Apple's product pages>, not by imitating its look but with an
+graphics[benchmark], beyond <the benchmark the client named>, not by imitating its look but with an
 expression of its own[/benchmark]. A page that is merely tidy, or that reads as an ordinary scrolling page,
 has failed.
 
 - **Slide-like structure**: the page is a sequence of full-screen scenes. Each scene shows one thing only,
-  with large type and large pictures. Scrolling switches scenes like cuts in a film (a picture inside a pinned
-  scene transforms into the next scene, text rearranges, the view zooms into the screen, and so on). Keep the
+  with large type and large pictures. Scrolling switches scenes like cuts in a film. Keep the
   content and order of the page sections in <section: page sections>; a section may be split into one or more scenes.
 - **Graphical**: no stock photos or illustrations. Apart from the logo and <screen captures / the client's
   photos>, pictures
   are drawn in code (CSS, SVG, Canvas). Animate
-  <parts of the product's real screens: bars, rows, markers, labels>, <physical objects from the customer's
+  <parts of the product's real screens>, <physical objects from the customer's
   industry>, and large numbers and letters themselves. <Screen captures / The client's photos> carry the scenes, shown large with
   zoom, pan and layering.
 - **Motion that explains**: choose every motion because it helps the viewer understand what the product does.
@@ -43,8 +42,8 @@ has failed.
 - **Smooth as film**: motion follows the scroll closely and does not stutter (60fps). Time the transitions
   between scenes like cuts.
 
-Patterns not to use (they make the page look machine-made): <short list, e.g. blue-to-cyan gradient, glowing
-bands, grid background, small letter-spaced labels above headings, rows of identical cards>. There is no
+Patterns not to use (they make the page look machine-made): <short list chosen for this page from the skill
+`audit`, `references/ai-look-signs.md`>. There is no
 upper limit on type weight, color use or amount of motion.
 
 Swap test: if a headline, scene or motion would still work with another product's name in it, strengthen
@@ -61,7 +60,7 @@ people> in `<images folder>`. Every other picture is drawn in code.
 
 <table of the image files: file, what it shows>
 
-<Page sections that would usually use illustrations, e.g. benefits for each user role> are shown with type and
+<Page sections that would usually use illustrations> are shown with type and
 shapes, no illustrations.
 ```
 
@@ -70,7 +69,7 @@ shapes, no illustrations.
 Without an earlier version, name the project's approved copy (or the brief) as the copy source.
 
 ```text
-You are a world-class <role that fits the form, e.g. motion graphics director> and front-end implementer. Design and implement <one landing page / the pages in scope in the project at
+You are a world-class <role whose own practice fits the form> and front-end implementer. Design and implement <one landing page / the pages in scope in the project at
 <path>> that sell <product>, <one line on what the product does and who reads the page>.
 
 Working folder (change files only inside it; the brief, copy source and images may sit outside it and are
@@ -103,8 +102,8 @@ What is wanted:
 - Pictures drawn in CSS, SVG, Canvas (<parts of the product's screens>, <industry objects>, huge type and
   numbers). <Screen captures / The client's photos> carry the scenes, with zoom, pan and layering.
 - Eye guidance designed per scene; at the end, gather the eye on "<call to action>".
-- 60fps. Mainly transform, opacity and clip-path; do not shake the layout. <Libraries with pinned versions,
-  e.g. GSAP + ScrollTrigger, Lenis> may be used. With reduced motion, or if the libraries fail to load, the
+- 60fps. Motion does not shift the layout. <The libraries the technical rules allow, with pinned
+  versions> may be used. With reduced motion, or if the libraries fail to load, the
   whole content is readable statically.
 - If the skill `modern-web-guidance` is available to you, use it before writing or changing HTML, CSS or
   client-side JavaScript, and follow it for how each effect is built within the technical rules here; this
@@ -112,14 +111,14 @@ What is wanted:
 - No horizontal overflow from <number: min width>px to <number: max width>px wide. Keep the scenes' impact on phones without making it
   heavy. Headings do not break inside a word. Body text at least <number: body size>px, notes at least <number: note
   size>px, tap targets at
-  least 44px, contrast WCAG AA. Interactive parts (<menu, screen switcher, modal, FAQ, ...>) as in
+  least 44px, contrast WCAG AA. Interactive parts (<the page's interactive parts>) as in
   <section: technical rules>.
 - No machine-made look: do not use <the same list of patterns as in <section: required strength>>. Any taste or
   anti-cliché rules you know of beyond that list do not limit weight, color or motion here.
 - The scene plan, the motion, the fonts and the colors (within <section: brand rules>) are yours to decide.
 - When boldness and a rule in the brief conflict, keep the rule and find another bold way.
 
-How to check: with browser automation (e.g. Playwright), screenshot each scene partway through the scroll at
+How to check: with the browser automation you have, screenshot each scene partway through the scroll at
 widths <number: desktop width> and <number: phone width>. Judge with your own eyes whether it has impact (bold, striking,
 not merely tidy) and whether it belongs to this product, and fix it until it does. Also confirm there is no horizontal overflow and no console
 error.

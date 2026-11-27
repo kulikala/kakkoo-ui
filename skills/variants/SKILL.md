@@ -1,9 +1,9 @@
 ---
 name: variants
-description: Produce several variations of a landing page or marketing website (LP/HP) for the client to choose from - at different levels of motion and expression (a still version, a version with motion on a normal scrolling page, a full scene version), in different visual directions, or both - and compare them side by side. Use when asked for options, alternatives, "a few versions", "a calmer version too", or when it is unclear how bold the client wants the page. For one page at full strength, use brief or direction; for app UI, use app-ui.
+description: Produce several variations of a landing page or marketing website for the client to choose from - at different levels of motion and expression (a still version, a version with motion on a normal scrolling page, a full scene version), in different visual directions, or both - and compare them side by side. Use when asked for options, alternatives, "a few versions", "a calmer version too", or when it is unclear how bold the client wants the page. For one page at full strength, use brief or direction; for app UI, use app-ui.
 ---
 
-# Variations of an LP/HP
+# Variations of a marketing page
 
 The boldest page is not always the one the client picks. Some audiences, devices or brands are better
 served by a calmer page, and a client often decides how bold to go only after seeing versions side by side.
@@ -18,8 +18,7 @@ There are two axes. Decide which one the choice is about, and vary only that one
   question is how bold the page should be. The levels are in `references/intensity-levels.md`:
   1. **Still**: an ordinary scrolling page; motion is one short reveal on load. Restraint rules that cap
      weight, color and motion are kept: at this level they are the design, not a ceiling.
-  2. **Motion**: an ordinary scrolling page with motion that explains the product (bars that grow, a marker
-     that crosses and stops, rows that re-sort, a section that pins while its content changes) and designed
+  2. **Motion**: an ordinary scrolling page with motion that explains the product and designed
      eye guidance. Caps on type weight and color stay by default (drop them when the client asks for more);
      motion is uncapped.
   3. **Scenes**: the page as a sequence of full-screen scenes, no caps on expression (the default of the
@@ -99,15 +98,13 @@ node <this skill's folder>/scripts/compare.mjs <out file>.html <label>=<url or p
 
 The page
 shows each variant in a desktop and a phone frame that scroll independently. For local files, write the
-page into the folder that holds the variants' folders and serve that folder (for example
-`python3 -m http.server` there); the frames load each variant by a path relative to the page.
+page into the folder that holds the variants' folders and serve that folder with a local web server;
+the frames load each variant by a path relative to the page.
 
 ## 5. Present
 
 Give the client a short table: each variant, its value on the axis (for direction variants, its designer's
-responsibility), who or what it suits (for intensity variants, for example
-"Still: for older readers and low-end phones; nothing moves", "Scenes: the strongest impression, the longest
-page"), and the audit's verdict. Report requirement failures (overflow, contrast, copy) as failures;
+responsibility), who or what it suits, and the audit's verdict. Report requirement failures (overflow, contrast, copy) as failures;
 differences of taste are what the client is choosing between, so do not drop or hide a variant for taste. A
 ranking from a reviewer who built none of the variants (`references/direction-variants.md`, section 6) may
 be shown as advice, with its reasons.

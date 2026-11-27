@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // Measure a page at several widths: horizontal overflow, console errors, small tap targets,
-// small text, low contrast, page length in screen heights, in-page links hidden under a fixed header.
+// small text, low contrast, page length in screen heights, in-page links hidden under a fixed header,
+// elements cut at the screen edge, blank scroll steps.
 // It scrolls the page one screen at a time, measuring and screenshotting each step, so content that
 // scroll-driven animation reveals is included. A last pass at the narrowest width screenshots the page
 // with reduced motion and with JavaScript disabled.
-// Usage: [PLAYWRIGHT_PATH=<dir>/node_modules/playwright] node measure.mjs <url> <out dir> [--widths 320,390,1440] [--app] [--gestures]
+// Usage: [PLAYWRIGHT_PATH=<dir>/node_modules/playwright] node measure.mjs <url> <out dir> [--widths 320,390,1440] [--app] [--gestures] [--sensitivity "<selector>|<selector>"] [--cta "<selector>"]
 // --gestures: at a phone width with touch, run inertial swipes (fast flick, flick then reverse, slow scroll,
 // down and up) and report reversals of direction and catches (stops that start moving again). Chromium only.
 // Swipes start at the top and at 25%, 50% and 75% of the page. Only window scrolling is seen.

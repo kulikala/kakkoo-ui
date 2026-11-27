@@ -1,4 +1,4 @@
-# Signs that an LP/HP looks machine-made
+# Signs that a marketing page looks machine-made
 
 Each sign is a default the model reaches for when nothing about the product was decided. A sign is a finding
 only when it appears without a reason that comes from this product or its brand rules. The fix is a choice

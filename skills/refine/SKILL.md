@@ -1,9 +1,9 @@
 ---
 name: refine
-description: Finish a built landing page or marketing website (LP/HP) after the client has seen or touched it - turn the client's impressions ("too dark", "twitchy", "unstable on my phone", "make it bigger", "doesn't sound like us") into measurable criteria, fix them, and tell the client what each fix trades off. Covers colors, copy, the size of motion, scroll pacing and stability on real phones. Use for a feedback round on an existing page whose structure and look stay; when the feedback asks for a new structure or look ("it's boring", "make it bolder"), use bolder; for a review without client feedback, use audit; for app UI, use app-ui.
+description: Finish a built landing page or marketing website after the client has seen or touched it - turn the client's impressions ("too dark", "twitchy", "unstable on my phone", "make it bigger", "doesn't sound like us") into measurable criteria, fix them, and tell the client what each fix trades off. Covers colors, copy, the size of motion, scroll pacing and stability on real phones. Use for a feedback round on an existing page whose structure and look stay; when the feedback asks for a new structure or look ("it's boring", "make it bolder"), use bolder; for a review without client feedback, use audit; for app UI, use app-ui.
 ---
 
-# Refine an LP/HP from the client's feedback
+# Refine a marketing page from the client's feedback
 
 A page that looks finished to its builder meets the client's eyes and thumb. The client reacts with
 impressions, not specifications, and judges the page against what they know: their own brand colors, their
@@ -35,12 +35,11 @@ the new easing before judging the other fixes.
 
 Before changing anything, find out the page's intensity level (from its brief, or ask the caller; a page with
 no stated level is judged at full strength) and take the baseline: run the measuring script of the skill `audit`
-with `--gestures` and `--sensitivity` on the page as it is, without fixing anything yet, so every "less than before" has a before. Use a new output folder
-for each run (for example `baseline/` and `after/`), so old screenshots are not taken for new ones.
+with `--gestures` and `--sensitivity` on the page as it is, without fixing anything yet, so every "less than before" has a before.
 
 ## 2. Colors from the client's brand
 
-Dark, material-like palettes (steel, concrete) can be tidy and still read as "dark" to a client who is used to
+Dark, material-like palettes can be tidy and still read as "dark" to a client who is used to
 seeing their own color; a page with little of it does not feel like theirs. When the client has brand colors
 and the palette was chosen for material or mood:
 
@@ -67,8 +66,7 @@ with the same content. When refining:
 - Keep a table of original and changed sentences and use the same changes in every variant, so differences
   between variants are not mistaken for differences in content.
 - Ask the client about any change that makes a claim stronger than the original.
-- Report elements of the manuscript left out of the page (a heading in another language, a label too long for
-  its place) with the reason.
+- Report elements of the manuscript left out of the page with the reason.
 - Polishing tools for the page's language conflict with returning to the client's words; use them only to
   find what breaks a rule.
 

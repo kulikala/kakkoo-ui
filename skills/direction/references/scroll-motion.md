@@ -9,14 +9,11 @@ follows the scroll.
 
 - A small fade or a shift of a few dozen pixels moves without being noticed. Use moves, zooms, rotations and
   mask reveals large enough to follow by eye as the page scrolls.
-- Each section's motion shows that section's content: a problem section can untangle a pile of overlapping
-  cards into a row; a features section can gather cards from all sides into one frame; a section on roles can
-  send labels from one screen to each person. Motion tied to content does not read as decoration however
+- Each section's motion shows that section's content. Motion tied to content does not read as decoration however
   large it is.
 - Large motion does not need pinning. Pinning makes the page longer and phone scrolling heavier; a page that
   flows vertically can carry large element motion on its own.
-- For images: a frame that opens from small to large as it approaches, and on switching, the new image
-  settling in from close up while the old one recedes. Keep tap-to-enlarge working.
+- For images: give their arrival and their switching a motion large enough to follow. Keep tap-to-enlarge working.
 
 ## Linking an explanation to a diagram
 
@@ -41,7 +38,7 @@ with holds that are too long, the moving stretches get short and the page reacts
 
 - Keep holds short and moving stretches long. Starting points on phones: a hold of about 0.3-0.5 screen
   heights, a moving stretch of about 0.8, a scene change of about 1; desktop can be shorter.
-- Let the picture follow the scroll with a slight lag (for example a scrub with a time value) and ease the
+- Let the picture follow the scroll with a slight lag and ease the
   start and end of each motion, so small finger jitter does not make it jump.
 - Measure sensitivity: scroll a fixed small amount (for example 40px) and see how far the main element (the
   one the eye follows) moves on screen once it settles; the skill `audit` measures it down the whole page with

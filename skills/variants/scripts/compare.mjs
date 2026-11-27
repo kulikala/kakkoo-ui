@@ -2,7 +2,7 @@
 // Write an HTML page that shows several variants side by side, each in a desktop and a phone frame.
 // Usage: node compare.mjs <out file>.html <label>=<url or path> [<label>=<url or path> ...]
 // Paths are written relative to the output file, so open the page through a local server rooted at a folder
-// that contains both (for example `python3 -m http.server` in the variants' parent folder).
+// that contains both.
 import fs from 'node:fs';
 import path from 'node:path';
 

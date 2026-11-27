@@ -1,7 +1,7 @@
 # kakkoo-ui
 
-kakkoo-ui is a set of agent skills for building landing pages (LP) and marketing websites or homepages
-(HP) that visitors remember. It works as a plugin for Claude Code and the Claude apps, and as plain skills
+kakkoo-ui is a set of agent skills for building landing pages and marketing websites that visitors
+remember. It works as a plugin for Claude Code and the Claude apps, and as plain skills
 for other coding agents.
 
 Asked for a landing page, an agent tends to return one that is tidy and forgettable: the same layouts,
@@ -17,20 +17,21 @@ gradients and rows of cards on every product. kakkoo-ui changes what the agent i
 
 It then measures the page at several widths and reviews it for copy, layout and scrolling problems.
 
-The skills first decide whether the target is an LP/HP or an app UI. The two need opposite treatment: an
-LP/HP needs boldness, and the restraint that holds it back is exactly what makes an app screen easy to use.
+The skills first decide whether the target is a marketing page (a landing page or a marketing website) or an
+app UI. The two need opposite treatment: a marketing page needs boldness, and the restraint that holds it back
+is exactly what makes an app screen easy to use.
 
 ## Skills
 
 | Skill | Use it to |
 |---|---|
-| `kakkoo-ui` | Decide whether the target is an LP/HP, an app UI, or out of scope, and hand the work to the skill for that case |
-| `brief` | Write the brief and the instructions for a design subagent that builds an LP/HP |
-| `direction` | Have the agent build an LP/HP itself, without a design subagent: fix a direction and a scene plan first, then build and look |
-| `bolder` | Strengthen an existing LP/HP that is tidy but flat, keeping its content |
-| `variants` | Make several versions of an LP/HP, at different levels of motion or in different visual directions, and compare them side by side |
-| `refine` | Finish an LP/HP from the client's feedback: impressions turned into measurable criteria, brand colors, the client's own words, scroll pacing and stability |
-| `audit` | Review a built LP/HP: measurements, signs of an AI-made or template look, copy, risks of boldness |
+| `kakkoo-ui` | Decide whether the target is a marketing page, an app UI, or out of scope, and hand the work to the skill for that case |
+| `brief` | Write the brief and the instructions for a design subagent that builds a marketing page |
+| `direction` | Have the agent build a marketing page itself, without a design subagent: fix a direction and a scene plan first, then build and look |
+| `bolder` | Strengthen an existing marketing page that is tidy but flat, keeping its content |
+| `variants` | Make several versions of a marketing page, at different levels of motion or in different visual directions, and compare them side by side |
+| `refine` | Finish a marketing page from the client's feedback: impressions turned into measurable criteria, brand colors, the client's own words, scroll pacing and stability |
+| `audit` | Review a built marketing page: measurements, signs of an AI-made or template look, copy, risks of boldness |
 | `app-ui` | Build, review or fix app screens with restraint rules |
 
 You do not need to name a skill. Ask the agent for what you want, for example "make a landing page for this
@@ -46,6 +47,8 @@ picks the skill.
 | Cowork | Yes | Not tested |
 | Codex, Cursor, GitHub Copilot and other agents that read skills | Not tested | Not tested |
 
+The scripts have been run on macOS only; Linux and Windows are not tested.
+
 ## Requirements
 
 The scripts need [Node.js](https://nodejs.org/), and the measuring script also needs
@@ -55,18 +58,14 @@ need nothing else.
 - `audit`, `app-ui` and `refine` measure pages with `skills/audit/scripts/measure.mjs`.
 - `variants` writes a side-by-side comparison page with `skills/variants/scripts/compare.mjs`.
 
-> [!NOTE]
-> When a skill measures a page, the agent uses the project's own Playwright or installs it in a scratch
-> folder.
-
 ## Installation
 
-Choose the method for your environment, and use only one, so the skills are not installed twice. The first
-three methods install the skills for Claude Code or for another agent that reads skills (agents other than
-Claude are not tested; see [Supported environments](#supported-environments)). Each installs the same skills,
-so choose the one whose command you have (`npx` comes with Node.js, `gh` is the GitHub CLI). The first two
-install into your home folder, and `npx openskills install` installs into the current repository. In Claude
-Code you can instead install kakkoo-ui as a plugin, and on claude.ai and in Cowork, use the Claude apps method.
+Use one method only, so the skills are not installed twice. For Claude Code or another agent that reads skills
+(see [Supported environments](#supported-environments)), use one of the first three methods: they install the
+same skills, so pick the tool you have (`npx` comes with Node.js; `gh` is the GitHub CLI). The first two install
+into your home folder; `npx openskills install` installs into the current repository. In Claude Code you can
+install kakkoo-ui as a plugin instead. On claude.ai and in Cowork, use
+[Claude apps and Cowork](#claude-apps-and-cowork).
 
 > [!IMPORTANT]
 > Install all the skills, not a selection. The skills hand work to each other, and `app-ui` and `refine` run
@@ -144,9 +143,11 @@ is also available in the mobile app and in Cowork when you sign in with the same
 ## Usage
 
 Ask the agent for a page, a stronger page, versions to choose from, or a review, as in the examples under
-[Skills](#skills). The agent runs the scripts itself when a skill calls for them.
+[Skills](#skills). When a skill calls for the scripts, the agent runs them itself, using the project's own
+Playwright or installing it in a scratch folder.
 
-To run the scripts by hand, install Playwright in a scratch folder first:
+To run the scripts by hand, first install Playwright with Chromium (see [Requirements](#requirements)), for
+example in a scratch folder:
 
 ```sh
 npm i playwright && npx playwright install chromium
@@ -185,9 +186,10 @@ not found, and 3 when the page fails to load. The options:
 | `--sensitivity` | Adds how far each given element moves on screen per small scroll |
 | `--cta` | Adds whether the main call to action is on the first screen |
 
-`compare.mjs` writes a page that shows each variant in a desktop and a phone frame that scroll
-independently. When variants are given as local paths, it writes them relative to the output file, so open the page through a local server whose
-root holds both the page and the variants, for example `python3 -m http.server` in that folder.
+`compare.mjs` writes a page that shows each variant in a desktop and a phone frame that scroll independently.
+When variants are given as local paths, it writes them relative to the output file, so open the page through a
+local server whose root holds both the page and the variants, for example `python3 -m http.server` in that
+folder.
 
 ## Using kakkoo-ui with Modern Web Guidance
 
@@ -197,7 +199,8 @@ that build or fix pages use it before writing code, and the instructions they gi
 use it too. Modern Web Guidance decides how each effect is built; kakkoo-ui decides what the page does and
 how bold it is. kakkoo-ui works without it.
 
-To install it, follow its README. Its quickstart is:
+Install it with the command below; for other options, see its
+[README](https://github.com/GoogleChrome/modern-web-guidance):
 
 ```sh
 npx modern-web-guidance@latest install

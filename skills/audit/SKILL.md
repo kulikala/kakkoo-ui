@@ -1,9 +1,9 @@
 ---
 name: audit
-description: Review a built landing page or marketing website (LP/HP), given as a file, a local server or a URL - for signs that it looks machine-made or like a template, for copy that strays from its source, and for the risks a bold page brings (page length, in-page links, narrow screens, drift from the brief). Measures with its bundled script (Playwright itself is not bundled) and returns findings with locations. Use after building or strengthening an LP/HP, or when asked whether a page looks AI-made. For app screens, use app-ui, whose review keeps restraint rules.
+description: Review a built landing page or marketing website, given as a file, a local server or a URL - for signs that it looks machine-made or like a template, for copy that strays from its source, and for the risks a bold page brings (page length, in-page links, narrow screens, drift from the brief). Measures with its bundled script (Playwright itself is not bundled) and returns findings with locations. Use after building or strengthening a marketing page, or when asked whether a page looks AI-made. For app screens, use app-ui, whose review keeps restraint rules.
 ---
 
-# Audit an LP/HP
+# Audit a marketing page
 
 The audit finds what keeps a page from impact and what boldness may have broken. Run on someone else's page,
 it reports and fixes only when the caller asked for fixes, because some findings (copy, brand) are the
@@ -26,17 +26,14 @@ node <this skill's folder>/scripts/measure.mjs <url> <out dir>
 
 Playwright is not bundled. The script finds it from the current folder, or from the folder named by
 `PLAYWRIGHT_PATH` (`<folder>/node_modules/playwright`, absolute or relative to the current folder). Use one
-the project already has, or install it in a scratch folder (`npm i playwright && npx playwright install
-chromium`) and run from there or point `PLAYWRIGHT_PATH` at it; do not install it globally without the
+the project already has, or install it with Chromium in a scratch folder and run from there or point `PLAYWRIGHT_PATH` at it; do not install it globally without the
 caller's agreement. A local HTML file is served or opened as a `file://` URL. For a site, run the script on each page in
-scope, or at least on each distinct page type (home, a product or service page, a form page).
+scope, or at least on each distinct page type.
 
 `--widths 360,1280`
 limits the widths. `--gestures` adds a stability check for pages whose motion follows the scroll: on a touch
-phone (390px), it runs inertial swipes (a fast flick, a flick followed by a swipe back, a slow scroll, down and
-up) and reports swipes where the scroll reversed direction on its own or stopped and then started again,
-with the scroll position where each swipe started and ended; the swipes start at the top and at 25%, 50% and
-75% of the page. `--sensitivity "<selector>|<selector>"`
+phone (390px), it runs inertial swipes from several points on the page and reports swipes where the scroll reversed direction on its own or stopped and then started again,
+with the scroll position where each swipe started and ended. `--sensitivity "<selector>|<selector>"`
 measures, on a touch phone at 390px, how far an element moves on screen per 40px of scroll, after waiting for
 it to settle, with the scroll positions of the largest moves. Give one selector per section's main element
 (the one the eye follows in that section's moving stretch), each matching only that element; an element that
@@ -48,16 +45,16 @@ action (the first visible element matching the selector) is on the first screen 
 `report.json` is written after each phase, so a run that is cut off keeps what it measured. Use a new output
 folder for each run; the script warns when the folder already holds screenshots.
 
-The script writes `report.json` and screenshots to the output folder and prints a summary. At widths 320,
-360, 390, 768, 1024, 1280 and 1440 it scrolls the page one screen at a time, saves a screenshot of each step
+The script writes `report.json` and screenshots to the output folder and prints a summary. At its default
+widths it scrolls the page one screen at a time, saves a screenshot of each step
 (`w<width>-s<step>.png`) and measures the whole page, adding what each scroll step reveals: horizontal overflow, console
 errors, tap targets under 44px, text under 14px, low text contrast, the page length in screen heights, and
 in-page links whose target is missing, lands hidden under a fixed header or lands below the screen,
-elements whose box crosses the left or right edge of the screen (`cutAtEdge`, one entry per element, at most
-20 per scroll step and 40 in all; inside pinned stages clipped with `overflow: hidden` the page width does not
+elements whose box crosses the left or right edge of the screen (`cutAtEdge`, one entry per element, capped per scroll
+step and in all; inside pinned stages clipped with `overflow: hidden` the page width does not
 change, so overflow alone misses them; a screen capture cropped on purpose while it zooms or pans is not a
 finding), and scroll steps where nothing but a fixed header is visible (`blankSteps`). Scroll steps and the
-reduced-motion and no-JavaScript passes cover up to 120 screens (`scrollStepsCovered`, `stepsCovered`). A last pass at the narrowest width saves screenshots with reduced
+reduced-motion and no-JavaScript passes cover a capped number of screens (`scrollStepsCovered`, `stepsCovered`). A last pass at the narrowest width saves screenshots with reduced
 motion (`reduced-motion-*.png`) and with JavaScript disabled (`no-js-*.png`). Exit code 1 means a failure
 (overflow or a console error); the other items are warnings to judge. Exit code 2 means wrong usage or
 Playwright not found, and 3 means the page did not load; neither says anything about the page's design.
@@ -82,11 +79,9 @@ result that the measurements were not taken.
 ## 2. Look
 
 When the page has a stated intensity level (a variant, or a single page built at level 1 or 2; see the skill
-`variants`), judge it against that level: an ordinary scrolling page is the form of level 1 (still) and level 2 (motion), not a finding; at
-level 1, few type weights, one accent and almost no motion are the design; at level 2, few type weights and
-color gathered in one showpiece are the design (unless the client dropped those caps), while motion is
-uncapped and every motion must explain the product; the page still needs a direction that
-belongs to this product, and the failure criterion of its level applies.
+`variants`), judge it against that level's required strength, failure criterion and kept caps (the skill `variants`,
+`references/intensity-levels.md`); an ordinary scrolling page is not a finding at levels 1 and 2, and the page
+still needs a direction that belongs to this product.
 
 Read the scroll screenshots and the page's copy against `references/ai-look-signs.md`. Write each finding as
 "sign - place". Then apply the swap test: replace the product name with a competitor's in your head; any

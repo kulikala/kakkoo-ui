@@ -29,14 +29,14 @@ first screen does not show the product, has failed.
 
 - **Structure**: an ordinary scrolling page in the order of <section: page sections>.
 - **Scale**: the hero headline is the largest thing on the screen; strength comes from size and space, with
-  type weights <weights, e.g. 400-600>.
+  type weights <a narrow range of type weights: from <section: visual direction> when the brief has one, otherwise chosen by the orchestrator>.
 - **The product itself**: <screen captures / the client's photos> shown large, at least half the hero's width
   or full width under the headline, dense and real enough that a reader recognizes their own work.
 - **Pictures**: apart from the logo and <screen captures / the client's photos>, pictures are drawn in code
   from <parts of the product's real screens> and <physical objects from the customer's industry>. They do not
   move.
 - **One showpiece for color**: frame, navigation and buttons stay quiet; color and texture gather in
-  <the showpiece, e.g. the main screen capture and the screen tour>.
+  <the one part of the page chosen as the showpiece>.
 - **Motion**: one short reveal on load. No loops, no parallax, no hover that scales.
 
 Patterns not to use: see <section: patterns not to use>. Fonts and colors: see <section: visual direction>.
@@ -85,13 +85,13 @@ What is wanted:
   order still decides what the page does and how bold it is.
 - No horizontal overflow from <number: min width>px to <number: max width>px wide. Headings do not break inside
   a word. Body text at least <number: body size>px, notes at least <number: note size>px, tap targets at least
-  44px, contrast WCAG AA. Interactive parts (<menu, screen switcher, modal, FAQ, ...>) as in
+  44px, contrast WCAG AA. Interactive parts (<the page's interactive parts>) as in
   <section: technical rules>.
 - Do not use the patterns in <section: patterns not to use>. Type weights and motion are limited as
   <section: required strength> says.
 - The layout is yours to decide; fonts and colors are given in <section: visual direction>.
 
-How to check: with browser automation (e.g. Playwright), screenshot the page one screen at a time at widths
+How to check: with the browser automation you have, screenshot the page one screen at a time at widths
 <number: desktop width> and <number: phone width>. Judge with your own eyes whether it belongs to this product
 and whether the first screen shows the product, and fix it until it does. Also confirm there is no horizontal
 overflow and no console error.
@@ -123,7 +123,7 @@ scroll (60fps).
 - **Pictures**: apart from the logo and <screen captures / the client's photos>, pictures are drawn in code
   from <parts of the product's real screens> and <physical objects from the customer's industry>.
 - **Scale and color**: the hero headline is the largest thing on the screen. [color cap]Color gathers in
-  <the showpiece>.[/color cap] [weight cap]Type weights stay within <weights, e.g. 400-600>.[/weight cap]
+  <the showpiece>.[/color cap] [weight cap]Type weights stay within <a narrow range of type weights: from <section: visual direction> when the brief has one, otherwise chosen by the orchestrator>.[/weight cap]
 
 Patterns not to use: see <section: patterns not to use>. Fonts and colors: see <section: visual direction>.
 
@@ -169,8 +169,8 @@ What is wanted:
   explains; other pictures drawn in CSS, SVG or Canvas from <parts of the product's screens> and
   <industry objects>.
 - Eye guidance designed per section; at the end, gather the eye on "<call to action>".
-- 60fps. Mainly transform, opacity and clip-path; do not shake the layout. <Libraries with pinned versions,
-  e.g. GSAP + ScrollTrigger, Lenis> may be used. With reduced motion, or if the libraries fail to load, the
+- 60fps. Motion does not shift the layout. <The libraries the technical rules allow, with pinned
+  versions> may be used. With reduced motion, or if the libraries fail to load, the
   whole content is readable statically.
 - If the skill `modern-web-guidance` is available to you, use it before writing or changing HTML, CSS or
   client-side JavaScript, and follow it for how each effect is built within the technical rules here; this
@@ -178,13 +178,13 @@ What is wanted:
 - No horizontal overflow from <number: min width>px to <number: max width>px wide. Keep the motion on phones
   without making it heavy. Headings do not break inside a word. Body text at least <number: body size>px,
   notes at least <number: note size>px, tap targets at least 44px, contrast WCAG AA. Interactive parts
-  (<menu, screen switcher, modal, FAQ, ...>) as in <section: technical rules>.
+  (<the page's interactive parts>) as in <section: technical rules>.
 - Do not use the patterns in <section: patterns not to use>.[weight cap] Type weights are limited as
   <section: required strength> says.[/weight cap][color cap] Color gathers where <section: required strength>
   says.[/color cap] Motion is not limited.
 - The layout and the motion are yours to decide; fonts and colors are given in <section: visual direction>.
 
-How to check: with browser automation (e.g. Playwright), screenshot each section partway through the scroll
+How to check: with the browser automation you have, screenshot each section partway through the scroll
 at widths <number: desktop width> and <number: phone width>. Judge with your own eyes whether the motion
 explains the product and leads the eye, and whether the page belongs to this product, and fix it until it
 does. Also confirm there is no horizontal overflow and no console error.
