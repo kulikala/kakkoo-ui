@@ -61,36 +61,16 @@ need nothing else.
 
 ## Installation
 
-Use the Claude Code plugin in Claude Code, and the Claude apps method for claude.ai and Cowork. For other
-agents, install the skills with one of the skill installers below; each installs the same skills, so choose
-the one whose command you have (`npx` comes with Node.js, `gh` is the GitHub CLI).
+Choose the method for your environment, and use only one, so the skills are not installed twice. The first
+three methods install the skills for Claude Code or for another agent that reads skills (agents other than
+Claude are not tested; see [Supported environments](#supported-environments)). Each installs the same skills,
+so choose the one whose command you have (`npx` comes with Node.js, `gh` is the GitHub CLI). The first two
+install into your home folder, and `npx openskills install` installs into the current repository. In Claude
+Code you can instead install kakkoo-ui as a plugin, and on claude.ai and in Cowork, use the Claude apps method.
 
 > [!IMPORTANT]
 > Install all the skills, not a selection. The skills hand work to each other, and `app-ui` and `refine` run
 > the measuring script in the `audit` skill's folder.
-
-### Claude Code plugin
-
-In Claude Code, run these two commands. The first registers the kakkoo-ui repository as a plugin
-marketplace; the second installs kakkoo-ui from it.
-
-```text
-/plugin marketplace add kulikala/kakkoo-ui
-/plugin install kakkoo-ui@kakkoo-ui
-```
-
-To update to the latest version, run these in a terminal and restart Claude Code:
-
-```sh
-claude plugin marketplace update kakkoo-ui
-claude plugin update kakkoo-ui@kakkoo-ui
-```
-
-### Claude apps and Cowork
-
-On claude.ai (web) or in the desktop app, open **Customize > Plugins**, choose **Add > Add marketplace**,
-enter `kulikala/kakkoo-ui`, and install kakkoo-ui. The plugin is installed on your claude.ai account, so it
-is also available in the mobile app and in Cowork when you sign in with the same account.
 
 ### `npx skills add`
 
@@ -137,6 +117,29 @@ npx openskills sync -y
 ```
 
 `-y` skips the prompts; on `install`, it installs all the skills.
+
+### Claude Code plugin
+
+In Claude Code, run these two commands. The first registers the kakkoo-ui repository as a plugin
+marketplace; the second installs kakkoo-ui from it.
+
+```text
+/plugin marketplace add kulikala/kakkoo-ui
+/plugin install kakkoo-ui@kakkoo-ui
+```
+
+To update to the latest version, run these in a terminal and restart Claude Code:
+
+```sh
+claude plugin marketplace update kakkoo-ui
+claude plugin update kakkoo-ui@kakkoo-ui
+```
+
+### Claude apps and Cowork
+
+On claude.ai (web) or in the desktop app, open **Customize > Plugins**, choose **Add > Add marketplace**,
+enter `kulikala/kakkoo-ui`, and install kakkoo-ui. The plugin is installed on your claude.ai account, so it
+is also available in the mobile app and in Cowork when you sign in with the same account.
 
 ## Usage
 
