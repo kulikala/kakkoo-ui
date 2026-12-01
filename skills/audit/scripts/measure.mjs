@@ -90,7 +90,7 @@ let saveReport;
 function targetTop(h) {
   let id = h.slice(1);
   try { id = decodeURIComponent(id); } catch { /* keep it as written */ }
-  const el = document.getElementById(id) || document.getElementsByName(id)[0];
+  const el = document.getElementById(id) || document.querySelector(`a[name="${CSS.escape(id)}"]`);
   if (el) return el.getBoundingClientRect().top;
   return id.toLowerCase() === 'top' ? 'top' : null;
 }
@@ -160,7 +160,9 @@ function inspect() {
 
   const fixedTop = [...document.querySelectorAll('body *')].filter((el) => {
     const s = getComputedStyle(el);
-    return (s.position === 'fixed' || s.position === 'sticky') && el.getBoundingClientRect().top <= 0 + 1 && visible(el);
+    const b = el.getBoundingClientRect();
+    // A header, not a full-screen fixed background or canvas: it covers less than a third of the screen.
+    return (s.position === 'fixed' || s.position === 'sticky') && b.top <= 0 + 1 && b.height < window.innerHeight / 3 && visible(el);
   }).reduce((h, el) => Math.max(h, el.getBoundingClientRect().bottom), 0);
 
   const anchors = [...document.querySelectorAll('a[href^="#"]')]
@@ -482,6 +484,7 @@ if (travel) {
     try {
       await page.goto('about:blank'); // a fresh load, not a jump within the same document
       await page.goto(target.href, { waitUntil: 'load', timeout: 45000 });
+      await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
     } catch (e) {
       arrival.push({ hash: anchors[i], error: e.message.split('\n')[0] });
       continue;
@@ -500,7 +503,7 @@ if (travel) {
   const jumps = heightChange.filter((x) => x.blank || x.scrollMovedByPage);
   const badArrival = arrival.filter((x) => x.error || x.missing || x.offTarget || x.blank);
   report.travel = {
-    width: tw, height: th, shorterHeight: shorter, positions: positions.length, upDiffers, heightChange, arrival,
+    width: tw, height: th, shorterHeight: shorter, positions: positions.length, upCompared: Math.max(0, positions.length - 1), upDiffers, heightChange, arrival,
     counts: { upDiffers: upDiffers.length, heightJumpsOrBlank: jumps.length, arrivalsBad: badArrival.length },
   };
   console.log(`travel at ${tw}px: ${upDiffers.length} of ${Math.max(0, positions.length - 1)} positions differ scrolling up, ${jumps.length} of ${heightChange.length} height changes jump or go blank, ${badArrival.length} of ${arrival.length} arrivals missing, off target, blank or failed to load`);
