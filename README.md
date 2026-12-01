@@ -65,17 +65,19 @@ need nothing else.
 ## Installation
 
 Use one method only, so the skills are not installed twice. For Claude Code or another agent that reads skills
-(see [Supported environments](#supported-environments)), use one of the first three methods: they install the
-same skills, so pick the tool you have (`npx` comes with Node.js; `gh` is the GitHub CLI). The first two install
-into your home folder; `npx openskills install` installs into the current repository. In Claude Code you can
-install kakkoo-ui as a plugin instead. On claude.ai and in Cowork, use
-[Claude apps and Cowork](#claude-apps-and-cowork).
+(see [Supported environments](#supported-environments)), use one of methods 1 to 3: they install the same
+skills, so pick the tool you have (`npx` comes with Node.js; `gh` is the GitHub CLI). Methods 1 and 2 install
+into your home folder; method 3 installs into the current repository. In Claude Code you can install kakkoo-ui
+as a plugin instead (method 4). On claude.ai and in Cowork, use method 5. Open the method you choose below
+for its steps.
 
 > [!IMPORTANT]
 > Install all the skills, not a selection. The skills hand work to each other, and `app-ui` and `refine` run
 > the measuring script in the `audit` skill's folder.
 
-### `npx skills add`
+<details>
+
+<summary>1. <code>npx skills add</code></summary>
 
 Install the skills with the [`skills` CLI](https://github.com/vercel-labs/skills):
 
@@ -89,7 +91,11 @@ npx skills update -g
 
 `--skill '*'` installs all the skills. `-g` installs them in your home folder so they work in every project.
 
-### `gh skill install`
+</details>
+
+<details>
+
+<summary>2. <code>gh skill install</code></summary>
 
 Install the skills with the GitHub CLI's `gh skill` command (a preview feature):
 
@@ -104,7 +110,11 @@ gh skill update --all
 `--all` installs all the skills. `--scope user` installs them in your home folder so they work in every
 project.
 
-### `npx openskills install`
+</details>
+
+<details>
+
+<summary>3. <code>npx openskills install</code></summary>
 
 Install the skills into the current repository with [OpenSkills](https://github.com/numman-ali/openskills),
 which also lists them in the repository's `AGENTS.md`:
@@ -121,7 +131,11 @@ npx openskills sync -y
 
 `-y` skips the prompts; on `install`, it installs all the skills.
 
-### Claude Code plugin
+</details>
+
+<details>
+
+<summary>4. Claude Code plugin</summary>
 
 In Claude Code, run these two commands. The first registers the kakkoo-ui repository as a plugin
 marketplace; the second installs kakkoo-ui from it.
@@ -138,11 +152,17 @@ claude plugin marketplace update kakkoo-ui
 claude plugin update kakkoo-ui@kakkoo-ui
 ```
 
-### Claude apps and Cowork
+</details>
+
+<details>
+
+<summary>5. Claude apps and Cowork</summary>
 
 On claude.ai (web) or in the desktop app, open **Customize > Plugins**, choose **Add > Add marketplace**,
 enter `kulikala/kakkoo-ui`, and install kakkoo-ui. The plugin is installed on your claude.ai account, so it
 is also available in the mobile app and in Cowork when you sign in with the same account.
+
+</details>
 
 ## Usage
 
