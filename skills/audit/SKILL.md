@@ -1,9 +1,9 @@
 ---
 name: audit
-description: Review a built landing page or marketing website, given as a file, a local server or a URL - for signs that it looks machine-made or like a template, for copy that strays from its source, and for the risks a bold page brings (page length, in-page links, narrow screens, drift from the brief). Measures with its bundled script (Playwright itself is not bundled) and returns findings with locations. Use after building or strengthening a marketing page, or when asked whether a page looks AI-made. For app screens, use app-ui, whose review keeps restraint rules.
+description: Review a built website or website page (a landing page, a product, corporate, brand or careers site and the like), given as a file, a local server or a URL - for signs that it looks machine-made or like a template, for copy that strays from its source, and for the risks a bold page brings (page length, in-page links, narrow screens, drift from the brief). Measures with its bundled script (Playwright itself is not bundled) and returns findings with locations. Use after building or strengthening a website, or when asked whether a page looks AI-made. For app screens, use app-ui, whose review keeps restraint rules.
 ---
 
-# Audit a marketing page
+# Audit a website
 
 The audit finds what keeps a page from impact and what boldness may have broken. Run on someone else's page,
 it reports and fixes only when the caller asked for fixes, because some findings (copy, brand) are the
@@ -28,7 +28,10 @@ Playwright is not bundled. The script finds it from the current folder, or from 
 `PLAYWRIGHT_PATH` (`<folder>/node_modules/playwright`, absolute or relative to the current folder). Use one
 the project already has, or install it with Chromium in a scratch folder and run from there or point `PLAYWRIGHT_PATH` at it; do not install it globally without the
 caller's agreement. A local HTML file is served or opened as a `file://` URL. For a site, run the script on each page in
-scope, or at least on each distinct page type.
+scope, or at least on each distinct page type. The page-length warning fires above a default length;
+pass `--max-screens <n>` with the length expected for the page. Take it from the brief or the direction when
+one recorded it (the skill `kakkoo-ui`, `references/site-kind.md`, section 1); otherwise judge it from the
+page's role, so a page long on purpose is not flagged.
 
 `--widths 360,1280`
 limits the widths. `--gestures` adds a stability check for pages whose motion follows the scroll: on a touch
@@ -81,10 +84,11 @@ result that the measurements were not taken.
 
 ## 2. Look
 
-When the page has a stated intensity level (a variant, or a single page built at level 1 or 2; see the skill
-`variants`), judge it against that level's required strength, failure criterion and kept caps (the skill `variants`,
+When the page has a stated intensity level (a variant, or a single page built at level 1 or 2; see the skill `variants`), judge it against that level's required strength, failure criterion and kept caps (the skill `variants`,
 `references/intensity-levels.md`); an ordinary scrolling page is not a finding at levels 1 and 2, and the page
-still needs a direction that belongs to this product.
+still needs a direction that belongs to this product. A calmer page of a site, or a page meant to be read, is
+judged by its own failure criterion in the skill `kakkoo-ui`, `references/site-kind.md`, section 2, not by a
+level's.
 
 Read the scroll screenshots and the page's copy against `references/ai-look-signs.md`. Write each finding as
 "sign - place". Then apply the swap test: replace the product name with a competitor's in your head; any

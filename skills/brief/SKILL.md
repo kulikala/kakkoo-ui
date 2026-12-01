@@ -1,9 +1,9 @@
 ---
 name: brief
-description: For a landing page or marketing website that must have impact, write the brief and the order that an orchestrating agent gives a design agent (a subagent that designs and builds the page), so that the page does not come back tidy but flat. Covers what to drop from the request, how to ask for strength, which assets to allow, which rules the orchestrator keeps and which decisions the designer owns, and what to review after a bold page comes back. For several versions at different levels of motion or in different directions, use variants. When you build the page yourself, use direction; for app UI, use app-ui; when it is not yet clear which kind the target is, use kakkoo-ui.
+description: For a website (a landing or sales page, a campaign, product, corporate, brand or careers site) that must have impact, write the brief and the order that an orchestrating agent gives a design agent (a subagent that designs and builds the page), so that the page does not come back tidy but flat. Covers what to drop from the request, how to ask for strength, which assets to allow, which rules the orchestrator keeps and which decisions the designer owns, and what to review after a bold page comes back. For several versions at different levels of motion or in different directions, use variants. When you build the page yourself, use direction; for app UI, use app-ui; when it is not yet clear which kind the target is, use kakkoo-ui.
 ---
 
-# Briefs that get high-impact marketing pages from a design agent
+# Briefs that get high-impact websites from a design agent
 
 Roles and terms used throughout:
 
@@ -19,8 +19,8 @@ Roles and terms used throughout:
   project's approved copy, or the brief itself).
 - **Scene**: one full-screen step of the page; the **scene plan** is which scenes the page has and how
   they connect.
-- **Impact** (also "strength", "bold"): the visitor remembers this product the next day and takes the step
-  the page asks for, because the page itself was striking, not merely tidy. The means asked for below, a
+- **Impact** (also "strength", "bold"): the visitor remembers the product (whatever the site presents) the next
+  day and takes the step the page asks for, if it asks for one, because the page itself was striking, not merely tidy. The means asked for below, a
   sequence of full-screen scenes with motion like motion graphics, is the strongest default; another form may be named instead when
   it suits the product, as long as the request still names a form and a failure criterion (section 3).
 
@@ -36,6 +36,10 @@ strength" and "assets" sections and for the order, with placeholders. For the br
 technical rules. Write the brief and
 the order in the language the orchestrator and the designer share (translating the template), keep the
 client's words in their original language, and keep page copy in the page's language.
+
+Before drafting, settle the kind of website with the skill `kakkoo-ui`, `references/site-kind.md`: it sets what
+success is, what the pictures are made from and, for a site with several pages, how strong each page is. The
+sections below describe the pages at full strength; the other pages follow section 2 of that file.
 
 ## 1. Remove the caps before asking for strength
 
@@ -100,7 +104,7 @@ stock photos and illustrations, including illustrations of people.
   and physical objects from the customer's industry. Pictures made
   from the product stop working if the product name is swapped, so they do not read as generic.
 - Screen captures (or the client's photos) carry the scenes: shown large, with zoom, pan and layering.
-- When the product has no screen (a physical product, a venue, a service delivered by people, an event),
+- When the product has no screen (a physical product, a venue, a service delivered by people, a company or a brand, its people, an event),
   real photos the client supplies of the product, the place or the people take the role of the screen
   captures. Stock photos and generic illustrations stay out either way.
 

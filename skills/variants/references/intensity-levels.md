@@ -23,7 +23,7 @@ designer's role, the facts list as copy source, plan first).
 ```markdown
 ## <section number>. Required strength
 
-Impact comes from scale, the product's own screens and one place where color and texture gather, not from
+Impact comes from scale, the product's own screens or the client's photos and one place where color and texture gather, not from
 motion. An ordinary scrolling page is the form here; a page that could belong to any product, or whose
 first screen does not show the product, has failed.
 
@@ -48,10 +48,10 @@ direction again.
 ### Order
 
 ```text
-You are a world-class art director for product pages and a front-end implementer. Design and implement
-<one landing page / the pages in scope in the project at <path>> that sell <product>, <one line on what the
-product does and who reads the page>. This is the still version: impact comes from scale, the product's own
-screens and one showpiece for color, not from motion.
+You are a world-class art director for websites and a front-end implementer. Design and implement
+<one page / the pages in scope in the project at <path>> that present <product: what the site presents>,
+<one line on what it does or stands for and who reads the page>. This is the still version: impact comes from scale, the product's own
+screens or the client's photos and one showpiece for color, not from motion.
 
 Working folder (change files only inside it; the brief, copy source and images may sit outside it and are
 only read): <path>
@@ -137,9 +137,9 @@ The caps stay by default. When the client asked to drop one, remove the text bet
 ### Order
 
 ```text
-You are a world-class motion designer for product pages and a front-end implementer. Design and implement
-<one landing page / the pages in scope in the project at <path>> that sell <product>, <one line on what the
-product does and who reads the page>. This is the motion version: a scrolling page whose motion explains the
+You are a world-class motion designer for websites and a front-end implementer. Design and implement
+<one page / the pages in scope in the project at <path>> that present <product: what the site presents>,
+<one line on what it does or stands for and who reads the page>. This is the motion version: a scrolling page whose motion explains the
 product.
 
 Working folder (change files only inside it; the brief, copy source and images may sit outside it and are

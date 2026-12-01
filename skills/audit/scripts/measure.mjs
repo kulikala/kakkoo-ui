@@ -5,7 +5,7 @@
 // It scrolls the page one screen at a time, measuring and screenshotting each step, so content that
 // scroll-driven animation reveals is included. A last pass at the narrowest width screenshots the page
 // with reduced motion and with JavaScript disabled.
-// Usage: [PLAYWRIGHT_PATH=<dir>/node_modules/playwright] node measure.mjs <url> <out dir> [--widths 320,390,1440] [--app] [--gestures] [--sensitivity "<selector>|<selector>"] [--cta "<selector>"]
+// Usage: [PLAYWRIGHT_PATH=<dir>/node_modules/playwright] node measure.mjs <url> <out dir> [--widths 320,390,1440] [--app] [--gestures] [--sensitivity "<selector>|<selector>"] [--cta "<selector>"] [--max-screens 25]
 // --gestures: at a phone width with touch, run inertial swipes (fast flick, flick then reverse, slow scroll,
 // down and up) and report reversals of direction and catches (stops that start moving again). Chromium only.
 // Swipes start at the top and at 25%, 50% and 75% of the page. Only window scrolling is seen.
@@ -17,6 +17,8 @@
 // The whole script measures window scrolling; it warns when the page seems to scroll inside a container.
 // --cta "<selector>": at every width, check that the first visible element matching the selector (the main
 // call to action) lies within the first screen at the top of the page; a warning, not a failure.
+// --max-screens <n>: warn when the page is longer than n screen heights (default 25). Set it to the length
+// expected for the page: a long sales page is long on purpose, a page visitors come back to is not.
 // --app: app UI mode (no page-length warning, no scroll screenshots beyond the first screen).
 // Exit codes: 0 pass; 1 horizontal overflow or a console error at some width; 2 wrong usage or Playwright
 // not found; 3 the page failed to load.
@@ -39,10 +41,10 @@ async function load(page, url) {
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
 const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
-const positional = args.filter((a, i) => !a.startsWith('--') && !(i > 0 && ['--widths', '--sensitivity', '--cta'].includes(args[i - 1])));
+const positional = args.filter((a, i) => !a.startsWith('--') && !(i > 0 && ['--widths', '--sensitivity', '--cta', '--max-screens'].includes(args[i - 1])));
 const [url, outDir] = positional;
 if (!url || !outDir) {
-  console.error('usage: [PLAYWRIGHT_PATH=<dir>/node_modules/playwright] node measure.mjs <url> <out dir> [--widths 320,390] [--app] [--gestures] [--sensitivity "<selector>|<selector>"] [--cta "<selector>"]');
+  console.error('usage: [PLAYWRIGHT_PATH=<dir>/node_modules/playwright] node measure.mjs <url> <out dir> [--widths 320,390] [--app] [--gestures] [--sensitivity "<selector>|<selector>"] [--cta "<selector>"] [--max-screens 25]');
   process.exit(2);
 }
 // Playwright is looked up in PLAYWRIGHT_PATH when it is set; otherwise from the current folder, then from
@@ -61,6 +63,11 @@ if (!chromium) {
 }
 const widths = (opt('--widths') || '320,360,390,768,1024,1280,1440').split(',').map(Number);
 const appMode = flag('--app');
+const maxScreens = flag('--max-screens') ? Number(opt('--max-screens')) : 25;
+if (!(maxScreens > 0)) {
+  console.error('--max-screens takes a positive number of screen heights');
+  process.exit(2);
+}
 const gestures = flag('--gestures');
 const sensitivitySel = opt('--sensitivity');
 const ctaSel = opt('--cta');
@@ -254,7 +261,7 @@ for (const width of widths) {
   if (r.overflowPx > 0 || errors.length) failed = true;
   const warn = [];
   if (r.innerScroller) warn.push('the page scrolls inside a container: scroll steps, gestures and sensitivity do not apply');
-  if (!appMode && r.pageHeights > 25) warn.push(`page ${r.pageHeights} screens long`);
+  if (!appMode && r.pageHeights > maxScreens) warn.push(`page ${r.pageHeights} screens long`);
   if (r.smallTargets.length) warn.push(`${r.smallTargets.length} small targets`);
   if (r.smallText.length) warn.push(`${r.smallText.length} small text`);
   if (r.lowContrast.length) warn.push(`${r.lowContrast.length} low contrast`);

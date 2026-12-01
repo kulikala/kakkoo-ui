@@ -38,7 +38,7 @@ has failed.
 - **Motion that explains**: choose every motion because it helps the viewer understand what the product does.
   For example: <three or four motions that mirror what this product does>.
 - **Eye guidance**: for each scene, decide the one point the eye lands on first, and lead the eye there with
-  the order, size and brightness of the motion. The last scene gathers the eye on "<call to action>".
+  the order, size and brightness of the motion. The last scene gathers the eye on "<call to action, or where the visitor goes next>".
 - **Smooth as film**: motion follows the scroll closely and does not stutter (60fps). Time the transitions
   between scenes like cuts.
 
@@ -69,8 +69,8 @@ shapes, no illustrations.
 Without an earlier version, name the project's approved copy (or the brief) as the copy source.
 
 ```text
-You are a world-class <role whose own practice fits the form> and front-end implementer. Design and implement <one landing page / the pages in scope in the project at
-<path>> that sell <product>, <one line on what the product does and who reads the page>.
+You are a world-class <role whose own practice fits the form> and front-end implementer. Design and implement <one page / the pages in scope in the project at
+<path>> that present <product: what the site presents>, <one line on what it does or stands for and who reads the page>.
 
 Working folder (change files only inside it; the brief, copy source and images may sit outside it and are
 only read): <path>
@@ -101,7 +101,7 @@ What is wanted:
   may be split into several scenes.
 - Pictures drawn in CSS, SVG, Canvas (<parts of the product's screens>, <industry objects>, huge type and
   numbers). <Screen captures / The client's photos> carry the scenes, with zoom, pan and layering.
-- Eye guidance designed per scene; at the end, gather the eye on "<call to action>".
+- Eye guidance designed per scene; at the end, gather the eye on "<call to action, or where the visitor goes next>".
 - 60fps. Motion does not shift the layout. <The libraries the technical rules allow, with pinned
   versions> may be used. With reduced motion, or if the libraries fail to load, the
   whole content is readable statically.

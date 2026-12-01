@@ -1,6 +1,6 @@
 ---
 name: app-ui
-description: Build, fix or review app screens (dashboards, admin panels, settings, data tables, editors, multi-step forms, onboarding inside an app) so they are calm, consistent and quick to use, and do not look machine-made. Applies restraint rules that kakkoo-ui's marketing-page skills deliberately drop. Use when the target is an app UI, including when told an app "looks AI-made" or "feels off". Not for landing pages or marketing sites (use kakkoo-ui to route those), and not for user research, information architecture of a whole product, or building a design system from scratch.
+description: Build, fix or review app screens (dashboards, admin panels, settings, data tables, editors, multi-step forms, onboarding inside an app) so they are calm, consistent and quick to use, and do not look machine-made. Applies restraint rules that kakkoo-ui's website skills deliberately drop. Use when the target is an app UI, including when told an app "looks AI-made" or "feels off". Not for website pages such as landing pages or corporate sites (use kakkoo-ui to route those), and not for user research, information architecture of a whole product, or building a design system from scratch.
 ---
 
 # App UI: restraint is the policy here

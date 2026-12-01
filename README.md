@@ -1,41 +1,45 @@
 # kakkoo-ui
 
-kakkoo-ui is a set of agent skills for building landing pages and marketing websites that visitors
-remember. It works as a plugin for Claude Code and the Claude apps, and as plain skills
-for other coding agents.
+kakkoo-ui is a set of agent skills for making websites that visitors remember: landing and sales pages,
+campaign and event sites, product and service sites, corporate, brand and careers sites. It works as a plugin
+for Claude Code and the Claude apps, and as plain skills for other coding agents.
 
-Asked for a landing page, an agent tends to return one that is tidy and forgettable: the same layouts,
-gradients and rows of cards on every product. kakkoo-ui changes what the agent is asked for:
+Asked for a website, an agent tends to return one that is tidy and forgettable: the same layouts, gradients
+and rows of cards on every product and every company. kakkoo-ui changes what the agent is asked for:
 
 - the page's overall structure, such as a sequence of full-screen scenes that change as the visitor
   scrolls;
 - what counts as failure, such as a page that is merely tidy;
 - no upper limits on type weight, color or motion, only a short list of patterns that make a page look
   machine-made, while accessibility and copy rules stay;
-- pictures and motion built from the product itself, such as parts of its real screens, instead of stock
-  images.
+- pictures and motion built from what the site presents, such as parts of a product's real screens or the
+  client's own photos, instead of stock images.
 
 It then measures the page at several widths and reviews it for copy, layout and scrolling problems.
 
-The skills first decide whether the target is a marketing page (a landing page or a marketing website) or an
-app UI. The two need opposite treatment: a marketing page needs boldness, and the restraint that holds it back
-is exactly what makes an app screen easy to use.
+The skills first decide, page by page, whether the target is a website page or an app UI. The two need
+opposite treatment: a website page needs boldness, and the restraint that holds it back is exactly what makes
+an app screen easy to use. They then settle the kind of website: what counts as success, what the site
+presents, how often visitors come back, how long the site lives and where visitors enter. A careers site that
+applicants return to is not built like a one-off campaign page, and within one site the top page can be
+bolder than the pages visitors read or come back to.
 
 ## Skills
 
 | Skill | Use it to |
 |---|---|
-| `kakkoo-ui` | Decide whether the target is a marketing page, an app UI, or out of scope, and hand the work to the skill for that case |
-| `brief` | Write the brief and the instructions for a design subagent that builds a marketing page |
-| `direction` | Have the agent build a marketing page itself, without a design subagent: fix a direction and a scene plan first, then build and look |
-| `bolder` | Strengthen an existing marketing page that is tidy but flat, keeping its content |
-| `variants` | Make several versions of a marketing page, at different levels of motion or in different visual directions, and compare them side by side |
-| `refine` | Finish a marketing page from the client's feedback: impressions turned into measurable criteria, brand colors, the client's own words, scroll pacing and stability |
-| `audit` | Review a built marketing page: measurements, signs of an AI-made or template look, copy, risks of boldness |
+| `kakkoo-ui` | Decide whether the target is a website page, an app UI, or out of scope, and hand the work to the skill for that case |
+| `brief` | Write the brief and the instructions for a design subagent that builds a website |
+| `direction` | Have the agent build a website itself, without a design subagent: fix a direction and a scene plan first, then build and look |
+| `bolder` | Strengthen an existing website that is tidy but flat, keeping its content |
+| `variants` | Make several versions of a website or one of its pages, at different levels of motion or in different visual directions, and compare them side by side |
+| `refine` | Finish a website from the client's feedback: impressions turned into measurable criteria, brand colors, the client's own words, scroll pacing and stability |
+| `audit` | Review a built website: measurements, signs of an AI-made or template look, copy, risks of boldness |
 | `app-ui` | Build, review or fix app screens with restraint rules |
 
 You do not need to name a skill. Ask the agent for what you want, for example "make a landing page for this
-product", "this page feels flat, make it bolder" or "give me a few directions to choose from", and the agent
+product", "redo our corporate site", "this page feels flat, make it bolder" or "give me a few directions to
+choose from", and the agent
 picks the skill.
 
 ## Supported environments
@@ -159,7 +163,7 @@ or the folder the skills were installed into; a clone is the simplest way to run
 
 ```sh
 # Measure a page
-node <skills>/audit/scripts/measure.mjs <url> <out dir> [--widths 360,1280] [--app] [--gestures] [--sensitivity "<selector>|<selector>"] [--cta "<selector>"]
+node <skills>/audit/scripts/measure.mjs <url> <out dir> [--widths 360,1280] [--app] [--gestures] [--sensitivity "<selector>|<selector>"] [--cta "<selector>"] [--max-screens <n>]
 
 # Compare variants side by side
 node <skills>/variants/scripts/compare.mjs <out file>.html <label>=<url or path> [<label>=<url or path> ...]
@@ -185,6 +189,7 @@ not found, and 3 when the page fails to load. The options:
 | `--gestures` | Adds a check of scroll stability under inertial swipes on a touch phone |
 | `--sensitivity` | Adds how far each given element moves on screen per small scroll |
 | `--cta` | Adds whether the main call to action is on the first screen |
+| `--max-screens` | Sets the page length, in screen heights, above which the page is reported as long (25 by default) |
 
 `compare.mjs` writes a page that shows each variant in a desktop and a phone frame that scroll independently.
 When variants are given as local paths, it writes them relative to the output file, so open the page through a

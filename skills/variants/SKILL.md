@@ -1,9 +1,9 @@
 ---
 name: variants
-description: Produce several variations of a landing page or marketing website for the client to choose from - at different levels of motion and expression (a still version, a version with motion on a normal scrolling page, a full scene version), in different visual directions, or both - and compare them side by side. Use when asked for options, alternatives, "a few versions", "a calmer version too", or when it is unclear how bold the client wants the page. For one page at full strength, use brief or direction; for app UI, use app-ui.
+description: Produce several variations of a website or one of its pages for the client to choose from - at different levels of motion and expression (a still version, a version with motion on a normal scrolling page, a full scene version), in different visual directions, or both - and compare them side by side. Use when asked for options, alternatives, "a few versions", "a calmer version too", or when it is unclear how bold the client wants the page. For one page at full strength, use brief or direction; for app UI, use app-ui.
 ---
 
-# Variations of a marketing page
+# Variations of a website
 
 The boldest page is not always the one the client picks. Some audiences, devices or brands are better
 served by a calmer page, and a client often decides how bold to go only after seeing versions side by side.
@@ -41,7 +41,8 @@ their own words from a facts list (`references/direction-variants.md`, section 2
 ## 2. Share everything that is not the axis
 
 Write the shared part of the brief once (what each content section holds is in the skill `brief`,
-`references/brief-contents.md`): product and readers (for direction variants, also the concept and the plan for the page), page sections (for direction variants, their content only, without an order), copy
+`references/brief-contents.md`): product and readers, with the kind of website (the skill `kakkoo-ui`,
+`references/site-kind.md`) (for direction variants, also the concept and the plan for the page), page sections (for direction variants, their content only, without an order), copy
 rules, copy source (for direction variants, a facts section instead),
 brand rules, assets, the patterns not to use (in a section of their own, which each level's "required
 strength" section points to), technical rules (see the skill `brief`, section 6). For intensity variants the

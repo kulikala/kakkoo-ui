@@ -4,7 +4,8 @@
 covers the other sections: what each holds and the mistakes in them that change the page. A designer who has
 to guess the project's purpose, readers or call to action builds a page that may look strong and still fail
 the project. Read this file when writing a brief for one designer, for intensity variants or for direction
-variants. Below, `direction-variants.md` means `../../variants/references/direction-variants.md`.
+variants. Below, `direction-variants.md` means `../../variants/references/direction-variants.md`, and `site-kind.md`
+means `../../kakkoo-ui/references/site-kind.md`.
 
 ## Sections and what they hold
 
@@ -17,7 +18,8 @@ variant's brief, so the other sections keep the same numbers across variants. Se
 reference files are the list's item numbers.
 
 1. **Product and readers**
-   - *Overview*: what is being made, new or a redesign, for which product, for whom, and what kind of page.
+   - *Overview*: what is being made, new or a redesign, for which product, for whom, and what kind of site, with the
+     answers in `site-kind.md`, section 1.
      Say first where the product sits: the brand, the product line, then this product.
    - *Client and brand*: what the client does, its main business, its position in the market, its brand idea.
    - *The readers' situation*: the readers' work as it is now and the problem in it, in facts and numbers.
@@ -35,7 +37,7 @@ reference files are the list's item numbers.
    designer, long facts may sit in a separate file the brief points to; for variants, keep them as a section
    of each variant's brief, so each designer reads one file and answered facts are added in one place.
 3. **Goal and message**
-   - *Goal*: the action the page should bring about, how success is measured and, when there are several
+   - *Goal*: the action, or the impression, the page should bring about, how success is measured and, when there are several
      goals, their priority. Unranked goals leave the designer to rank them, and each designer ranks them
      differently.
    - *Key message, stance and layers*, as defined in `direction-variants.md`, section 2. Mark the key message as meaning to convey, not wording.
@@ -44,15 +46,18 @@ reference files are the list's item numbers.
 4. **Page sections**: what the page must cover, including answers to what readers worry about before taking
    the action. For one designer and for intensity variants, also their order (the skill `brief`, section 6);
    for direction variants, content only.
-5. **Arrival and viewing**: where visitors come from, on which devices and in what situation they read.
+5. **Arrival and viewing**: where visitors come from, on which devices and in what situation they read,
+   whether they come once or come back, and which pages they can enter on.
 6. **Copy rules**: the voice in a few adjectives; what the copy must not do, each as a principle with its
    reason; the project's other copy rules (the skill `brief`, section 6). End with a glossary: the readers'
    own terms for things, and the words not to use, each with its reason.
 7. **Brand rules**: what the client fixed about the brand.
 8. **Assets**: from `brief-template.md`.
-9. **Required strength**: from `brief-template.md`; for variants, per variant from the skill `variants`,
-   `references/intensity-levels.md`.
-10. **Scope**: the pages and functions to build; what is out of scope, both content not to show and functions
+9. **Required strength**: from `brief-template.md`. For a site whose pages differ in strength, one section
+   per strength used, each naming its pages and, for pages below full strength, following `site-kind.md`,
+   section 2. For variants, per variant from the skill `variants`, `references/intensity-levels.md`.
+10. **Scope**: the pages and functions to build, with each page's strength (`site-kind.md`,
+    section 2); what is out of scope, both content not to show and functions
     not to add; how a stage before the full launch is mentioned on the page, if there is one; whether the site
     carries structured data and a summary for agents.
 11. **Technical rules**: the site structure, navigation and architecture (`site-structure.md`) and the rest

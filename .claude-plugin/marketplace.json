@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "kakkoo-ui",
-      "description": "Landing pages and websites with impact: tell a marketing page from an app UI first, then brief a design agent, set a direction, build bolder, and audit the result; app UI gets restraint instead.",
+      "description": "Websites with impact, from landing pages to corporate, brand and careers sites: tell a website page from an app UI first, then brief a design agent, set a direction, build bolder, and audit the result; app UI gets restraint instead.",
       "version": "0.1.0",
       "author": {
         "name": "Kaz Namba"

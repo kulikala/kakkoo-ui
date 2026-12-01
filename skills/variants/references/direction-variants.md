@@ -60,7 +60,7 @@ What the designers share decides both whether they understand the project and wh
   - the product, the readers and their problem;
   - the concept: what the page argues, for whom, and why now;
   - the plan for the page: the key message (the idea the reader should keep, in one or two sentences); the
-    stance (whose voice speaks and who is the subject; a marketing page speaks from the reader's side, not the maker's);
+    stance (whose voice speaks and who is the subject; a website speaks from the reader's side, not the maker's);
     what the page must achieve and what it must cover (as content, not in an order); the call to action and
     what happens after it; and, when the page has layers (for example a company's idea, its products, the item
     being sold), each layer and on which page it is told (not where on the page), or every variant will lead with the narrowest one.
