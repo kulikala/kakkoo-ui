@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "kakkoo-ui",
-  "description": "Claude Code marketplace for kakkoo-ui",
+  "description": "Plugin marketplace for kakkoo-ui: agent skills that make websites visitors remember, from landing pages to corporate, brand and careers sites. Works in Claude Code, the Claude apps and Cowork.",
   "owner": {
     "name": "Kaz Namba"
   },
