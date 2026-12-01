@@ -84,6 +84,17 @@ if (fs.readdirSync(outDir).some((f) => /^(w\d+-s\d+|reduced-motion-|no-js-|trave
 }
 let saveReport;
 
+// Runs inside the page: where an in-page link's target is, found the way the browser finds it (the id
+// decoded from the hash, then an <a name>). Returns its top on screen, 'top' for "#top" without such an
+// element, or null when there is no target.
+function targetTop(h) {
+  let id = h.slice(1);
+  try { id = decodeURIComponent(id); } catch { /* keep it as written */ }
+  const el = document.getElementById(id) || document.getElementsByName(id)[0];
+  if (el) return el.getBoundingClientRect().top;
+  return id.toLowerCase() === 'top' ? 'top' : null;
+}
+
 // Runs inside the page.
 function inspect() {
   const parse = (c) => {
@@ -153,7 +164,7 @@ function inspect() {
   }).reduce((h, el) => Math.max(h, el.getBoundingClientRect().bottom), 0);
 
   const anchors = [...document.querySelectorAll('a[href^="#"]')]
-    .map((a) => a.getAttribute('href')).filter((h) => h.length > 1)
+    .map((a) => a.getAttribute('href')).filter((h) => h.length > 1 && !/^#[!/]/.test(h)) // not hash routes
     .filter((h, i, all) => all.indexOf(h) === i);
 
   // Elements visibly cut at the left or right edge of the screen (inside clipped, pinned stages the page
@@ -221,18 +232,11 @@ for (const width of widths) {
   // In-page links: jump to each target and check it is not hidden under a fixed header.
   const hiddenAnchors = [];
   for (const href of r.anchors) {
-    const top = await page.evaluate((h) => {
-      let el;
-      try { el = document.querySelector(h); } catch { return null; }
-      if (!el) return 'missing';
-      location.hash = '';
-      location.hash = h;
-      return el.getBoundingClientRect().top;
-    }, href);
+    await page.evaluate((h) => { location.hash = ''; location.hash = h; }, href);
     await page.waitForTimeout(300);
-    const after = await page.evaluate((h) => { try { const el = document.querySelector(h); return el ? el.getBoundingClientRect().top : null; } catch { return null; } }, href);
-    if (top === 'missing') hiddenAnchors.push(`${href} (no target)`);
-    else if (after !== null && (after < r.fixedTop - 1 || after > height)) hiddenAnchors.push(`${href} lands at ${Math.round(after)}px`);
+    const after = await page.evaluate(targetTop, href);
+    if (after === null) hiddenAnchors.push(`${href} (no target)`);
+    else if (after !== 'top' && (after < r.fixedTop - 1 || after > height)) hiddenAnchors.push(`${href} lands at ${Math.round(after)}px`);
   }
   // Scroll one screen at a time: screenshot each step and add what each step reveals.
   const union = (a, b) => [...new Set([...a, ...b])];
@@ -422,7 +426,7 @@ if (travel) {
     down.push(await page.screenshot());
   }
   const upDiffers = [];
-  for (let i = positions.length - 1; i >= 0; i--) {
+  for (let i = positions.length - 2; i >= 0; i--) { // the up pass starts where the down pass ended
     await page.evaluate((v) => window.scrollTo(0, v), positions[i]);
     await page.waitForTimeout(600);
     const up = await page.screenshot();
@@ -475,20 +479,31 @@ if (travel) {
   for (let i = 0; i < anchors.length; i++) {
     const target = new URL(url);
     target.hash = anchors[i];
-    await page.goto('about:blank'); // a fresh load, not a jump within the same document
-    await load(page, target.href);
+    try {
+      await page.goto('about:blank'); // a fresh load, not a jump within the same document
+      await page.goto(target.href, { waitUntil: 'load', timeout: 45000 });
+    } catch (e) {
+      arrival.push({ hash: anchors[i], error: e.message.split('\n')[0] });
+      continue;
+    }
     await page.waitForTimeout(1000);
     const r = await page.evaluate(inspect);
-    const top = await page.evaluate((h) => { try { const el = document.querySelector(h); return el ? el.getBoundingClientRect().top : null; } catch { return null; } }, anchors[i]);
+    const top = await page.evaluate(targetTop, anchors[i]);
     const n = `travel-arrival-${String(i).padStart(2, '0')}.png`;
     await page.screenshot({ path: path.join(outDir, n) });
-    arrival.push({ hash: anchors[i], targetTop: top === null ? null : Math.round(top), blank: r.blank, screenshot: n });
+    const missing = top === null;
+    // Off target: the target is under a fixed header or outside the screen.
+    const offTarget = !missing && top !== 'top' && (top < r.fixedTop - 1 || top > th);
+    arrival.push({ hash: anchors[i], targetTop: typeof top === 'number' ? Math.round(top) : top, missing, offTarget, blank: r.blank, screenshot: n });
   }
 
-  report.travel = { width: tw, height: th, shorterHeight: shorter, positions: positions.length, upDiffers, heightChange, arrival };
   const jumps = heightChange.filter((x) => x.blank || x.scrollMovedByPage);
-  const badArrival = arrival.filter((x) => x.blank || x.targetTop === null || x.targetTop < 0 || x.targetTop > th);
-  console.log(`travel at ${tw}px: ${upDiffers.length} of ${positions.length} positions differ scrolling up, ${jumps.length} of ${heightChange.length} height changes jump or go blank, ${badArrival.length} of ${arrival.length} arrivals blank or off target`);
+  const badArrival = arrival.filter((x) => x.error || x.missing || x.offTarget || x.blank);
+  report.travel = {
+    width: tw, height: th, shorterHeight: shorter, positions: positions.length, upDiffers, heightChange, arrival,
+    counts: { upDiffers: upDiffers.length, heightJumpsOrBlank: jumps.length, arrivalsBad: badArrival.length },
+  };
+  console.log(`travel at ${tw}px: ${upDiffers.length} of ${Math.max(0, positions.length - 1)} positions differ scrolling up, ${jumps.length} of ${heightChange.length} height changes jump or go blank, ${badArrival.length} of ${arrival.length} arrivals missing, off target, blank or failed to load`);
   await ctx.close();
   saveReport();
 }

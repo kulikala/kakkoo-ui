@@ -37,11 +37,20 @@ page's role, so a page long on purpose is not flagged.
 limits the widths. `--gestures` adds a stability check for pages whose motion follows the scroll: on a touch
 phone (390px), it runs inertial swipes from several points on the page and reports swipes where the scroll reversed direction on its own or stopped and then started again,
 with the scroll position where each swipe started and ended. `--travel` checks direction of travel and
-arrival on a touch phone (390px): it scrolls down one screen at a time and back up and reports the positions
-whose screen differs between the two ways, with both screenshots; it shortens only the viewport height at
-several points and reports scroll positions the page's own script moved and screens that went blank; and it
-loads the page fresh at each in-page link's target and screenshots the arrival, reporting blank screens and
-targets off the screen. `--sensitivity "<selector>|<selector>"`
+arrival on a touch phone (390px), in `travel` in `report.json`:
+
+- `upDiffers`: positions whose screen differs clearly (more than a small share of its pixels) between
+  scrolling down and scrolling back up, with both screenshots (`travel-down-s<step>.png`,
+  `travel-up-s<step>.png`). A difference is not a defect in itself: check it against what the plan says
+  scrolling up shows (the skill `direction`, `references/scroll-motion.md`). Anything that changes over time,
+  such as a looping animation, also shows up here.
+- `heightChange`: the viewport height alone is shortened at several points of the page. `scrollMovedByPage`
+  (the page's own script moved the scroll) and `blank` are findings. The browser resizes vh units as well,
+  which a phone's bars do not, so the page height and `centerElementMove` are context for the screenshots
+  (`travel-height-<percent>.png`), not findings.
+- `arrival`: the page loaded fresh at the target of each in-page link (`href` starting with `#`, up to a
+  dozen), with a screenshot (`travel-arrival-<n>.png`); `missing`, `offTarget` (under a fixed header or off
+  the screen) and `blank` are findings. `--sensitivity "<selector>|<selector>"`
 measures, on a touch phone at 390px, how far an element moves on screen per 40px of scroll, after waiting for
 it to settle, with the scroll positions of the largest moves. Give one selector per section's main element
 (the one the eye follows in that section's moving stretch), each matching only that element; an element that
@@ -69,14 +78,12 @@ Playwright not found, and 3 means the page did not load; neither says anything a
 
 A simulated swipe does not reproduce a real phone's inertia exactly: a clean result is not proof of stability,
 and the result should be reported that way. The script also cannot show the browser's bars appearing and
-disappearing on a real phone: the height change in `--travel` resizes vh units as well, which the bars do
-not, so read how far the element at the screen's center moved (`centerElementMove`) with its screenshot
-instead of as a finding. For a page with pinned or scroll-linked motion, report the real-phone checks
+disappearing on a real phone. For a page with pinned or scroll-linked motion, report the real-phone checks
 still open: scrolling down and back up through each pinned stretch, lifting the finger mid-motion, and the
 moment the bars return.
 
 Limits of the script: it measures window scrolling; when the page scrolls inside a container it warns, and
-the scroll steps, `--gestures` and `--sensitivity` do not apply, so check those by hand. In-page links are tested by setting the URL hash, which skips click handlers; on a page
+the scroll steps, `--gestures`, `--travel` and `--sensitivity` do not apply, so check those by hand. In-page links are tested by setting the URL hash, which skips click handlers; on a page
 that computes landings in JavaScript, click the links in a browser instead. `blankSteps` counts text hidden
 by `clip-path`, `scale(0)` or transparent child spans as visible, so an empty list does not prove there is no
 blank screen; look through the scroll screenshots.
