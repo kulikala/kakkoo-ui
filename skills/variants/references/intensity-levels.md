@@ -77,7 +77,7 @@ What is wanted:
   product's screens carry it.
 - <Screen captures / The client's photos> large and real; other pictures drawn in CSS or SVG from
   <parts of the product's screens> and <industry objects>, without motion.
-- In each section, a first point for the eye; at the end, the eye gathers on "<call to action>".
+- In each section, a first point for the eye; at the end, the eye gathers on "<call to action, or where the visitor goes next>".
 - Motion: one short reveal on load, built so that the content is visible without it (with reduced motion, or
   if scripts fail, the whole content is readable). No loops, parallax or hover that scales.
 - If the skill `modern-web-guidance` is available to you, use it before writing or changing HTML, CSS or
@@ -168,7 +168,7 @@ What is wanted:
 - <Screen captures / The client's photos> large and real, moving with zoom, pan and layering where that
   explains; other pictures drawn in CSS, SVG or Canvas from <parts of the product's screens> and
   <industry objects>.
-- Eye guidance designed per section; at the end, gather the eye on "<call to action>".
+- Eye guidance designed per section; at the end, gather the eye on "<call to action, or where the visitor goes next>".
 - 60fps. Motion does not shift the layout. <The libraries the technical rules allow, with pinned
   versions> may be used. With reduced motion, or if the libraries fail to load, the
   whole content is readable statically.

@@ -11,7 +11,9 @@ belong to this product only, and then to build boldly inside that decision.
 
 To build a single page at a lower intensity (a still page, or a scrolling page with motion), use that level's
 required strength, failure criterion and caps from the skill `variants`, `references/intensity-levels.md`
-(read the level's required strength section as written to you), and state the level when running `audit`. Otherwise the page is built at full strength as below.
+(read the level's required strength section as written to you), and state the level when running `audit`. Otherwise the page is built at full strength as below. This is for pages that carry the site's
+impression; the calmer pages of a site and pages meant to be read follow `site-kind.md` in the skill
+`kakkoo-ui`, section 2.
 
 The principles in the skill `brief` (sections 1-5: no caps on expression, no tracing of an earlier version
 when redesigning, a named form and failure criterion, pictures drawn from the product, motion that explains

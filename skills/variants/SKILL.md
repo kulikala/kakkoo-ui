@@ -52,7 +52,7 @@ so that every designer uses the same ones. The patterns list lives only in its o
 points to that section instead of repeating the list word for word.
 
 For direction variants, what is shared and what is withheld follows `references/direction-variants.md`,
-section 2: the concept and the plan for the page (what it must achieve and cover, the call to action, its
+section 2: the concept and the plan for the page (what it must achieve and cover, the call to action or where the visitor goes next, its
 layers) in full, the expression not at all.
 
 Each variant gets its own brief file: the shared part, copied unchanged, plus that variant's own sections, so

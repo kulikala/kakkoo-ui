@@ -16,7 +16,7 @@ and for one not built, say what does its job instead:
 | Destination of the call to action | Receives the action; without an input form, tells the reader how to reach the client | When the action needs a page of its own | The call to action leads to an existing destination |
 | Entrance for existing users | Lets current users sign in without getting in the way of new readers | When the product has user accounts | A link to the existing sign-in |
 | Questions and answers | All the questions readers have that the home page has no room for; the home page carries a selection | When readers have more questions than the home page can answer | The selection on the home page |
-| Legal pages | The legal notices the site must carry for its market and for what it sells | Per the client's legal side | Links to existing notices, or the notices in the footer |
+| Legal pages | The legal notices the site must carry for its market and for what it offers | Per the client's legal side | Links to existing notices, or the notices in the footer |
 
 Which legal notices apply is for the client's legal side to confirm. When it cannot be reached, the
 orchestrator drafts the list, writes it into the scope as placeholder pages or footer entries, and reports
@@ -39,6 +39,9 @@ Calls to action:
 
 - Keep one main call to action: the one action the page exists to bring about. A secondary one is a way out
   for readers who cannot take the main one.
+- When success is an impression and trust (`../../kakkoo-ui/references/site-kind.md`, section 1), the site
+  may have no main call to action; the header and the end of each page lead to where the visitor goes next
+  instead.
 - When a destination is not fixed yet, the brief names a provisional one (`brief-contents.md`, section 3),
   and the order asks the designer to list every provisional link in the final report, so each can be replaced
   at release. An

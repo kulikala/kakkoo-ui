@@ -12,7 +12,7 @@ brand rules and working parts) and treating its look and structure as falling sh
 ## 1. Separate what stays from what goes
 
 - **Stays**: the copy and its meaning, the facts, the order of the content, brand rules the client fixed
-  (logo, a brand color), the call to action, forms and other working parts, accessibility, and the client's
+  (logo, a brand color), the call to action if there is one, forms and other working parts, accessibility, and the client's
   own photos of the product, place or people.
 - **Goes**: the layout, the fonts and color tokens that were not fixed by the client, the decoration, stock
   photos and generic illustrations, the motion. Do not keep the old tokens and add motion on top; the result inherits the old page's ceiling.
@@ -21,13 +21,13 @@ Look at the current page first (screenshots at a desktop and a phone width) and 
 terms of the page itself: no named form, restraint rules that cap weight, color or motion, pictures that
 would fit any product, motion that decorates without explaining. Settle the kind of website first (the skill `kakkoo-ui`,
 `references/site-kind.md`): a page that visitors come back to or read may be right to be calmer than the top
-page, and is then strengthened at its own level, not turned into scenes.
+page, and is then strengthened at its own strength, not turned into scenes.
 
 ## 2. Remove the caps
 
 Find the rules in the project (design docs, the earlier brief, loaded design skills, CSS conventions) that cap
 expression and are not brand rules the client asked for: limits on type weight, on where color may appear, on
-the amount of motion. They stop applying to this page. On a page set at a calmer strength, its motion and
+the amount of motion. They stop applying to these pages. On a page set at a calmer strength, its motion and
 staging stay within that strength (`site-kind.md` in the skill `kakkoo-ui`, section 2). Patterns that make a page look machine-made still count against it, unless the product or a brand rule
 gives them a reason (see the skill `audit`, its reference on AI-look signs).
 

@@ -41,10 +41,10 @@ reference files are the list's item numbers.
      goals, their priority. Unranked goals leave the designer to rank them, and each designer ranks them
      differently.
    - *Key message, stance and layers*, as defined in `direction-variants.md`, section 2. Mark the key message as meaning to convey, not wording.
-   - *Calls to action and what follows*: one row per action: main or secondary, who takes it, where it leads,
+   - *Calls to action, or where the visitor goes next, and what follows*: one row per action: main or secondary, who takes it, where it leads,
      what happens after it, and the provisional destination for any destination not fixed yet.
 4. **Page sections**: what the page must cover, including answers to what readers worry about before taking
-   the action. For one designer and for intensity variants, also their order (the skill `brief`, section 6);
+   the action or moving on. For one designer and for intensity variants, also their order (the skill `brief`, section 6);
    for direction variants, content only.
 5. **Arrival and viewing**: where visitors come from, on which devices and in what situation they read,
    whether they come once or come back, and which pages they can enter on.
@@ -53,11 +53,11 @@ reference files are the list's item numbers.
    own terms for things, and the words not to use, each with its reason.
 7. **Brand rules**: what the client fixed about the brand.
 8. **Assets**: from `brief-template.md`.
-9. **Required strength**: from `brief-template.md`. For a site whose pages differ in strength, one section
-   per strength used, each naming its pages and, for pages below full strength, following `site-kind.md`,
+9. **Required strength**: from `brief-template.md`. For a site whose pages differ in strength, one subsection
+   per strength used, each naming its pages; calmer pages and pages meant to be read follow `site-kind.md`,
    section 2. For variants, per variant from the skill `variants`, `references/intensity-levels.md`.
-10. **Scope**: the pages and functions to build, with each page's strength (`site-kind.md`,
-    section 2); what is out of scope, both content not to show and functions
+10. **Scope**: the pages and functions to build, with each page's strength and expected length in screen
+    heights (`site-kind.md`, section 2); what is out of scope, both content not to show and functions
     not to add; how a stage before the full launch is mentioned on the page, if there is one; whether the site
     carries structured data and a summary for agents.
 11. **Technical rules**: the site structure, navigation and architecture (`site-structure.md`) and the rest

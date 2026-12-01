@@ -116,7 +116,8 @@ not as decoration. Give examples that mirror what this product does, drawn from 
 - A motion with a meaning does the explaining: the opening scene can show what the product displays before any
   text does, by drawing its key elements and then turning them into the real screen capture.
 - Ask the designer to fix, for each scene, the one point the eye should land on first, and to lead the eye
-  there with order, size and brightness. The last scene gathers the eye on the call to action.
+  there with order, size and brightness. The last scene gathers the eye on the call to action, or on where the visitor goes next when success
+  is an impression.
 - Add a swap test for both the orchestrator (while writing) and the designer (while designing): if a
   headline, scene or motion would still work with another product's name in it, push the direction harder.
 
