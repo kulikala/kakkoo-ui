@@ -36,7 +36,12 @@ page's role, so a page long on purpose is not flagged.
 `--widths 360,1280`
 limits the widths. `--gestures` adds a stability check for pages whose motion follows the scroll: on a touch
 phone (390px), it runs inertial swipes from several points on the page and reports swipes where the scroll reversed direction on its own or stopped and then started again,
-with the scroll position where each swipe started and ended. `--sensitivity "<selector>|<selector>"`
+with the scroll position where each swipe started and ended. `--travel` checks direction of travel and
+arrival on a touch phone (390px): it scrolls down one screen at a time and back up and reports the positions
+whose screen differs between the two ways, with both screenshots; it shortens only the viewport height at
+several points and reports scroll positions the page's own script moved and screens that went blank; and it
+loads the page fresh at each in-page link's target and screenshots the arrival, reporting blank screens and
+targets off the screen. `--sensitivity "<selector>|<selector>"`
 measures, on a touch phone at 390px, how far an element moves on screen per 40px of scroll, after waiting for
 it to settle, with the scroll positions of the largest moves. Give one selector per section's main element
 (the one the eye follows in that section's moving stretch), each matching only that element; an element that
@@ -64,7 +69,9 @@ Playwright not found, and 3 means the page did not load; neither says anything a
 
 A simulated swipe does not reproduce a real phone's inertia exactly: a clean result is not proof of stability,
 and the result should be reported that way. The script also cannot show the browser's bars appearing and
-disappearing on a real phone. For a page with pinned or scroll-linked motion, report the real-phone checks
+disappearing on a real phone: the height change in `--travel` resizes vh units as well, which the bars do
+not, so read how far the element at the screen's center moved (`centerElementMove`) with its screenshot
+instead of as a finding. For a page with pinned or scroll-linked motion, report the real-phone checks
 still open: scrolling down and back up through each pinned stretch, lifting the finger mid-motion, and the
 moment the bars return.
 
@@ -110,7 +117,7 @@ For a page with pinned scenes, scroll-driven motion or large type:
   devices.
 - **Pacing**: run with `--sensitivity <main element>`; a small scroll in a moving stretch does not make the
   main element jump (the skill `direction`, `references/scroll-motion.md`).
-- **Direction of travel and arrival**: scrolling back up shows what the page decided for it, with no still
+- **Direction of travel and arrival**: run with `--travel`. Scrolling back up shows what the page decided for it, with no still
   screen to scroll through inside a pinned stretch; the picture stays continuous where a pinned stretch starts
   and ends; arriving by an in-page link or a reload shows the picture for that position; nothing stops or
   moves the reader's scroll to let a motion finish; on touch devices the page scrolls natively, and a

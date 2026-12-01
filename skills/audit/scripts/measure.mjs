@@ -5,10 +5,16 @@
 // It scrolls the page one screen at a time, measuring and screenshotting each step, so content that
 // scroll-driven animation reveals is included. A last pass at the narrowest width screenshots the page
 // with reduced motion and with JavaScript disabled.
-// Usage: [PLAYWRIGHT_PATH=<dir>/node_modules/playwright] node measure.mjs <url> <out dir> [--widths 320,390,1440] [--app] [--gestures] [--sensitivity "<selector>|<selector>"] [--cta "<selector>"] [--max-screens 25]
+// Usage: [PLAYWRIGHT_PATH=<dir>/node_modules/playwright] node measure.mjs <url> <out dir> [--widths 320,390,1440] [--app] [--gestures] [--travel] [--sensitivity "<selector>|<selector>"] [--cta "<selector>"] [--max-screens 25]
 // --gestures: at a phone width with touch, run inertial swipes (fast flick, flick then reverse, slow scroll,
 // down and up) and report reversals of direction and catches (stops that start moving again). Chromium only.
 // Swipes start at the top and at 25%, 50% and 75% of the page. Only window scrolling is seen.
+// --travel: on a touch phone at 390x844, scroll down one screen at a time and back up, and report positions
+// whose screen differs by more than a tenth of its pixels between the two ways (saving both screenshots);
+// shorten the viewport height alone to 744 at four points of the page and report scroll jumps, moves of the
+// element at the screen's center and blank screens; load the page fresh with each in-page link's hash (up to
+// 12) and screenshot the arrival. Resizing in the browser also resizes vh units, which the phone's bars do not,
+// so centerElementMove is reported for reading with the screenshots, not judged.
 // --sensitivity "<selector>|<selector>": on a touch phone at 390px, scroll the whole page in 40px steps, wait
 // until the element settles, and report how far it moves on screen per step (largest moves first, with the
 // scroll position), separately for each selector (the first element each selector matches). Steps where the
@@ -44,7 +50,7 @@ const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1
 const positional = args.filter((a, i) => !a.startsWith('--') && !(i > 0 && ['--widths', '--sensitivity', '--cta', '--max-screens'].includes(args[i - 1])));
 const [url, outDir] = positional;
 if (!url || !outDir) {
-  console.error('usage: [PLAYWRIGHT_PATH=<dir>/node_modules/playwright] node measure.mjs <url> <out dir> [--widths 320,390] [--app] [--gestures] [--sensitivity "<selector>|<selector>"] [--cta "<selector>"] [--max-screens 25]');
+  console.error('usage: [PLAYWRIGHT_PATH=<dir>/node_modules/playwright] node measure.mjs <url> <out dir> [--widths 320,390] [--app] [--gestures] [--travel] [--sensitivity "<selector>|<selector>"] [--cta "<selector>"] [--max-screens 25]');
   process.exit(2);
 }
 // Playwright is looked up in PLAYWRIGHT_PATH when it is set; otherwise from the current folder, then from
@@ -69,10 +75,11 @@ if (!(maxScreens > 0)) {
   process.exit(2);
 }
 const gestures = flag('--gestures');
+const travel = flag('--travel');
 const sensitivitySel = opt('--sensitivity');
 const ctaSel = opt('--cta');
 fs.mkdirSync(outDir, { recursive: true });
-if (fs.readdirSync(outDir).some((f) => /^(w\d+-s\d+|reduced-motion-|no-js-).*\.png$/.test(f))) {
+if (fs.readdirSync(outDir).some((f) => /^(w\d+-s\d+|reduced-motion-|no-js-|travel-).*\.png$/.test(f))) {
   console.error(`warning: ${outDir} already holds screenshots from an earlier run; use a new folder per run so old screenshots are not mistaken for new ones`);
 }
 let saveReport;
@@ -379,6 +386,111 @@ if (sensitivitySel) {
   await ctx.close();
   saveReport();
   }
+}
+
+// Direction of travel and arrival, on a touch phone: the same position reached scrolling down and back up,
+// a change of the viewport height alone, and arrival at each in-page link target by a fresh load.
+if (travel) {
+  const tw = 390, th = 844, shorter = 744;
+  const ctx = await browser.newContext({ viewport: { width: tw, height: th }, hasTouch: true, isMobile: true });
+  const page = await ctx.newPage();
+  const cmp = await ctx.newPage();
+  // Share of pixels that differ clearly between two screenshots, compared at a quarter of their size.
+  const differ = (a, b) => cmp.evaluate(async ([a, b]) => {
+    const img = (s) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = `data:image/png;base64,${s}`; });
+    const [ia, ib] = await Promise.all([img(a), img(b)]);
+    const w = Math.max(1, Math.round(ia.width / 4)), h = Math.max(1, Math.round(ia.height / 4));
+    const px = (i) => { const c = new OffscreenCanvas(w, h); const x = c.getContext('2d'); x.drawImage(i, 0, 0, w, h); return x.getImageData(0, 0, w, h).data; };
+    const [da, db] = [px(ia), px(ib)];
+    let n = 0;
+    for (let k = 0; k < da.length; k += 4) {
+      if (Math.abs(da[k] - db[k]) + Math.abs(da[k + 1] - db[k + 1]) + Math.abs(da[k + 2] - db[k + 2]) > 96) n++;
+    }
+    return n / (w * h);
+  }, [a.toString('base64'), b.toString('base64')]);
+  await load(page, url);
+  await page.waitForTimeout(500);
+  const total = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
+  const positions = [];
+  for (let y = 0; y <= total && positions.length < 60; y += th) positions.push(y);
+
+  // Down, then back up through the same positions.
+  const down = [];
+  for (const y of positions) {
+    await page.evaluate((v) => window.scrollTo(0, v), y);
+    await page.waitForTimeout(600);
+    down.push(await page.screenshot());
+  }
+  const upDiffers = [];
+  for (let i = positions.length - 1; i >= 0; i--) {
+    await page.evaluate((v) => window.scrollTo(0, v), positions[i]);
+    await page.waitForTimeout(600);
+    const up = await page.screenshot();
+    const share = await differ(down[i], up);
+    if (share > 0.1) {
+      const n = String(i).padStart(2, '0');
+      fs.writeFileSync(path.join(outDir, `travel-down-s${n}.png`), down[i]);
+      fs.writeFileSync(path.join(outDir, `travel-up-s${n}.png`), up);
+      upDiffers.push({ scrollY: positions[i], differingShare: +share.toFixed(2), screenshots: [`travel-down-s${n}.png`, `travel-up-s${n}.png`] });
+    }
+  }
+
+  // Height alone changes, as when the phone's bars appear: the screen should not jump or go blank.
+  const heightChange = [];
+  for (const at of [0, 0.25, 0.5, 0.75]) {
+    await page.setViewportSize({ width: tw, height: th });
+    await page.waitForTimeout(600);
+    await page.evaluate((v) => window.scrollTo(0, v), Math.round(total * at));
+    await page.waitForTimeout(600);
+    const before = await page.evaluate(() => {
+      const el = document.elementFromPoint(window.innerWidth / 2, window.innerHeight / 2);
+      window.__probe = el;
+      return { y: window.scrollY, docH: document.documentElement.scrollHeight, top: el ? el.getBoundingClientRect().top : null };
+    });
+    await page.setViewportSize({ width: tw, height: shorter });
+    await page.waitForTimeout(800);
+    const after = await page.evaluate(() => ({
+      y: window.scrollY, docH: document.documentElement.scrollHeight, maxY: document.documentElement.scrollHeight - window.innerHeight,
+      top: window.__probe && window.__probe.isConnected ? window.__probe.getBoundingClientRect().top : null,
+    }));
+    const blank = (await page.evaluate(inspect)).blank;
+    const n = `travel-height-${at * 100}.png`;
+    await page.screenshot({ path: path.join(outDir, n) });
+    heightChange.push({
+      at: `${at * 100}%`, scrollYBefore: Math.round(before.y), scrollYAfter: Math.round(after.y),
+      // The browser keeps the scroll position on a resize, clamped to the new end of the page; any other
+      // change was made by the page's own script.
+      scrollMovedByPage: Math.abs(after.y - Math.min(before.y, Math.max(0, after.maxY))) > 1,
+      pageHeightBefore: before.docH, pageHeightAfter: after.docH,
+      centerElementMove: before.top === null || after.top === null ? null : Math.round(after.top - before.top),
+      blank, screenshot: n,
+    });
+  }
+  await page.setViewportSize({ width: tw, height: th });
+  await page.waitForTimeout(600);
+
+  // Arrival by a fresh load of the page with each in-page link's hash.
+  const anchors = (await page.evaluate(inspect)).anchors.slice(0, 12);
+  const arrival = [];
+  for (let i = 0; i < anchors.length; i++) {
+    const target = new URL(url);
+    target.hash = anchors[i];
+    await page.goto('about:blank'); // a fresh load, not a jump within the same document
+    await load(page, target.href);
+    await page.waitForTimeout(1000);
+    const r = await page.evaluate(inspect);
+    const top = await page.evaluate((h) => { try { const el = document.querySelector(h); return el ? el.getBoundingClientRect().top : null; } catch { return null; } }, anchors[i]);
+    const n = `travel-arrival-${String(i).padStart(2, '0')}.png`;
+    await page.screenshot({ path: path.join(outDir, n) });
+    arrival.push({ hash: anchors[i], targetTop: top === null ? null : Math.round(top), blank: r.blank, screenshot: n });
+  }
+
+  report.travel = { width: tw, height: th, shorterHeight: shorter, positions: positions.length, upDiffers, heightChange, arrival };
+  const jumps = heightChange.filter((x) => x.blank || x.scrollMovedByPage);
+  const badArrival = arrival.filter((x) => x.blank || x.targetTop === null || x.targetTop < 0 || x.targetTop > th);
+  console.log(`travel at ${tw}px: ${upDiffers.length} of ${positions.length} positions differ scrolling up, ${jumps.length} of ${heightChange.length} height changes jump or go blank, ${badArrival.length} of ${arrival.length} arrivals blank or off target`);
+  await ctx.close();
+  saveReport();
 }
 
 // Fallback pass at the narrowest width: reduced motion, then JavaScript disabled.

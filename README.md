@@ -163,7 +163,7 @@ or the folder the skills were installed into; a clone is the simplest way to run
 
 ```sh
 # Measure a page
-node <skills>/audit/scripts/measure.mjs <url> <out dir> [--widths 360,1280] [--app] [--gestures] [--sensitivity "<selector>|<selector>"] [--cta "<selector>"] [--max-screens <n>]
+node <skills>/audit/scripts/measure.mjs <url> <out dir> [--widths 360,1280] [--app] [--gestures] [--travel] [--sensitivity "<selector>|<selector>"] [--cta "<selector>"] [--max-screens <n>]
 
 # Compare variants side by side
 node <skills>/variants/scripts/compare.mjs <out file>.html <label>=<url or path> [<label>=<url or path> ...]
@@ -187,6 +187,7 @@ not found, and 3 when the page fails to load. The options:
 | `--widths` | Measures at the given widths instead of the default ones |
 | `--app` | App mode: no page-length warning, and only the first screen is scrolled to and screenshotted, so the cut-off and blank-screen checks cover that screen only |
 | `--gestures` | Adds a check of scroll stability under inertial swipes on a touch phone |
+| `--travel` | Adds checks on a touch phone: whether each position looks the same scrolling down and back up, whether a change of the viewport height alone moves the scroll or blanks the screen, and what a fresh load at each in-page link's target shows |
 | `--sensitivity` | Adds how far each given element moves on screen per small scroll |
 | `--cta` | Adds whether the main call to action is on the first screen |
 | `--max-screens` | Sets the page length, in screen heights, above which the page is reported as long (25 by default) |
