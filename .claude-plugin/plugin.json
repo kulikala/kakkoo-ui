@@ -1,7 +1,7 @@
 {
   "name": "kakkoo-ui",
   "description": "Websites with impact, from landing pages to corporate, brand and careers sites: tell a website page from an app UI first, then brief a design agent, set a direction, build bolder, and audit the result; app UI gets restraint instead.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "skills": "./skills/",
   "author": {
     "name": "Kaz Namba"
