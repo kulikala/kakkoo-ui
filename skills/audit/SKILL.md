@@ -114,6 +114,10 @@ When a copy source (approved copy, an earlier version, a brief) exists, compare 
 changed meanings, invented claims (numbers, customers, testimonials, prices), banned words from the project's
 copy rules, and places where copy was cut to fit a scene.
 
+When the brief, the direction or the scene plan is at hand, also read the page against them for copy
+written for whoever built the page rather than for its visitors (the sign in `references/ai-look-signs.md`,
+Copy). Copy the client approved for visitors is not such a finding, even when the brief quotes it.
+
 ## 4. Review the risks of boldness
 
 For a page with pinned scenes, scroll-driven motion or large type:

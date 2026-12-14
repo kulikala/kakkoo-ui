@@ -46,6 +46,11 @@ Write it down in a few lines before designing, so every later choice can be chec
   product does.
 - **Kind of site**: the answers to `site-kind.md` in the skill `kakkoo-ui`, section 1, and each page's
   strength and expected length (section 2 there).
+- **Looks to avoid**: the look a page for this kind of product would get without a direction, and the look
+  that pages avoiding it commonly switch to, which has become a default of its own. A look can be avoided
+  only once it is named: check the other fields against both, and choose type, color and pictures when
+  building (section 4) so that they match neither. The defaults common to all kinds of site are in the skill
+  `audit`, `references/ai-look-signs.md`.
 
 When the caller is reachable and the page is a redesign or the product is unfamiliar, show the direction and
 wait for agreement before building; a wrong direction costs a whole build.

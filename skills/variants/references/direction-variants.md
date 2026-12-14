@@ -119,7 +119,9 @@ pictures for each variant.
 The orchestrator's copy check (the skill `brief`, section 6) matters more here, because each designer writes
 their own words, and designer-written copy tends to add facts that are not in the facts list. Read every visible sentence of each variant against the facts list.
 Also look for words whose referent is outside their block ("this approach" pointing at the previous section),
-words from the maker's workflow ("to be confirmed"), and sentences whose subject is missing. Show the list of
+words from the maker's workflow ("to be confirmed"), wording from the brief, the designer's plan or the
+designer's order (section 7) that became copy for visitors (the skill `audit`, section 3), and sentences whose
+subject is missing. Show the list of
 proposed changes to the caller before sending it to whoever fixes each variant (section 7) when the caller can be reached; otherwise
 send only the sentences that go beyond the facts list and report the rest.
 
